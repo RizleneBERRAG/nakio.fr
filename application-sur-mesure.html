@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Application web et mobile sur mesure · Nakio</title>
-    <meta name="description" content="Développement d’applications web et mobiles sur mesure : espace client, réservations, gestion interne, sur le web, l’iPhone et Android. Diagnostic gratuit près de Lyon.">
+    <meta name="description" content="Applications web et mobiles sur mesure : espace client, réservations, gestion interne, sur le web, l’iPhone et Android. Diagnostic gratuit près de Lyon.">
     <link rel="canonical" href="https://nakio.fr/application-sur-mesure">
     <meta name="theme-color" content="#0A0A0B">
     <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
     <meta property="og:site_name" content="Nakio">
     <meta property="og:url" content="https://nakio.fr/application-sur-mesure">
     <meta property="og:title" content="Application web et mobile sur mesure · Nakio">
-    <meta property="og:description" content="Développement d’applications web et mobiles sur mesure : espace client, réservations, gestion interne, sur le web, l’iPhone et Android. Diagnostic gratuit près de Lyon.">
+    <meta property="og:description" content="Applications web et mobiles sur mesure : espace client, réservations, gestion interne, sur le web, l’iPhone et Android. Diagnostic gratuit près de Lyon.">
     <meta property="og:image" content="https://nakio.fr/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
         "name": "Application web et mobile sur mesure",
         "serviceType": "Application web et mobile sur mesure",
         "url": "https://nakio.fr/application-sur-mesure",
-        "description": "Développement d’applications web et mobiles sur mesure : espace client, réservations, gestion interne, sur le web, l’iPhone et Android. Diagnostic gratuit près de Lyon.",
+        "description": "Applications web et mobiles sur mesure : espace client, réservations, gestion interne, sur le web, l’iPhone et Android. Diagnostic gratuit près de Lyon.",
         "areaServed": [
             {
                 "@type": "City",
@@ -453,11 +453,12 @@
             <header class="reach__head reveal">
                 <p class="eyebrow">Contact</p>
                 <h2 class="reach__title">Parlons de votre <em>projet.</em></h2>
-                <p class="reach__lead">Complétez la phrase&nbsp;: votre message s’écrit tout seul, prêt à partir sur WhatsApp ou par e-mail. Je vous réponds personnellement.</p>
+                <p class="reach__lead">Complétez la phrase&nbsp;: votre message s’écrit tout seul et m’arrive directement, ou part sur WhatsApp si vous préférez. Je vous réponds personnellement.</p>
             </header>
 
             <div class="reach__grid">
-                <form class="letter reveal" data-form novalidate>
+                <!-- data-key : la clé publique Web3Forms, créée avec contact@nakio.fr. Vide, « Envoyer » ouvre la messagerie du visiteur. -->
+                <form class="letter reveal" data-form data-key="42952af6-73da-4a0f-b3df-03e9dfa22d69" novalidate>
                     <p class="letter__text">
                         Bonjour Rizlene, je m’appelle
                         <label class="slot"><span class="sr">Votre nom</span><input name="nom" autocomplete="name" required placeholder="votre nom"></label>,
@@ -479,12 +480,14 @@
                         <label class="slot"><span class="sr">Téléphone ou e-mail</span><input name="contact" autocomplete="tel" required placeholder="téléphone ou e-mail"></label>.
                     </p>
                     <label class="letter__more"><span>En quelques mots, votre projet</span><textarea name="message" rows="3" required placeholder="Votre activité, votre site actuel s’il existe, ce que vous aimeriez…"></textarea></label>
+                    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
                     <p class="form__error" role="alert" hidden data-form-error></p>
+                    <p class="form__done" role="status" hidden data-form-done></p>
                     <div class="letter__send">
-                        <button class="btn btn--ink" type="submit" value="whatsapp"><svg class="i"><use href="#i-chat"/></svg>Envoyer sur WhatsApp</button>
-                        <button class="btn btn--line" type="submit" value="email"><svg class="i"><use href="#i-mail"/></svg>Envoyer par e-mail</button>
+                        <button class="btn btn--ink" type="submit" value="direct"><svg class="i"><use href="#i-mail"/></svg>Envoyer le message</button>
+                        <button class="btn btn--line" type="submit" value="whatsapp"><svg class="i"><use href="#i-chat"/></svg>Envoyer sur WhatsApp</button>
                     </div>
-                    <p class="letter__note">Votre message s’ouvre dans WhatsApp ou dans votre messagerie, prêt à partir. Rien n’est enregistré sur ce site.</p>
+                    <p class="letter__note">Votre message m’arrive par e-mail, via le service Web3Forms, ou part sur WhatsApp si vous le choisissez. Rien n’est enregistré sur ce site.</p>
                 </form>
 
                 <aside class="preview reveal" aria-label="Me joindre directement">

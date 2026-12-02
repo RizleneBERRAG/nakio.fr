@@ -379,10 +379,12 @@ document.addEventListener('DOMContentLoaded', () => {
         scroll.addEventListener('scroll', () => { if (scroll.scrollTop > 40) hint.classList.add('is-gone'); }, { passive: true });
     }
 
-    // Le formulaire prépare le message dans WhatsApp ou dans la messagerie : rien n'est envoyé au site.
+    // Le formulaire envoie le message par e-mail via Web3Forms (clé publique dans data-key),
+    // ou le prépare dans WhatsApp. Rien n'est enregistré sur le site.
     const form = document.querySelector('[data-form]');
     if (form) {
         const error = form.querySelector('[data-form-error]');
+        const done = form.querySelector('[data-form-done]');
         const read = () => {
             const data = new FormData(form);
             return {
@@ -424,8 +426,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.fonts?.ready.then(fitAll);
         paint();
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
+            done.hidden = true;
             const { value, kinds } = read();
             const missing = ['nom', 'contact', 'message'].filter((name) => {
                 const bad = !value(name);
@@ -440,11 +443,57 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             error.hidden = true;
             const body = compose({ value, kinds });
-            if (event.submitter?.value === 'email') {
-                const subject = `Diagnostic${kinds.length ? ` : ${kinds[0].toLowerCase()}` : ''}, ${value('nom')}`;
-                window.location.href = `mailto:contact@nakio.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            } else {
+            const subject = `Diagnostic${kinds.length ? ` : ${kinds[0].toLowerCase()}` : ''}, ${value('nom')}`;
+            if (event.submitter?.value === 'whatsapp') {
                 window.open(`https://wa.me/33650080442?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+                return;
+            }
+            const key = form.dataset.key;
+            if (!key) {
+                window.location.href = `mailto:contact@nakio.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                return;
+            }
+            const thanks = () => {
+                done.textContent = `Merci ${value('nom')}, votre message est bien arrivé. Je vous réponds personnellement, dès que possible.`;
+                done.hidden = false;
+                form.reset();
+                fitAll();
+                paint();
+            };
+            // Un robot coche la case cachée : on fait comme si le message était parti.
+            if (form.elements.botcheck?.checked) {
+                thanks();
+                return;
+            }
+            const button = event.submitter || form.querySelector('button[value="direct"]');
+            const contact = value('contact');
+            button.disabled = true;
+            form.setAttribute('aria-busy', 'true');
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        access_key: key,
+                        subject,
+                        from_name: 'nakio.fr',
+                        name: value('nom'),
+                        ...(contact.includes('@') ? { email: contact } : { Téléphone: contact }),
+                        Entreprise: value('entreprise') || '—',
+                        Projet: kinds.join(', ') || 'Non précisé',
+                        Message: value('message'),
+                        Page: window.location.pathname,
+                    }),
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.success) throw new Error(result.message || 'Envoi refusé');
+                thanks();
+            } catch {
+                error.hidden = false;
+                error.textContent = 'Le message n’a pas pu partir. Réessayez dans un instant, ou écrivez-moi sur WhatsApp ou à contact@nakio.fr.';
+            } finally {
+                button.disabled = false;
+                form.removeAttribute('aria-busy');
             }
         });
         form.addEventListener('input', (event) => {
