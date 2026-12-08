@@ -426,9 +426,18 @@
     { etat: 'Terminée', bouton: 'Course terminée' }
   ];
   let etape = 0;
+  // La course montrée tant que rien n'est réservé : une soirée, pas un transfert aéroport,
+  // pour que l'application ne paraisse pas faite pour les seuls aéroports.
+  // Ses deux adresses sont contrôlées sur la carte de Waze.
   function courseDemo() {
-    return { service: 'aeroport', sens: 'vers', depart: 'montaigne', arrivee: 'cdg', duree: 3, date: JOURS[1], minutes: 450, vehicule: 'premiere', vol: '', prix: 0, ref: '' };
+    return { service: 'evenement', sens: 'vers', depart: 'montaigne', arrivee: 'vendome', duree: 3, date: JOURS[1], minutes: 20 * 60, vehicule: 'premiere', vol: '', prix: 0, ref: '' };
   }
+  // Le reste du programme du chauffeur : une course d'exemple de chaque type.
+  const PROGRAMME = [
+    { s: 'disposition', min: 10 * 60, titre: 'Mise à disposition, 3' + INS + 'heures', detail: 'Place Vendôme, Paris 1<sup>er</sup>' },
+    { s: 'aeroport', min: 16 * 60, titre: 'Transfert aéroport', detail: 'Avenue George-V vers Paris-Orly' },
+    { s: 'evenement', min: 20 * 60 + 15, titre: 'Événement', detail: 'Avenue Foch vers l’Opéra Garnier' }
+  ];
   /* Le GPS du chauffeur : un vrai lien Waze (https://developers.google.com/waze/deeplinks).
      Sur un téléphone où Waze est installé, il ouvre l'application et lance le guidage ; sinon, la carte Waze du navigateur. */
   function lienWaze(id) {
@@ -456,9 +465,13 @@
   }
   entrer.chauffeur = () => {
     etape = 0; majMission();
-    $('#suite').innerHTML =
-      '<li><time>' + heureTexte(16 * 60) + '</time><p>Mise à disposition, 3' + INS + 'heures<small>Place Vendôme, Paris 1<sup>er</sup></small></p></li>' +
-      '<li><time>' + heureTexte(20 * 60 + 15) + '</time><p>Événement<small>Avenue Foch vers l’Opéra Garnier</small></p></li>';
+    // « Ensuite » : les deux autres types de course, plus tard le même jour, sinon le lendemain.
+    const c = etat.course || courseDemo(), lendemain = new Date(c.date); lendemain.setDate(lendemain.getDate() + 1);
+    const jour = new Intl.DateTimeFormat('fr-FR', { weekday: 'long' }).format(lendemain);
+    $('#suite').innerHTML = PROGRAMME.filter((p) => p.s !== c.service)
+      .map((p) => ({ p: p, apres: p.min > c.minutes }))
+      .sort((a, b) => (b.apres - a.apres) || (a.p.min - b.p.min))
+      .map((x) => '<li><time>' + heureTexte(x.p.min) + (x.apres ? '' : '<small>' + jour + '</small>') + '</time><p>' + x.p.titre + '<small>' + x.p.detail + '</small></p></li>').join('');
     $('.chauffeur .contenu').scrollTop = 0;
   };
   function construireChauffeur() {
