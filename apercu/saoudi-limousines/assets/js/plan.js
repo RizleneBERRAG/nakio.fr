@@ -720,9 +720,11 @@
     });
   };
 
-  /* Scène 3 : le suivi. La voiture approche, phares allumés ; la caméra l'accompagne. */
+  /* Scène 3 : le suivi. La voiture approche, phares allumés ; la caméra l'accompagne.
+     La même scène sert ensuite à la course : « arrivee » pose le repère de destination,
+     « enchaine » repart de la caméra en place, « sMin » laisse reculer assez pour un long trajet. */
   Carte.prototype.suivi = function (ap, o) {
-    var moi = this, ctx = this.ctx, tr = ap.trace, t0 = 0, duree = (o.duree || 40) * 1000, arrive = false, cap = null, premier = true;
+    var moi = this, ctx = this.ctx, tr = ap.trace, t0 = 0, duree = (o.duree || 40) * 1000, arrive = false, cap = null, premier = !o.enchaine;
     var but = tr.pts[tr.pts.length - 1], dernierMin = null, cote = null;
     this.jouer(function (t) {
       if (!t0) { t0 = t; }
@@ -730,7 +732,7 @@
       var k = av < 0.5 ? 2 * av * av : 1 - Math.pow(-2 * av + 2, 2) / 2;     // départ et arrivée en douceur
       var d = tr.L * k, p = position(tr, d), m = typeof o.marges === 'function' ? o.marges() : o.marges;
       // La caméra garde la voiture et le point de rendez-vous à l'image, puis se rapproche
-      var vise = cadrage([p, but], moi.w, moi.h, { h: m.h + 46, b: m.b + 46, g: 64, d: 64 }, 210, 14);
+      var vise = cadrage([p, but], moi.w, moi.h, { h: m.h + 46, b: m.b + 46, g: 64, d: 64 }, 210, o.sMin || 14);
       if (premier) { moi.cam = vise; premier = false; }
       else { moi.cam.x += (vise.x - moi.cam.x) * 0.06; moi.cam.y += (vise.y - moi.cam.y) * 0.06; moi.cam.s += (vise.s - moi.cam.s) * 0.045; }
       if (cap === null) { cap = p.ang; }
@@ -745,9 +747,10 @@
       dessinerNoms(ctx, moi.w, moi.h, moi.cam, 0.85, [{ x: be.x, y: be.y, r: 14 }, { x: lx, y: ly, r: 40, ry: 6, tout: true }]);
       dessinerFil(ctx, moi.w, moi.h, moi.cam, tr, 0, d, 0.22);
       dessinerFil(ctx, moi.w, moi.h, moi.cam, tr, d, tr.L, 1);
-      repereDepart(ctx, be, t, '', '');
+      if (o.arrivee) { repereArrivee(ctx, be, '', ''); } else { repereDepart(ctx, be, t, '', ''); }
       if (o.texte) { etiquette(ctx, o.texte, lx, ly, 'center'); }
       dessinerVoiture(ctx, pe, cap, 1);
+      if (o.surAvance) { o.surAvance(k); }
 
       var reste = Math.ceil(ap.min * (1 - k) - 0.001);
       if (reste !== dernierMin) { dernierMin = reste; if (o.surMinute) { o.surMinute(Math.max(reste, 0), k); } }

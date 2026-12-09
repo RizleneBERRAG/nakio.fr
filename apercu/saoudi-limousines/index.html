@@ -20,12 +20,13 @@
   <aside class="notice" aria-label="À propos de cet aperçu">
     <p class="notice__marque">Saoudi Limousines</p>
     <h1 class="notice__titre">Premier aperçu de l’application</h1>
-    <p class="notice__texte">Un prototype à parcourir comme sur un téléphone, de la réservation au suivi de l’arrivée du chauffeur.</p>
+    <p class="notice__texte">Un prototype à parcourir comme sur un téléphone, de la réservation au reçu de la course.</p>
     <ul class="notice__etapes">
-      <li>Choisir un type de course</li>
-      <li>Indiquer le trajet, le jour et l’heure</li>
+      <li>Choisir un type de course, le trajet, le jour et l’heure</li>
       <li>Choisir le véhicule et voir le prix avant de confirmer</li>
-      <li>Suivre l’arrivée du chauffeur</li>
+      <li>Préciser ses préférences et le règlement</li>
+      <li>Suivre le chauffeur, puis la course jusqu’à l’arrivée</li>
+      <li>Côté chauffeur&nbsp;: accepter une course, lancer le guidage</li>
     </ul>
     <p class="notice__note">Tout est simulé. Les véhicules, les tarifs, les chauffeurs et les trajets sont des exemples&nbsp;; rien n’est réservé ni payé.</p>
     <p class="notice__signature">Aperçu réalisé par Nakio</p>
@@ -50,7 +51,7 @@
             <p class="intro__ligne">Chauffeur privé · Paris 8<sup>e</sup> · depuis 2014</p>
             <div class="intro__filet" aria-hidden="true"></div>
             <h1 class="intro__titre">Premier aperçu de votre application</h1>
-            <p class="intro__texte">Réserver une course, connaître son prix à l’avance, suivre l’arrivée du chauffeur.</p>
+            <p class="intro__texte">Réserver une course, connaître son prix à l’avance, suivre son chauffeur jusqu’à l’arrivée.</p>
           </div>
           <div class="intro__pied">
             <button class="bouton bouton--clair" type="button" id="entrer">Découvrir</button>
@@ -206,6 +207,18 @@
               <p class="apercu__mesure" id="mesure"></p>
             </div>
             <dl class="recap" id="recap"></dl>
+            <div class="reglages">
+              <button class="reglage" type="button" id="ouvrir-preferences">
+                <span class="reglage__nom">Préférences</span>
+                <span class="reglage__valeur" id="preferences-resume"></span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+              </button>
+              <button class="reglage" type="button" id="ouvrir-reglement">
+                <span class="reglage__nom">Règlement</span>
+                <span class="reglage__valeur" id="reglement-resume"></span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+              </button>
+            </div>
           </div>
           <footer class="pied pied--prix">
             <div class="prix">
@@ -227,6 +240,17 @@
             <h1 class="titre titre--clair">Votre course est réservée</h1>
             <p class="confirmation__texte">Le jour venu, vous suivez ici l’arrivée de votre chauffeur.</p>
             <article class="carton" id="carton"></article>
+            <ul class="gestes" id="gestes">
+              <li><button type="button" data-simule="Dans l’application, la course s’ajoute à votre agenda, avec un rappel la veille.">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6" width="15" height="13.5" rx="2"/><path d="M4.5 10.5h15M9 4v3.5M15 4v3.5"/></svg>
+                <span>Ajouter à mon agenda</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li>
+              <li><button type="button" id="modifier">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5l3 3L9 18z M14.5 6.5l3 3"/></svg>
+                <span>Modifier la réservation</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li>
+              <li><button type="button" id="annuler">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+                <span>Annuler la réservation</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li>
+            </ul>
           </div>
           <footer class="pied pied--nuit">
             <button class="bouton bouton--clair" type="button" id="suivre">Suivre l’arrivée du chauffeur</button>
@@ -236,7 +260,7 @@
         </section>
 
         <!-- ───────── Suivi ───────── -->
-        <section class="ecran ecran--nuit suivi" data-ecran="suivi" aria-label="Suivi de l’arrivée du chauffeur">
+        <section class="ecran ecran--nuit suivi" data-ecran="suivi" data-phase="approche" aria-label="Suivi de la course">
           <canvas class="plan" id="plan-suivi" aria-hidden="true"></canvas>
           <div class="suivi__voile" aria-hidden="true"></div>
           <header class="barre">
@@ -265,10 +289,37 @@
               </button>
             </div>
             <div class="suivi__fin" id="suivi-fin" hidden>
-              <button class="bouton" type="button" id="vers-chauffeur">Voir l’espace chauffeur</button>
-              <button class="lien lien--encre" type="button" data-accueil>Revenir à l’accueil</button>
+              <button class="bouton" type="button" id="suivi-action"></button>
+              <p class="pied__mention" id="suivi-mention"></p>
             </div>
           </div>
+        </section>
+
+        <!-- ───────── Reçu ───────── -->
+        <section class="ecran ecran--papier recu" data-ecran="recu" aria-label="Reçu de la course">
+          <header class="barre">
+            <button class="retour" type="button" data-accueil aria-label="Revenir à l’accueil">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+            </button>
+            <p class="mention-plan mention-plan--nue mention-plan--encre">Reçu d’exemple</p>
+          </header>
+          <div class="contenu">
+            <p class="salut" id="recu-date"></p>
+            <h1 class="titre">Merci, et à bientôt</h1>
+            <article class="ticket" id="ticket"></article>
+            <ul class="gestes gestes--encre">
+              <li><button type="button" data-simule="Dans l’application, la facture part par e-mail, en PDF.">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z M14 3.5v4h4 M10 12.5h5M10 16h5"/></svg>
+                <span>Recevoir la facture</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li>
+              <li><button type="button" id="recu-chauffeur">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M4.2 11h5.6M14.2 11h5.6M12 14.2v5.6"/></svg>
+                <span>Voir la même course côté chauffeur</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></li>
+            </ul>
+          </div>
+          <footer class="pied">
+            <button class="bouton" type="button" id="retour-course">Réserver le retour</button>
+            <button class="lien lien--encre" type="button" data-accueil>Revenir à l’accueil</button>
+          </footer>
         </section>
 
         <!-- ───────── Espace chauffeur ───────── -->
@@ -288,6 +339,8 @@
               <input type="checkbox" id="dispo" checked>
               <span class="dispo__interrupteur" aria-hidden="true"></span>
             </label>
+
+            <div class="demande" id="demande" aria-live="polite" hidden><div class="demande__corps"><article class="demande__carte" id="demande-carte"></article></div></div>
 
             <h2 class="etiquette etiquette--clair">Prochaine course</h2>
             <article class="mission" id="mission"></article>
@@ -313,6 +366,25 @@
           <p class="feuille__note">Adresses d’exemple. Dans l’application, la recherche couvre toutes les adresses.</p>
         </div>
 
+        <!-- ───────── Feuille : préférences ───────── -->
+        <div class="feuille feuille--pleine" id="preferences" role="dialog" aria-modal="true" aria-labelledby="preferences-titre" hidden>
+          <header class="feuille__tete">
+            <h2 class="feuille__titre" id="preferences-titre">Vos préférences</h2>
+            <button class="rond rond--encre" type="button" data-fermer aria-label="Fermer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+            </button>
+          </header>
+          <div class="feuille__corps feuille__corps--options">
+            <div id="options"></div>
+            <label class="etiquette etiquette--bloc" for="message">Un mot pour votre chauffeur <span>(facultatif)</span></label>
+            <textarea class="saisie saisie--texte" id="message" rows="2" maxlength="120" autocomplete="off" placeholder="Ex. : deux valises, entrée côté cour"></textarea>
+          </div>
+          <footer class="pied">
+            <button class="bouton" type="button" data-fermer>Enregistrer</button>
+            <p class="pied__mention">Préférences d’exemple&nbsp;: rien n’est enregistré ni envoyé.</p>
+          </footer>
+        </div>
+
         <!-- ───────── Feuille : menu ───────── -->
         <div class="voile" id="voile" hidden></div>
         <div class="feuille feuille--basse" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
@@ -325,10 +397,27 @@
           <details class="menu__apropos">
             <summary><span><strong>À propos de cet aperçu</strong><span>Ce qui est réel, ce qui est simulé</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></summary>
             <p>Cet aperçu a été préparé par Nakio pour Saoudi Limousines. Il montre à quoi l’application pourrait ressembler&nbsp;; tout peut encore changer selon vos priorités.</p>
-            <p>Les véhicules, les tarifs, les chauffeurs, les trajets et les durées sont des exemples. Rien n’est réservé, rien n’est payé, et aucune information n’est enregistrée ni envoyée.</p>
+            <p>Les véhicules, les tarifs, les chauffeurs, les trajets, les durées, les préférences et les modes de règlement sont des exemples. Rien n’est réservé, rien n’est payé, et aucune information n’est enregistrée ni envoyée.</p>
             <p>Dans l’espace chauffeur, le bouton «&nbsp;Ouvrir dans Waze&nbsp;» ouvre réellement Waze, vers l’adresse d’exemple de la course.</p>
           </details>
           <button class="menu__ligne menu__ligne--simple" type="button" id="menu-recommencer">Recommencer l’aperçu</button>
+        </div>
+
+        <!-- ───────── Feuille : règlement ───────── -->
+        <div class="feuille feuille--basse" id="reglement" role="dialog" aria-modal="true" aria-labelledby="reglement-titre" hidden>
+          <div class="feuille__poignee" aria-hidden="true"></div>
+          <h2 class="feuille__titre feuille__titre--bas" id="reglement-titre">Règlement</h2>
+          <div class="gamme gamme--feuille" id="reglements" role="radiogroup" aria-label="Mode de règlement"></div>
+          <p class="pied__mention">Modes de règlement d’exemple&nbsp;: aucun moyen de paiement n’est demandé.</p>
+        </div>
+
+        <!-- ───────── Feuille : annulation ───────── -->
+        <div class="feuille feuille--basse" id="annulation" role="dialog" aria-modal="true" aria-labelledby="annulation-titre" hidden>
+          <div class="feuille__poignee" aria-hidden="true"></div>
+          <h2 class="feuille__titre feuille__titre--bas" id="annulation-titre">Annuler cette réservation&nbsp;?</h2>
+          <p class="feuille__texte" id="annulation-texte"></p>
+          <button class="bouton" type="button" id="annulation-oui">Oui, annuler la course</button>
+          <button class="lien lien--encre" type="button" data-fermer>Garder ma réservation</button>
         </div>
 
         <div class="bulle" id="bulle" role="status" aria-live="polite"></div>
