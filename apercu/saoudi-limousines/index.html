@@ -28,7 +28,7 @@
       <li>Suivre le chauffeur, puis la course jusqu’à l’arrivée</li>
       <li>Côté chauffeur&nbsp;: accepter une course, lancer le guidage</li>
     </ul>
-    <p class="notice__note">Tout est simulé. Les véhicules, les tarifs, les chauffeurs et les trajets sont des exemples&nbsp;; rien n’est réservé ni payé.</p>
+    <p class="notice__note">Les véhicules, les tarifs, les chauffeurs et les trajets sont des exemples&nbsp;; rien n’est réservé ni payé. Seule la recherche d’adresse est réelle.</p>
     <p class="notice__signature">Aperçu réalisé par Nakio</p>
   </aside>
 
@@ -360,10 +360,10 @@
           </header>
           <div class="recherche">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
-            <input type="search" id="recherche" placeholder="Rechercher une adresse" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            <input type="search" id="recherche" placeholder="Adresse, gare, lieu…" aria-label="Rechercher une adresse" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
           </div>
-          <div class="feuille__corps" id="choix-liste"></div>
-          <p class="feuille__note">Adresses d’exemple. Dans l’application, la recherche couvre toutes les adresses.</p>
+          <div class="feuille__corps" id="choix-liste" aria-live="polite"></div>
+          <p class="feuille__note" id="choix-note"></p>
         </div>
 
         <!-- ───────── Feuille : préférences ───────── -->
@@ -397,8 +397,9 @@
           <details class="menu__apropos">
             <summary><span><strong>À propos de cet aperçu</strong><span>Ce qui est réel, ce qui est simulé</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></summary>
             <p>Cet aperçu a été préparé par Nakio pour Saoudi Limousines. Il montre à quoi l’application pourrait ressembler&nbsp;; tout peut encore changer selon vos priorités.</p>
-            <p>Les véhicules, les tarifs, les chauffeurs, les trajets, les durées, les préférences et les modes de règlement sont des exemples. Rien n’est réservé, rien n’est payé, et aucune information n’est enregistrée ni envoyée.</p>
-            <p>Dans l’espace chauffeur, le bouton «&nbsp;Ouvrir dans Waze&nbsp;» ouvre réellement Waze, vers l’adresse d’exemple de la course.</p>
+            <p>Les véhicules, les tarifs, les chauffeurs, les trajets, les durées, les préférences et les modes de règlement sont des exemples. Rien n’est réservé, rien n’est payé, et rien n’est enregistré.</p>
+            <p>La recherche d’adresse, elle, est réelle&nbsp;: elle interroge le service public de l’adresse (IGN). Seul le texte tapé lui est envoyé. La distance, la durée et le tracé restent des estimations de l’aperçu.</p>
+            <p>Dans l’espace chauffeur, le bouton «&nbsp;Ouvrir dans Waze&nbsp;» ouvre réellement Waze, vers l’adresse de la course.</p>
           </details>
           <button class="menu__ligne menu__ligne--simple" type="button" id="menu-recommencer">Recommencer l’aperçu</button>
         </div>

@@ -1,7 +1,9 @@
 /* Saoudi Limousines · aperçu de l'application
    Le parcours : accueil → trajet et horaire → véhicule → prix → confirmation → suivi du chauffeur,
    puis de la course → reçu. À côté : l'espace chauffeur.
-   Tout vit dans la page : aucune réservation, aucun paiement, aucune donnée envoyée. */
+   Tout vit dans la page : aucune réservation, aucun paiement, rien d'enregistré.
+   Une seule chose sort de la page : le texte tapé dans la recherche d'adresse, envoyé au service
+   public de l'adresse (voir « Le choix d'une adresse »). */
 (function () {
   'use strict';
 
@@ -60,13 +62,16 @@
   const euros = (n) => n + INS + '€';
   const dureeTexte = (h) => (h >= 10 ? 'La journée (10' + INS + 'h)' : h + INS + 'heures');
   const kmTexte = (km) => (km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)) + INS + 'km';
-  const minTexte = (m) => 'env.' + INS + (m < 20 ? Math.max(5, Math.round(m)) : Math.round(m / 5) * 5) + INS + 'min';
+  const minTexte = (m) => {
+    const a = m < 20 ? Math.max(5, Math.round(m)) : Math.round(m / 5) * 5;
+    return 'env.' + INS + (a < 90 ? a + INS + 'min' : Math.floor(a / 60) + INS + 'h' + (a % 60 ? INS + deux(a % 60) : ''));
+  };
   const lieuHtml = (id) => { const l = Plan.lieu(id); return l ? l.nom + ' <small>' + l.sous + '</small>' : ''; };
   const vehicule = (id) => VEHICULES.filter((v) => v.id === id)[0];
   const reglement = (id) => REGLEMENTS.filter((x) => x.id === id)[0] || REGLEMENTS[0];
   const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  // La pancarte n'a de sens qu'à la sortie d'un aéroport ou d'une gare.
-  const pancartePossible = (depart) => { const l = depart ? Plan.lieu(depart) : null; return !!l && (l.g === 'aeroports' || l.g === 'gares'); };
+  // La pancarte n'a de sens qu'à la sortie d'un aéroport ou d'une gare (d'exemple, ou trouvés par la recherche).
+  const pancartePossible = (depart) => { const l = depart ? Plan.lieu(depart) : null; return !!l && (l.g === 'aeroports' || l.g === 'gares' || !!l.accueil); };
   const optionsDe = (c) => OPTIONS.filter((o) => c.options && c.options[o.id] && (o.id !== 'pancarte' || pancartePossible(c.depart)));
 
   /* ---------- Le trajet et le prix ---------- */
@@ -302,30 +307,139 @@
   /* ---------- Le choix d'une adresse ---------- */
   let champCourant = 'depart';
   const sansAccent = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, '');
-  function listerAdresses(filtre) {
-    const groupes = groupesPour(champCourant), autre = etat[champCourant === 'depart' ? 'arrivee' : 'depart'], f = sansAccent(filtre || '').trim();
+  /* La recherche interroge le service public de l'adresse (l'autocomplétion de la Géoplateforme de l'IGN,
+     sans clé ni compte) : seul le texte tapé lui est envoyé, sans l'adresse de la page. Tant qu'on n'a
+     rien tapé, ou si le service ne répond pas, la feuille propose les lieux d'exemple.
+     L'aéroport d'un transfert, lui, se choisit dans une courte liste. */
+  const ADRESSES = 'https://data.geopf.fr/geocodage/completion', IDF = '75,77,78,91,92,93,94,95';
+  let trouvees = {}, recentes = [], attenteAdr = 0, demandeAdr = null;
+  const rechercheReelle = () => groupesPour(champCourant).join() !== 'aeroports';
+  const autreChamp = () => etat[champCourant === 'depart' ? 'arrivee' : 'depart'];
+  const ligneAdresse = (l) => '<button class="adresse" type="button" data-lieu="' + l.id + '"><span class="adresse__point"></span><span class="adresse__texte"><strong>' + l.nom + '</strong><span>' + l.sous + '</span></span></button>';
+  function exemplesHtml(filtre) {
+    const autre = autreChamp(), f = sansAccent(filtre || '').trim();
     let html = '';
-    groupes.forEach((g) => {
+    groupesPour(champCourant).forEach((g) => {
       const lignes = Plan.lieux.filter((l) => l.g === g && l.id !== autre && (!f || sansAccent(l.nom + ' ' + l.sous).indexOf(f) !== -1));
-      if (!lignes.length) { return; }
-      html += '<h3 class="groupe">' + Plan.groupes[g] + '</h3>';
-      html += lignes.map((l) => '<button class="adresse" type="button" data-lieu="' + l.id + '"><span class="adresse__point"></span><span class="adresse__texte"><strong>' + l.nom + '</strong><span>' + l.sous + '</span></span></button>').join('');
+      if (lignes.length) { html += '<h3 class="groupe">' + Plan.groupes[g] + '</h3>' + lignes.map(ligneAdresse).join(''); }
     });
-    $('#choix-liste').innerHTML = html || '<p class="vide">Aucune adresse d’exemple ne correspond. Dans l’application, la recherche trouvera toutes les adresses.</p>';
-    $('#choix-liste').scrollTop = 0;
+    return html;
+  }
+  const SERVICE = 'le service public de l’adresse (IGN), qui ne reçoit que le texte tapé.';
+  function poserListe(html, trouve) {
+    const l = $('#choix-liste'); l.classList.remove('attend'); l.innerHTML = html; l.scrollTop = 0;
+    // Au bas de la feuille : ce que montre la liste, et ce qui sort de la page.
+    $('#choix-note').textContent = !rechercheReelle() ? 'Aéroports proposés à titre d’exemple.'
+      : trouve ? 'Adresses trouvées par ' + SERVICE : 'Lieux d’exemple. La recherche interroge ' + SERVICE;
+  }
+  function arreterRecherche() {
+    clearTimeout(attenteAdr);
+    if (demandeAdr) { const d = demandeAdr; demandeAdr = null; d.abort(); }
+  }
+  // Sans recherche en cours : les adresses déjà choisies pendant la visite, puis les lieux d'exemple.
+  function listerExemples(filtre, avis) {
+    const autre = autreChamp(), reelle = rechercheReelle();
+    const vues = filtre || !reelle ? [] : recentes.filter((id) => id !== autre).map((id) => Plan.lieu(id)).filter(Boolean);
+    let html = (vues.length ? '<h3 class="groupe">Vos dernières adresses</h3>' + vues.map(ligneAdresse).join('') : '') + exemplesHtml(filtre);
+    if (!html) { html = avis ? exemplesHtml('') : '<p class="vide">La recherche commence à la troisième lettre.</p>'; }
+    poserListe((avis ? '<p class="avis">' + avis + '</p>' : '') + html);
+  }
+  // Une réponse du service devient une adresse de l'aperçu. Tout ce qui vient du service est échappé.
+  const arrondissement = (cp) => { const n = cp === '75116' ? 16 : +cp.slice(3); return /^75(0\d\d|116)$/.test(cp) && n >= 1 && n <= 20 ? n : 0; };
+  function versLieu(x) {
+    const cp = String(x.zipcode || ''), lieuDit = x.country === 'PositionOfInterest', n = arrondissement(cp);
+    const genre = lieuDit ? String(x.kind || '') : '';
+    const nom = String((lieuDit ? (x.names && x.names[0]) || x.street : '') || String(x.fulltext || x.street || '').replace(/,\s*\d{5}\s[^,]*$/, ''));
+    const commune = n ? 'Paris' : String(x.city || '').replace(/\s+\d+er?\s+Arrondissement$/i, '');
+    // Une ville entière : le service la donne sous plusieurs formes, on n'en garde qu'une.
+    const estVille = /administratif|municipality/i.test(genre || x.kind || '') || (!!commune && sansAccent(nom) === sansAccent(commune));
+    const villeNue = commune || (estVille ? nom : '');
+    const ville = estVille ? echapper(cp) : n ? 'Paris ' + n + '<sup>' + (n === 1 ? 'er' : 'e') + '</sup>' : echapper((cp ? cp + ' ' : '') + villeNue);
+    // Ce qui sert peu à un passager : la station de métro ou le parking qui portent le nom de la gare.
+    const mineur = /m[ée]tro|tram|parking|^poste|ch[âa]teau d.eau|r[ée]servoir/i.test(genre);
+    const accueil = !estVille && !mineur && (/gare|a[ée]ro(port|drome|gare)/i.test(genre) || /^(gare|a[ée]roport|a[ée]rogare|terminal)\b/i.test(nom));
+    const type = estVille ? 'Ville' : /gare/i.test(genre) ? 'Gare' : /a[ée]ro(port|drome|gare)/i.test(genre) ? 'Aéroport' : genre ? capitale(genre) : '';
+    return {
+      id: 'a' + (+x.y).toFixed(5) + '_' + (+x.x).toFixed(5), nom: echapper(nom), sous: (type ? echapper(type) + (ville ? ' · ' : '') : '') + ville,
+      ville: villeNue, lat: +x.y, lon: +x.x, accueil: accueil,
+      cle: estVille ? 'ville|' + sansAccent(nom) + '|' + cp : '',
+      mots: sansAccent(nom + ' ' + villeNue + ' ' + cp).split(/[^0-9a-z]+/), plat: sansAccent(nom).replace(/[^0-9a-z]+/g, ' ').trim(),
+      // Paris d'abord, puis la petite couronne, la grande, le reste de la France.
+      zone: /^75/.test(cp) ? 0 : /^9[234]/.test(cp) ? 1 : /^(77|78|91|95)/.test(cp) ? 2 : 3,
+      // Une gare ou un aéroport passent devant ; ce qui sert peu à un passager passe derrière.
+      poids: accueil ? 0 : mineur ? 2 : 1
+    };
+  }
+  // Le service ne classe ni par proximité ni par usage : on le fait ici. D'abord les adresses qui
+  // contiennent tous les mots tapés, celles dont le nom commence par le texte tapé, puis les plus
+  // proches de Paris, puis les gares et les aéroports.
+  const MOTS_VIDES = { de: 1, du: 1, des: 1, la: 1, le: 1, les: 1, et: 1, en: 1, sur: 1, sous: 1, aux: 1, au: 1 };
+  function listerTrouvees(q, resultats) {
+    const autre = autreChamp(), vus = {};
+    const mots = q.split(/[^0-9a-z]+/).filter((m) => m && !MOTS_VIDES[m] && (m.length > 1 || /\d/.test(m)));
+    const manque = (l) => mots.filter((m) => !l.mots.some((w) => w.indexOf(m) === 0)).length;
+    // « de », « du », « la » ne comptent pas : « avenue du Mont… » commence bien par « avenue mont ».
+    const sansVides = (s) => s.split(' ').filter((m) => !MOTS_VIDES[m]).join(' ');
+    const plat = sansVides(q.replace(/[^0-9a-z]+/g, ' ').trim()), ailleurs = (l) => (sansVides(l.plat).indexOf(plat) === 0 ? 0 : 1);
+    const neuf = (l) => { const t = l.cle || l.nom + '|' + l.sous; if (vus[l.id] || vus[t]) { return false; } vus[l.id] = vus[t] = true; return true; };
+    const lieux = resultats.filter((x) => x && isFinite(+x.x) && isFinite(+x.y) && (x.fulltext || x.street)).map(versLieu)
+      .filter((l) => l.nom && l.id !== autre && neuf(l))
+      .map((l, i) => ({ l: l, i: i, m: manque(l), d: ailleurs(l) }))
+      .sort((a, b) => (a.m - b.m) || (a.d - b.d) || (a.l.zone - b.l.zone) || (a.l.poids - b.l.poids) || (a.i - b.i)).slice(0, 7).map((x) => x.l);
+    trouvees = {}; lieux.forEach((l) => { trouvees[l.id] = l; });
+    if (lieux.length) { poserListe(lieux.map(ligneAdresse).join(''), true); return; }
+    poserListe('<p class="avis">Aucune adresse trouvée pour «' + INS + echapper(q) + INS + '». Vérifiez l’orthographe, ou ajoutez la ville.</p>' + exemplesHtml(q));
+  }
+  // Trois demandes ensemble : Paris (le service ne sait pas le privilégier, on ajoute « paris » au
+  // texte), l'Île-de-France, puis la France entière pour un aéroport de province ou une ville de
+  // bord de mer. Si l'une échoue, les autres suffisent.
+  function interroger(q) {
+    const ctl = new AbortController(), delai = setTimeout(() => ctl.abort(), 6000);
+    const demander = (texte, territoire) => fetch(
+      ADRESSES + '?text=' + encodeURIComponent(texte) + '&terr=' + territoire + '&type=StreetAddress,PositionOfInterest&maximumResponses=10',
+      { signal: ctl.signal, referrerPolicy: 'no-referrer', credentials: 'omit' })
+      .then((rep) => { if (!rep.ok) { throw new Error('HTTP ' + rep.status); } return rep.json(); })
+      .then((d) => (d && d.results) || [], () => null);
+    demandeAdr = ctl;
+    Promise.all([/\bparis\b/.test(q) ? [] : demander(q + ' paris', IDF), demander(q, IDF), demander(q, 'METROPOLE')]).then((r) => {
+      clearTimeout(delai);
+      // Une demande remplacée par la suivante se tait ; une vraie panne rend la main aux lieux d'exemple.
+      if (demandeAdr !== ctl) { return; }
+      demandeAdr = null;
+      if (!r[1] && !r[2]) { listerExemples(q, 'La recherche d’adresses ne répond pas pour l’instant. Voici des lieux d’exemple.'); return; }
+      listerTrouvees(q, (r[0] || []).concat(r[1] || [], r[2] || []));
+    });
+  }
+  function chercher(texte) {
+    // Le service attend au moins trois caractères, commençant par une lettre ou un chiffre.
+    const q = sansAccent(texte).replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/^[^0-9a-z]+/, '').replace(/\s+/g, ' ').trim();
+    arreterRecherche();
+    if (!rechercheReelle() || q.length < 3) { listerExemples(texte.trim(), ''); return; }
+    $('#choix-liste').classList.add('attend');
+    attenteAdr = setTimeout(() => interroger(q), 300);
   }
   function ouvrirChoix(champ) {
     champCourant = champ;
+    const reelle = rechercheReelle();
     $('#choix-titre').textContent = libelles()[champ][0];
-    $('#recherche').value = '';
-    listerAdresses('');
+    $('#recherche').value = ''; $('#choix .recherche').hidden = !reelle;
+    arreterRecherche(); listerExemples('', '');
     ouvrirFeuille('choix');
   }
   function construireChoix() {
-    $('#recherche').addEventListener('input', (e) => listerAdresses(e.target.value));
+    const champ = $('#recherche');
+    champ.addEventListener('input', (e) => chercher(e.target.value));
+    // « Rechercher » sur le clavier du téléphone : le clavier se range, les résultats restent.
+    champ.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); champ.blur(); } });
     $('#choix-liste').addEventListener('click', (e) => {
       const b = e.target.closest('.adresse'); if (!b) { return; }
-      etat[champCourant] = b.dataset.lieu; majTrajet(); fermerFeuille();
+      const id = b.dataset.lieu;
+      // Une adresse trouvée par la recherche se raccorde au plan au moment où on la choisit.
+      if (trouvees[id]) { Plan.ajouter(trouvees[id]); }
+      const l = Plan.lieu(id); if (!l) { return; }
+      if (l.reel) { recentes = [id].concat(recentes.filter((x) => x !== id)).slice(0, 3); }
+      arreterRecherche();
+      etat[champCourant] = id; majTrajet(); fermerFeuille();
     });
   }
 
@@ -417,7 +531,7 @@
     majReglages();
     $('#prix-note').textContent = c.service === 'disposition' ? dureeTexte(c.duree) + ', connu avant de confirmer' : 'Connu avant de confirmer';
     $('#mesure').textContent = it ? kmTexte(it.km) + ' · ' + minTexte(it.min) : SERVICES.disposition.titre + ' · ' + dureeTexte(c.duree).toLowerCase();
-    cartePrix.trajet(it, { depart: c.depart, marges: { h: 34, b: 56, g: 46, d: 46 } });
+    cartePrix.trajet(it, { depart: c.depart, arrivee: c.arrivee, marges: { h: 34, b: 56, g: 46, d: 46 } });
   };
   quitter.prix = () => cartePrix.arreter();
 
@@ -475,6 +589,12 @@
   const allumer = (n) => $$('#graduation i').forEach((t, i) => t.classList.toggle('on', i < n));
   const graduer = (n) => { $('#graduation').innerHTML = new Array(n + 1).join('<i class="on"></i>'); };
   const margesSuivi = () => ({ h: 70, b: $('#suivi-feuille').offsetHeight });
+  // Le temps restant : en minutes, ou en heures pour un long trajet.
+  const poserReste = (m) => {
+    const long = m >= 100;
+    $('#suivi-min').textContent = long ? Math.floor(m / 60) + INS + 'h' + INS + deux(m % 60) : m;
+    $('#suivi-minutes').classList.toggle('suivi__minutes--long', long);
+  };
   function finSuivi(bouton, mention) {
     $('#suivi-action').textContent = bouton;
     $('#suivi-mention').textContent = mention; $('#suivi-mention').hidden = !mention;
@@ -488,12 +608,12 @@
     $('#suivi-statut').textContent = 'Votre chauffeur est en route';
     $('#suivi-lieu').innerHTML = 'Rendez-vous : ' + l.nom;
     $('#suivi-vehicule').textContent = v.nom + ' · ' + PLAQUE;
-    $('#suivi-min').textContent = ap.min;
+    poserReste(ap.min);
     graduer(ap.min);
     carteSuivi.suivi(ap, {
       duree: 30, texte: 'Rendez-vous', marges: margesSuivi,
       surMinute: (reste) => {
-        $('#suivi-min').textContent = Math.max(reste, 1); allumer(reste);
+        poserReste(Math.max(reste, 1)); allumer(reste);
         if (reste <= 2 && reste > 0) { $('#suivi-statut').textContent = 'Votre chauffeur arrive'; }
       },
       surArrivee: () => {
@@ -524,11 +644,12 @@
     poserPhase('course');
     $('#suivi-statut').textContent = 'En route vers votre destination';
     $('#suivi-lieu').innerHTML = d.nom + '<br>Arrivée vers ' + heureTexte(fin);
-    $('#suivi-min').textContent = total;
+    poserReste(total);
     graduer(12);
     carteSuivi.suivi({ trace: it.trace, min: total }, {
-      duree: 24, texte: 'Destination', arrivee: true, enchaine: true, sMin: 4, marges: margesSuivi,
-      surMinute: (reste) => { $('#suivi-min').textContent = Math.max(reste, 1); },
+      // Un long trajet : la caméra recule assez pour garder la voiture et la destination à l'image.
+      duree: 24, texte: 'Destination', arrivee: true, enchaine: true, sMin: Math.min(4, 150 / Math.max(it.trace.L, 1)), marges: margesSuivi,
+      surMinute: (reste) => poserReste(Math.max(reste, 1)),
       surAvance: (k) => { const n = Math.ceil(12 * (1 - k) - 0.001); if (n !== traits) { traits = n; allumer(n); } },
       surArrivee: () => {
         poserPhase('arrivee');
@@ -734,6 +855,7 @@
     });
     $('#menu-recommencer').addEventListener('click', () => {
       etat.course = null; etat.derniere = null; etat.modif = false; etat.depart = null; etat.arrivee = null; etat.vol = ''; $('#vol').value = '';
+      recentes = [];
       etat.options = { calme: false, siege: false, volume: false, pancarte: false }; etat.message = ''; etat.reglement = 'bord'; $('#message').value = '';
       fermerFeuille(); setTimeout(() => { entrer.accueil(); dire('L’aperçu est remis à zéro.'); }, 60);
     });

@@ -1,7 +1,8 @@
 /* Saoudi Limousines · aperçu de l'application
    Le plan de nuit : Paris dessiné en code (la Seine, les grands axes, le périphérique,
    les routes des aéroports), un calcul d'itinéraire et trois façons de l'animer.
-   Aucune carte externe, aucune donnée envoyée : tout est calculé dans la page. */
+   Aucune carte externe : le plan et les itinéraires sont calculés dans la page.
+   Une adresse réelle, trouvée par la recherche, vient s'y raccorder (voir « ajouter »). */
 (function () {
   'use strict';
 
@@ -205,8 +206,8 @@
     ['a', ['orleans', [48.8000, 2.3280], [48.7750, 2.3320], [48.7550, 2.3400], 'orly']],
     // A13 : Versailles
     ['a', ['auteuil', [48.8440, 2.2300], [48.8420, 2.1900], [48.8350, 2.1500], [48.8300, 2.1300], 'versaillesch']],
-    // A4 (pour le dessin)
-    ['a', ['bercy', [48.8210, 2.4200], [48.8250, 2.4800], [48.8330, 2.5500], [48.8400, 2.6200]]]
+    // A4 : Marne-la-Vallée
+    ['a', ['bercy', [48.8210, 2.4200], [48.8250, 2.4800], [48.8330, 2.5500], [48.8400, 2.6200], [48.8360, 2.6900], [48.8440, 2.7850]]]
   ];
 
   /* ---------- La Seine, la Marne, les îles, les jardins ---------- */
@@ -402,36 +403,113 @@
     ctx.lineTo(p1.x, p1.y);
   }
 
-  function lieu(id) { for (var i = 0; i < LIEUX.length; i++) { if (LIEUX[i].id === id) { return LIEUX[i]; } } return null; }
+  var AUTRES = {};
+  function lieu(id) { for (var i = 0; i < LIEUX.length; i++) { if (LIEUX[i].id === id) { return LIEUX[i]; } } return AUTRES[id] || null; }
   /* Les coordonnées réelles d'une adresse de l'aperçu, pour la confier à un GPS (Waze) :
      le point « gps » quand l'adresse en a un (dépose plus juste que le point du plan), sinon le point du plan.
      Contrôlés sur la carte de Waze le 08/12/2026 : Ponthieu, Montaigne, George-V, Vendôme, Concorde. */
   function gps(id) { var l = lieu(id), p = l ? (l.gps || PTS[l.n]) : null; return p ? { lat: p[0], lon: p[1] } : null; }
 
-  /* Un itinéraire entre deux adresses de l'aperçu. */
-  var TRAFIC = 1.4;
+  /* ---------- Une adresse réelle, trouvée par la recherche ----------
+     Elle devient un point du plan, à ses vraies coordonnées, relié aux voies dessinées les plus
+     proches (trois au plus). L'itinéraire, la durée et le prix se calculent ensuite comme pour une
+     adresse d'exemple. Loin des voies dessinées, le raccord est une ligne droite : distance et durée
+     y sont estimées (un détour moyen, une vitesse qui monte avec la distance et hors de Paris). */
+  var TRAFIC = 1.4, DETOUR = 1.22;
+  // La vitesse de départ d'un raccord : 15 km/h dans Paris, jusqu'à 37 km/h à quinze kilomètres du centre.
+  function allure(p) { return 15 + 22 * borne((Math.hypot(p.x, p.y) - 5) / 10, 0, 1); }
+  function minutesRaccord(d, v0) { return d * DETOUR / (v0 + (140 - v0) * (1 - Math.exp(-d / 60))) * 60; }
+  function relier(a, b, d, w) { a.e.push({ to: b, d: d, w: w }); b.e.push({ to: a, d: d, w: w }); }
+  function ajouter(o) {
+    if (AUTRES[o.id]) { return AUTRES[o.id]; }
+    var p = xy(o.lat, o.lon), pieds = [], faits = {}, i, k, v, a, b, ux, uy, l2, t, d, m, f, q, da, db;
+    // Le point le plus proche sur chaque voie
+    for (i = 0; i < voies.length; i++) {
+      v = voies[i]; m = null;
+      for (k = 1; k < v.pts.length; k++) {
+        a = v.pts[k - 1]; b = v.pts[k]; ux = b.x - a.x; uy = b.y - a.y; l2 = ux * ux + uy * uy;
+        t = l2 > 0 ? borne(((p.x - a.x) * ux + (p.y - a.y) * uy) / l2, 0, 1) : 0;
+        d = Math.hypot(p.x - a.x - ux * t, p.y - a.y - uy * t);
+        if (!m || d < m.d) { m = { d: d, x: a.x + ux * t, y: a.y + uy * t, t: t, a: a, b: b, cls: v.cls }; }
+      }
+      if (m) { pieds.push(m); }
+    }
+    pieds.sort(function (g, h) { return g.d - h.d; });
+    var n = { id: '@' + o.id, x: p.x, y: p.y, e: [] }, seuil = Math.max(pieds[0].d * 2.5, pieds[0].d + 0.6), v0 = allure(p);
+    noeuds[n.id] = n;
+    for (i = 0; i < pieds.length && i < 4 && pieds[i].d <= seuil; i++) {
+      f = pieds[i];
+      if (f.t < 0.03) { q = f.a; } else if (f.t > 0.97) { q = f.b; }
+      else {
+        // Un point d'entrée au milieu de la voie
+        q = { id: n.id + '/' + i, x: f.x, y: f.y, e: [] }; noeuds[q.id] = q;
+        da = Math.hypot(q.x - f.a.x, q.y - f.a.y); db = Math.hypot(q.x - f.b.x, q.y - f.b.y);
+        relier(q, f.a, da, da / VITESSE[f.cls] * 60); relier(q, f.b, db, db / VITESSE[f.cls] * 60);
+      }
+      if (faits[q.id]) { continue; }
+      faits[q.id] = true;
+      relier(n, q, f.d, minutesRaccord(f.d, v0));
+    }
+    AUTRES[o.id] = {
+      id: o.id, nom: o.nom, sous: o.sous, ville: o.ville || '', g: 'adresse', n: n.id, gps: [o.lat, o.lon],
+      reel: true, accueil: !!o.accueil, loin: pieds[0].d > 4
+    };
+    return AUTRES[o.id];
+  }
+
+  /* Un itinéraire entre deux adresses, d'exemple ou réelles. */
   function itineraire(deId, versId) {
     var a = lieu(deId), b = lieu(versId);
     if (!a || !b) { return null; }
-    var r = distances(a.n);
-    if (r.dist[b.n] === undefined) { return null; }
-    var tr = trace(remonter(r.prec, b.n));
-    return { trace: tr, km: tr.L * 1.06, min: r.dist[b.n] * TRAFIC + 3 };
+    var r = distances(a.n), na = noeuds[a.n], nb = noeuds[b.n], tr, n, bouts = 0;
+    var parPlan = r.dist[b.n] === undefined ? Infinity : r.dist[b.n];
+    // Deux adresses réelles : la ligne directe, quand passer par les voies du plan serait un vrai détour
+    // (deux numéros d'une même rue, deux adresses d'une ville lointaine).
+    var vol = Math.hypot(na.x - nb.x, na.y - nb.y), v0 = (allure(na) + allure(nb)) / 2;
+    var droit = a.reel && b.reel ? minutesRaccord(vol, v0) : Infinity;
+    if (parPlan === Infinity && droit === Infinity) { return null; }
+    if (droit < parPlan * 0.6) { tr = trace([na, nb]); return { trace: tr, km: tr.L * DETOUR, min: droit * TRAFIC + 3 }; }
+    tr = trace(remonter(r.prec, b.n)); n = tr.pts.length;
+    if (!a.reel && !b.reel) { return { trace: tr, km: tr.L * 1.06, min: parPlan * TRAFIC + 3 }; }
+    // Les raccords en ligne droite comptent avec leur détour ; le reste suit les voies du plan.
+    if (n > 1 && a.reel) { bouts += tr.cum[1]; }
+    if (n > 2 && b.reel) { bouts += tr.L - tr.cum[n - 2]; }
+    // Le plan ne dessine que les grands axes : quand il impose un détour, les chiffres annoncés
+    // restent ceux d'un trajet vraisemblable entre les deux points.
+    return {
+      trace: tr, km: Math.min((tr.L - bouts) * 1.06 + bouts * DETOUR, vol * 1.45 + 0.3),
+      min: Math.min(parPlan, minutesRaccord(vol, v0) * 1.3) * TRAFIC + 3
+    };
   }
 
-  /* L'approche du chauffeur : il part d'un point du plan situé à quelques minutes. */
+  /* L'approche du chauffeur : il part d'un point du plan situé à quelques minutes.
+     Autour d'une adresse loin des voies dessinées, aucun point n'est à la bonne distance :
+     il part alors du chemin lui-même, à la bonne durée de l'arrivée. */
   function approche(lieuId, minutes) {
     var l = lieu(lieuId); if (!l) { return null; }
-    var r = distances(l.n), cible = (minutes || 8) / TRAFIC, meilleur = null, ecart = Infinity, k, e, arrivee = noeuds[l.n];
+    var r = distances(l.n), cible = (minutes || 8) / TRAFIC, meilleur = null, ecart = Infinity, k, e, i, f, t0, t1, arrivee = noeuds[l.n];
     for (k in r.dist) {
-      if (k === l.n) { continue; }
+      // Ni l'adresse elle-même, ni une autre adresse cherchée : le chauffeur vient d'un point du plan.
+      if (k === l.n || k.charAt(0) === '@') { continue; }
       e = Math.abs(r.dist[k] - cible);
       // À écart égal, on préfère le point le plus éloigné à vol d'oiseau : l'arrivée se lit mieux.
       e -= Math.min(0.25, Math.hypot(noeuds[k].x - arrivee.x, noeuds[k].y - arrivee.y) * 0.05);
       if (e < ecart) { ecart = e; meilleur = k; }
     }
-    var pts = remonter(r.prec, meilleur).reverse();
-    return { trace: trace(pts), min: Math.max(2, Math.round(r.dist[meilleur] * TRAFIC)) };
+    if (meilleur === null) { return null; }
+    var pts = remonter(r.prec, meilleur).reverse(), min = r.dist[meilleur];
+    if (min > cible * 1.5) {
+      for (i = 1; i < pts.length; i++) {
+        t0 = r.dist[pts[i - 1].id]; t1 = r.dist[pts[i].id];
+        if (t1 <= cible) {
+          f = t0 > t1 ? (t0 - cible) / (t0 - t1) : 0;
+          pts = [{ x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * f, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * f }].concat(pts.slice(i));
+          break;
+        }
+      }
+      min = cible;
+    }
+    return { trace: trace(pts), min: Math.max(2, Math.round(min * TRAFIC)) };
   }
 
   /* ---------- Le dessin ---------- */
@@ -531,7 +609,7 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     for (i = 0; i < noms.length; i++) {
       n = noms[i];
-      if (s < n.min || s > n.max) { continue; }
+      if (s < n.min || s > n.max || (n.teinte === 'lieu' && s < 2.2)) { continue; }
       X = (n.x - cam.x) * s + w / 2; Y = (n.y - cam.y) * s + h / 2;
       if (X < -80 || X > w + 80 || Y < -20 || Y > h + 20) { continue; }
       ctx.font = 'italic 400 ' + (n.teinte === 'voie' ? 11.5 : 12.5) + 'px ' + SERIF;
@@ -693,12 +771,12 @@
   /* Scène 2 : le trajet avant de confirmer. Le fil se tend du départ à la destination. */
   Carte.prototype.trajet = function (it, o) {
     var moi = this, ctx = this.ctx, t0 = 0, tr = it ? it.trace : null;
-    var depart = noeuds[lieu(o.depart).n];
+    var lDep = lieu(o.depart), lArr = o.arrivee ? lieu(o.arrivee) : null, depart = noeuds[lDep.n];
     this.jouer(function (t) {
       if (!t0) { t0 = t; }
       var m = o.marges || { h: 34, b: 34, g: 44, d: 44 }, av = calme ? 1 : borne((t - t0 - 250) / 1500, 0, 1), k = 1 - Math.pow(1 - av, 3);
       if (tr) {
-        moi.cam = cadrage(tr.pts, moi.w, moi.h, m, 150, 3);
+        moi.cam = cadrage(tr.pts, moi.w, moi.h, m, 150, 0.12);
       } else {
         moi.cam = { x: depart.x, y: depart.y - (m.h - m.b) / (2 * 120), s: 120 };
       }
@@ -716,6 +794,11 @@
         ctx.beginPath(); ctx.arc(de.x, de.y, 62, 0, 6.2832); ctx.strokeStyle = 'rgba(' + C.or + ',.5)'; ctx.setLineDash([2, 5]); ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
       }
       repereDepart(ctx, de, calme ? 0 : t, '', '');
+      // Loin des voies dessinées, le nom de la ville situe le repère.
+      if (lDep.loin && lDep.ville) { etiquette(ctx, lDep.ville, de.x + (de.x > moi.w / 2 ? -14 : 14), de.y, de.x > moi.w / 2 ? 'right' : 'left'); }
+      if (tr && k > 0.98 && lArr && lArr.loin && lArr.ville && !(lDep.loin && lDep.ville === lArr.ville)) {
+        etiquette(ctx, lArr.ville, fe.x + (fe.x > moi.w / 2 ? -14 : 14), fe.y, fe.x > moi.w / 2 ? 'right' : 'left');
+      }
       if (calme || t - t0 > 9000) { moi.arreter(); }
     });
   };
@@ -788,7 +871,7 @@
   }
 
   window.Plan = {
-    lieux: LIEUX, groupes: GROUPES, lieu: lieu, gps: gps,
+    lieux: LIEUX, groupes: GROUPES, lieu: lieu, gps: gps, ajouter: ajouter,
     itineraire: itineraire, approche: approche,
     Carte: Carte, seineSvg: seineSvg, verifier: verifier
   };
