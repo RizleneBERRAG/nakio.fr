@@ -8,6 +8,26 @@
 <meta name="format-detection" content="telephone=no">
 <title>Saoudi Limousines · Aperçu de l’application</title>
 <meta name="description" content="Premier aperçu de l’application Saoudi Limousines, préparé par Nakio. Démonstration : rien n’est réservé ni payé.">
+<!-- La carte qui s'affiche quand le lien est envoyé par message. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Nakio">
+<meta property="og:title" content="Saoudi Limousines · Aperçu de l’application">
+<meta property="og:description" content="Premier aperçu, à ouvrir sur votre téléphone. Démonstration préparée par Nakio : rien n’est réservé ni payé.">
+<meta property="og:url" content="https://nakio.fr/apercu/saoudi-limousines/">
+<meta property="og:image" content="https://nakio.fr/apercu/saoudi-limousines/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Saoudi Limousines, premier aperçu de votre application">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Ajoutée à l'écran d'accueil du téléphone, la page s'ouvre en plein écran, comme une application. -->
+<link rel="manifest" href="assets/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Saoudi Limousines">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icone-192.png">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -223,7 +243,7 @@
           <footer class="pied pied--prix">
             <div class="prix">
               <div class="prix__texte">
-                <p class="prix__nom">Prix fixe</p>
+                <p class="prix__nom" id="prix-nom">Prix fixe</p>
                 <p class="prix__note" id="prix-note">Connu avant de confirmer</p>
               </div>
               <p class="prix__montant" id="montant"></p>

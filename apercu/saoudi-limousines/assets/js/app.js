@@ -82,9 +82,12 @@
     if (memo.cle !== cle) { memo = { cle: cle, it: Plan.itineraire(etat.depart, etat.arrivee) }; }
     return memo.it;
   }
+  // Exemple de règle, à fixer avec M. Amghar : au-delà de 150 km, pas de prix affiché, un devis.
+  const LOIN = 150;
   function prix(v) {
     if (etat.service === 'disposition') { return v.heure * etat.duree; }
     const it = trajet(); if (!it) { return v.mini; }
+    if (it.km > LOIN) { return null; }
     return Math.round(Math.max(v.mini, v.base + v.km * it.km) / 5) * 5;
   }
 
@@ -326,22 +329,24 @@
     return html;
   }
   const SERVICE = 'le service public de l’adresse (IGN), qui ne reçoit que le texte tapé.';
-  function poserListe(html, trouve) {
+  function poserListe(html, trouve, hotels) {
     const l = $('#choix-liste'); l.classList.remove('attend'); l.innerHTML = html; l.scrollTop = 0;
     // Au bas de la feuille : ce que montre la liste, et ce qui sort de la page.
     $('#choix-note').textContent = !rechercheReelle() ? 'Aéroports proposés à titre d’exemple.'
-      : trouve ? 'Adresses trouvées par ' + SERVICE : 'Lieux d’exemple. La recherche interroge ' + SERVICE;
+      : trouve ? (hotels ? 'Hôtels : liste de l’aperçu. Adresses : ' : 'Adresses trouvées par ') + SERVICE
+      : 'Lieux d’exemple. La recherche interroge ' + SERVICE;
   }
   function arreterRecherche() {
     clearTimeout(attenteAdr);
     if (demandeAdr) { const d = demandeAdr; demandeAdr = null; d.abort(); }
   }
   // Sans recherche en cours : les adresses déjà choisies pendant la visite, puis les lieux d'exemple.
-  function listerExemples(filtre, avis) {
+  function listerExemples(filtre, avis, tete) {
     const autre = autreChamp(), reelle = rechercheReelle();
     const vues = filtre || !reelle ? [] : recentes.filter((id) => id !== autre).map((id) => Plan.lieu(id)).filter(Boolean);
-    let html = (vues.length ? '<h3 class="groupe">Vos dernières adresses</h3>' + vues.map(ligneAdresse).join('') : '') + exemplesHtml(filtre);
-    if (!html) { html = avis ? exemplesHtml('') : '<p class="vide">La recherche commence à la troisième lettre.</p>'; }
+    const exemples = exemplesHtml(filtre);
+    let html = (tete || '') + (vues.length ? '<h3 class="groupe">Vos dernières adresses</h3>' + vues.map(ligneAdresse).join('') : '') + (exemples || (avis ? exemplesHtml('') : ''));
+    if (!html) { html = '<p class="vide">La recherche commence à la troisième lettre.</p>'; }
     poserListe((avis ? '<p class="avis">' + avis + '</p>' : '') + html);
   }
   // Une réponse du service devient une adresse de l'aperçu. Tout ce qui vient du service est échappé.
@@ -374,8 +379,36 @@
   // contiennent tous les mots tapés, celles dont le nom commence par le texte tapé, puis les plus
   // proches de Paris, puis les gares et les aéroports.
   const MOTS_VIDES = { de: 1, du: 1, des: 1, la: 1, le: 1, les: 1, et: 1, en: 1, sur: 1, sous: 1, aux: 1, au: 1 };
+  // Quelques grands hôtels parisiens, que le service public de l'adresse ne connaît pas par leur nom.
+  // De simples destinations, à leur adresse publique (vérifiée le 09/12/2026) : ni partenaires, ni
+  // recommandations. La liste est un exemple, à revoir avec M. Amghar.
+  const HOTELS = [
+    ['Ritz Paris', '15 place Vendôme', 1, 48.86796, 2.32889],
+    ['Hôtel Plaza Athénée', '25 avenue Montaigne', 8, 48.86623, 2.30436],
+    ['Four Seasons George V', '31 avenue George-V', 8, 48.86879, 2.30083],
+    ['Le Meurice', '228 rue de Rivoli', 1, 48.86519, 2.32810],
+    ['Hôtel de Crillon', '10 place de la Concorde', 8, 48.86729, 2.32114],
+    ['Le Bristol Paris', '112 rue du Faubourg-Saint-Honoré', 8, 48.87168, 2.31477],
+    ['Shangri-La Paris', '10 avenue d’Iéna', 16, 48.86378, 2.29322],
+    ['The Peninsula Paris', '19 avenue Kléber', 16, 48.87102, 2.29332],
+    ['Hôtel Lutetia', '45 boulevard Raspail', 6, 48.85117, 2.32716],
+    ['Mandarin Oriental Paris', '251 rue Saint-Honoré', 1, 48.86708, 2.32714],
+    ['Le Royal Monceau', '37 avenue Hoche', 8, 48.87577, 2.30029]
+  ].map((h, i) => ({
+    id: 'h' + i, nom: h[0], sous: 'Hôtel · ' + h[1] + ', Paris ' + h[2] + '<sup>' + (h[2] === 1 ? 'er' : 'e') + '</sup>',
+    ville: 'Paris', lat: h[3], lon: h[4], accueil: false, mots: sansAccent(h[0]).split(/[^0-9a-z]+/).filter(Boolean)
+  }));
+  const MOTS_HOTEL = { hotel: 1, hotels: 1, palace: 1, palaces: 1, paris: 1, the: 1 };
+  // « hôtel » seul donne toute la liste ; sinon chaque mot tapé (quatre lettres au moins) doit
+  // commencer un mot du nom : « ritz », « plaza », « george », « royal monceau ».
+  function hotelsPour(q) {
+    const tous = q.split(/[^0-9a-z]+/).filter(Boolean), autre = autreChamp();
+    const mots = tous.filter((m) => !MOTS_VIDES[m] && !MOTS_HOTEL[m]);
+    if (!mots.length && !tous.some((m) => /^(hotel|palace)s?$/.test(m))) { return []; }
+    return HOTELS.filter((h) => h.id !== autre && mots.every((m) => m.length > 3 && h.mots.some((w) => !MOTS_HOTEL[w] && w.indexOf(m) === 0)));
+  }
   function listerTrouvees(q, resultats) {
-    const autre = autreChamp(), vus = {};
+    const autre = autreChamp(), vus = {}, hotels = hotelsPour(q);
     const mots = q.split(/[^0-9a-z]+/).filter((m) => m && !MOTS_VIDES[m] && (m.length > 1 || /\d/.test(m)));
     const manque = (l) => mots.filter((m) => !l.mots.some((w) => w.indexOf(m) === 0)).length;
     // « de », « du », « la » ne comptent pas : « avenue du Mont… » commence bien par « avenue mont ».
@@ -385,9 +418,12 @@
     const lieux = resultats.filter((x) => x && isFinite(+x.x) && isFinite(+x.y) && (x.fulltext || x.street)).map(versLieu)
       .filter((l) => l.nom && l.id !== autre && neuf(l))
       .map((l, i) => ({ l: l, i: i, m: manque(l), d: ailleurs(l) }))
-      .sort((a, b) => (a.m - b.m) || (a.d - b.d) || (a.l.zone - b.l.zone) || (a.l.poids - b.l.poids) || (a.i - b.i)).slice(0, 7).map((x) => x.l);
-    trouvees = {}; lieux.forEach((l) => { trouvees[l.id] = l; });
-    if (lieux.length) { poserListe(lieux.map(ligneAdresse).join(''), true); return; }
+      .sort((a, b) => (a.m - b.m) || (a.d - b.d) || (a.l.zone - b.l.zone) || (a.l.poids - b.l.poids) || (a.i - b.i))
+      .slice(0, Math.max(0, 7 - hotels.length)).map((x) => x.l);
+    // Les hôtels reconnus par leur nom passent devant les adresses.
+    const tous = hotels.concat(lieux);
+    trouvees = {}; tous.forEach((l) => { trouvees[l.id] = l; });
+    if (tous.length) { poserListe(tous.map(ligneAdresse).join(''), true, hotels.length > 0); return; }
     poserListe('<p class="avis">Aucune adresse trouvée pour «' + INS + echapper(q) + INS + '». Vérifiez l’orthographe, ou ajoutez la ville.</p>' + exemplesHtml(q));
   }
   // Trois demandes ensemble : Paris (le service ne sait pas le privilégier, on ajoute « paris » au
@@ -406,7 +442,12 @@
       // Une demande remplacée par la suivante se tait ; une vraie panne rend la main aux lieux d'exemple.
       if (demandeAdr !== ctl) { return; }
       demandeAdr = null;
-      if (!r[1] && !r[2]) { listerExemples(q, 'La recherche d’adresses ne répond pas pour l’instant. Voici des lieux d’exemple.'); return; }
+      if (!r[1] && !r[2]) {
+        // Les hôtels de la liste restent trouvables sans le service.
+        const h = hotelsPour(q); trouvees = {}; h.forEach((l) => { trouvees[l.id] = l; });
+        listerExemples(q, 'La recherche d’adresses ne répond pas pour l’instant. Voici des lieux d’exemple.', h.map(ligneAdresse).join(''));
+        return;
+      }
       listerTrouvees(q, (r[0] || []).concat(r[1] || [], r[2] || []));
     });
   }
@@ -415,6 +456,9 @@
     const q = sansAccent(texte).replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/^[^0-9a-z]+/, '').replace(/\s+/g, ' ').trim();
     arreterRecherche();
     if (!rechercheReelle() || q.length < 3) { listerExemples(texte.trim(), ''); return; }
+    // Un hôtel de la liste s'affiche tout de suite ; les adresses le rejoignent quand le service répond.
+    const h = hotelsPour(q);
+    if (h.length) { trouvees = {}; h.forEach((l) => { trouvees[l.id] = l; }); poserListe(h.map(ligneAdresse).join(''), true, true); }
     $('#choix-liste').classList.add('attend');
     attenteAdr = setTimeout(() => interroger(q), 300);
   }
@@ -459,8 +503,9 @@
     $$('#gamme .gamme__ligne').forEach((b) => {
       const w = vehicule(b.dataset.v);
       b.setAttribute('aria-checked', b.dataset.v === etat.vehicule);
-      $('.gamme__prix strong', b).textContent = euros(prix(w));
-      $('.gamme__prix span', b).textContent = etat.service === 'disposition' ? euros(w.heure) + ' l’heure' : 'prix fixe';
+      const p = prix(w);
+      $('.gamme__prix strong', b).textContent = p === null ? 'Sur devis' : euros(p);
+      $('.gamme__prix span', b).textContent = p === null ? 'longue distance' : etat.service === 'disposition' ? euros(w.heure) + ' l’heure' : 'prix fixe';
     });
     $$('#vitrine > div').forEach((d) => {
       const on = d.dataset.v === etat.vehicule;
@@ -527,9 +572,15 @@
   entrer.prix = () => {
     const c = courseEnCours(), it = trajet();
     $('#recap').innerHTML = lignesRecap(c).map((l) => '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>').join('');
-    $('#montant').innerHTML = c.prix + '<small>€</small>';
+    // Longue distance : pas de prix inventé, la demande part en devis (simulé).
+    const devis = c.prix === null;
+    $('#montant').innerHTML = devis ? 'Sur devis' : c.prix + '<small>€</small>';
+    $('#montant').classList.toggle('prix__montant--devis', devis);
+    $('#prix-nom').textContent = devis ? 'Longue distance' : 'Prix fixe';
+    $('#confirmer').textContent = devis ? 'Demander un devis' : 'Confirmer la réservation';
     majReglages();
-    $('#prix-note').textContent = c.service === 'disposition' ? dureeTexte(c.duree) + ', connu avant de confirmer' : 'Connu avant de confirmer';
+    $('#prix-note').textContent = devis ? 'Au-delà de ' + LOIN + INS + 'km'
+      : c.service === 'disposition' ? dureeTexte(c.duree) + ', connu avant de confirmer' : 'Connu avant de confirmer';
     $('#mesure').textContent = it ? kmTexte(it.km) + ' · ' + minTexte(it.min) : SERVICES.disposition.titre + ' · ' + dureeTexte(c.duree).toLowerCase();
     cartePrix.trajet(it, { depart: c.depart, arrivee: c.arrivee, marges: { h: 34, b: 56, g: 46, d: 46 } });
   };
@@ -543,6 +594,7 @@
   }
   function confirmer() {
     const c = courseEnCours(), ancienne = etat.modif ? etat.course : null;
+    if (c.prix === null) { dire('Demande simulée : dans l’application, Saoudi Limousines vous répond avec un prix.'); return; }
     c.ref = ancienne ? ancienne.ref : 'SL-' + (1000 + Math.floor(Math.random() * 9000));
     etat.course = c; etat.modif = false;
     if (ancienne) { apres = 'Votre réservation est mise à jour.'; }

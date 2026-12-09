@@ -291,6 +291,7 @@ svg { display: block; }
 .prix__note { margin-top: 2px; font-size: 13.5px; color: var(--gris); }
 .prix__montant { font-family: var(--serif); font-size: 46px; line-height: .95; letter-spacing: -.015em; font-variant-numeric: lining-nums; white-space: nowrap; }
 .prix__montant small { font-size: 28px; margin-left: 4px; color: var(--laiton); }
+.prix__montant--devis { font-size: 30px; font-style: italic; letter-spacing: 0; line-height: 1.1; }
 
 /* ───────── Confirmation ───────── */
 .contenu--confirmation { padding-top: calc(var(--haut) + 34px); text-align: center; }
