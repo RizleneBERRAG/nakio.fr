@@ -101,7 +101,7 @@
   }
 
   // ------------------------------------------------------------ essuyer
-  var brush = null, R = 46, lastWipe = -1e9;
+  var brush = null, R = 46, lastWipe = -1e9, brushes = {};
   function makeBrush(r) {
     var c = document.createElement('canvas'), n = Math.ceil(r * 2 * MS) + 2;
     c.width = c.height = n;
@@ -112,7 +112,7 @@
     return { c: c, r: r };
   }
   function wipe(x0, y0, x1, y1, r) {
-    var b = r ? makeBrush(r) : brush, rad = b.r;
+    var b = r ? (brushes[r] || (brushes[r] = makeBrush(r))) : brush, rad = b.r;
     var dist = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(dist / (rad * .3)));
     mctx.globalCompositeOperation = 'source-over';
     for (var i = 1; i <= n; i++) {
@@ -220,7 +220,15 @@
   // ------------------------------------------------------------ boucle
   var running = false, last = 0, fade = 0, fogA = 1, fogGoal = 1, auto = null, refog = 0, hold = null, xf = null;
   function wake() { if (!running && Vw) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  function frame(now) {
+  function frame(now) {   // une erreur ne doit pas figer la vitre : on s'arrête proprement, et ce qui attendait se fait
+    try { step(now); }
+    catch (err) {
+      running = false; tw = null; auto = null;
+      if (hold) { var fn = hold.fn; hold = null; fn(); }
+      if (window.console) console.error(err);
+    }
+  }
+  function step(now) {
     var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
     // le regard glisse d'un coin à l'autre
     if (tw) {
@@ -365,7 +373,7 @@
   // ------------------------------------------------------------ le menu : une fenêtre à petits carreaux
   var menu = document.querySelector('[data-menu]'), mbtn = document.querySelector('[data-menu-btn]');
   var flow = root.querySelector('.bue__flow');
-  function openMenu() {
+  function openMenu(kbd) {
     menuOpen = true;
     menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); mbtn.querySelector('span').textContent = 'Fermer';
     root.classList.add('menu-open'); document.documentElement.classList.add('no-scroll');
@@ -373,22 +381,23 @@
     if (flow) flow.inert = true;
     fogOver(function () {}, 320);
     var first = menu.querySelector('a[aria-current]') || menu.querySelector('a');
-    if (first) first.focus({ preventScroll: true });
+    if (first && kbd) first.focus({ preventScroll: true });
   }
-  function closeMenu(keepFocus) {
+  function closeMenu(refocus) {
     if (!menuOpen) return;
     menuOpen = false;
     menu.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); mbtn.querySelector('span').textContent = 'Menu';
     root.classList.remove('menu-open'); document.documentElement.classList.remove('no-scroll');
     if (flow) flow.inert = false;
-    if (!keepFocus) mbtn.focus({ preventScroll: true });
+    if (refocus) mbtn.focus({ preventScroll: true });
     if (active != null) { var i = active; active = null; go(i, true); }
   }
   if (menu && mbtn) {
-    mbtn.addEventListener('click', function () { if (menuOpen) closeMenu(); else openMenu(); });
+    // e.detail vaut 0 quand le bouton est actionné au clavier
+    mbtn.addEventListener('click', function (e) { if (menuOpen) closeMenu(e.detail === 0); else openMenu(e.detail === 0); });
     // le carreau qu'on choisit reste essuyé pendant que la page change
     menu.addEventListener('click', function (e) { var a = e.target.closest('.pane > a'); if (a) a.classList.add('is-on'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) closeMenu(true); });
   }
 
   // ------------------------------------------------------------ changer de page, vitre embuée
@@ -399,38 +408,61 @@
     if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname) || url.pathname === location.pathname) return;
     e.preventDefault();
     leaving = true;
-    fogOver(function () { location.href = url.href; }, 420);
+    var done = false;
+    function away() { if (!done) { done = true; location.href = url.href; } }
+    fogOver(away, 420);
+    setTimeout(away, 1500);   // au cas où le navigateur retiendrait l'animation : on part quand même
   });
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
     leaving = false;
     if (menu) Array.prototype.forEach.call(menu.querySelectorAll('.is-on'), function (a) { a.classList.remove('is-on'); });
-    if (menuOpen) closeMenu(true);
+    if (menuOpen) closeMenu(false);
     if (active != null) { var i = active; active = null; go(i, true); }
   });
 
   // ------------------------------------------------------------ le doigt, la souris
   var prev = null;
   function free(e) { return !e.target.closest('a, button, summary, h1, h2, h3, p, li, dt, dd, input'); }
+  function stroke(a, b, r) { wipe(a[0], a[1], b[0], b[1], r); root.classList.add('has-wiped'); if (reduce) draw1(); }
+  // la souris essuie en passant ; le stylet, appuyé
   document.addEventListener('pointermove', function (e) {
-    if (!Vw || !cur || menuOpen) return;   // essuyer reste possible en mouvement réduit (c'est un geste, pas une animation)
+    if (e.pointerType === 'touch' || !Vw || !cur || menuOpen) return;   // essuyer reste possible en mouvement réduit (c'est un geste, pas une animation)
     var p = [e.clientX, e.clientY];
-    if (e.pointerType === 'mouse') {
-      if (prev && free(e)) { wipe(prev[0], prev[1], p[0], p[1]); root.classList.add('has-wiped'); if (reduce) draw1(); }
-      prev = p; return;
-    }
-    if (prev) { wipe(prev[0], prev[1], p[0], p[1], 40); root.classList.add('has-wiped'); if (reduce) draw1(); }
+    if (e.pointerType === 'mouse') { if (prev && free(e)) stroke(prev, p); prev = p; return; }
+    if (prev) stroke(prev, p, 40);
     prev = p;
   }, { passive: true });
-  document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') prev = free(e) ? [e.clientX, e.clientY] : null; }, { passive: true });
-  ['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.pointerType !== 'mouse') prev = null; }, { passive: true }); });
+  document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'pen') prev = free(e) ? [e.clientX, e.clientY] : null; }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.pointerType === 'pen') prev = null; }, { passive: true }); });
   document.addEventListener('pointerleave', function () { prev = null; });
-  window.addEventListener('blur', function () { prev = null; });
+  window.addEventListener('blur', function () { prev = null; tprev = null; });
+  // le doigt : posé sur la vitre (pas sur un texte ni un bouton), il essuie là où il passe, même pendant que la page
+  // défile sous lui. Les événements « touch » continuent pendant le défilement ; les « pointer », eux, s'arrêtent.
+  var tprev = null;
+  document.addEventListener('touchstart', function (e) {
+    tprev = null;
+    if (e.touches.length !== 1 || !Vw || !cur || menuOpen || !free(e)) return;
+    var t = e.touches[0];
+    tprev = [t.clientX, t.clientY];
+    stroke(tprev, tprev, 40);
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!tprev || e.touches.length !== 1 || menuOpen) { tprev = null; return; }
+    var t = e.touches[0], p = [t.clientX, t.clientY];
+    stroke(tprev, p, 40);
+    tprev = p;
+  }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (t) { document.addEventListener(t, function () { tprev = null; }, { passive: true }); });
 
   // ------------------------------------------------------------ taille
+  var stage = root.querySelector('.bue__scene');
   function resize() {
-    Vw = innerWidth; Vh = innerHeight;
-    dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    // la scène fait 100lvh : sur téléphone, la barre du navigateur qui se replie ne change pas sa taille,
+    // et la vitre n'est pas refaite (ni la scène recadrée) à chaque défilement
+    var w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight, d = Math.min(1.5, window.devicePixelRatio || 1);
+    if (w === Vw && h === Vh && d === dpr && cv.width) return;
+    Vw = w; Vh = h; dpr = d;
     cv.width = fogBase.width = fogPrev.width = Math.round(Vw * dpr);
     cv.height = fogBase.height = fogPrev.height = Math.round(Vh * dpr);
     var keep = null;
