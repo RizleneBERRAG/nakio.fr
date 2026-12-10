@@ -1,0 +1,78 @@
+/* Sous le premier écran · la corde qui descend
+   La corde orange de l'image continue dans la page (tracée par corde.js, depuis l'endroit où elle sort de l'image).
+   Chaque prestation est un arrêt, accroché à la corde par un repère ; ses photos sont à côté.
+   En bas, la corde se love sur le sol : c'est là qu'on appelle ou qu'on écrit (contact.css). */
+
+.corde { position: relative; z-index: 2; background: var(--encre); color: var(--papier); --fil: 26px; --n: -32px; }
+/* sans le script : une corde droite */
+.corde::before { content: ""; position: absolute; z-index: 1; left: calc(var(--fil) - 2.5px); top: 0; bottom: 0; width: 5px; border-radius: 3px; background: var(--corde); }
+.corde[data-trace]::before { display: none; }
+.corde__fil { position: absolute; z-index: 1; left: 0; top: -56px; width: 100%; height: calc(100% + 56px); overflow: visible; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px); mask-image: linear-gradient(to bottom, transparent 0, #000 56px); }
+.corde__fil path, .sol__lov g { fill: none; stroke-linecap: round; }
+.corde__fil .c0, .lov__c0 { stroke: #8F3207; stroke-width: 7; }
+.corde__fil .c1, .lov__c1 { stroke: var(--corde); stroke-width: 5; }
+.corde__fil .c2, .lov__c2 { stroke: #FFC79B; stroke-width: 1.6; stroke-dasharray: 2.5 8; opacity: .85; }
+
+/* ---------- les arrêts ---------- */
+.corde__arrets { position: relative; z-index: 2; display: grid; gap: 68px; margin: 0; padding: 176px var(--marge) 88px calc(var(--fil) - var(--n)); list-style: none; }
+.arret { display: grid; gap: 22px; }
+.arret__txt { position: relative; display: grid; gap: 10px; justify-items: start; scroll-margin-top: calc(var(--tete) + 36px); }
+.arret__noeud { position: absolute; left: calc(var(--n) - 11px); top: -1px; width: 22px; height: 22px; border-radius: 50%; background: var(--encre); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .92), 0 0 0 4px var(--encre); }
+.arret__noeud::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; transition: background .35s, inset .35s; }
+.arret[data-passe] .arret__noeud::after { inset: 5px; background: var(--corde); }
+/* le petit trait du titre est le brin qui accroche l'arrêt à la corde */
+.arret .k { position: relative; color: #FFB489; }
+.arret .k::before { position: absolute; left: calc(var(--n) + 13px); top: 50%; width: calc(-1 * var(--n) - 21px); margin-top: -1px; }
+.arret .t { font-size: clamp(23px, 6.1vw, 30px); }
+.corde .l { max-width: 34em; color: rgba(245, 243, 236, .78); }
+.arret .mot { margin-top: 6px; padding-left: 14px; border-left: 2px solid var(--corde); }
+.arret .mot p { font-size: clamp(19px, 5vw, 23px); }
+.corde .mot footer { color: rgba(245, 243, 236, .58); }
+
+/* ---------- ses photos ---------- */
+.arret__img { display: grid; gap: 10px; }
+.arret__img img { width: 100%; height: auto; border-radius: 10px; background: #223028; }
+.arret__img--arbre { grid-template-columns: 1fr 1fr; align-items: start; }
+.arret__img--arbre img:last-child { margin-top: 26px; }
+.arret__img--bois img:last-child { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 42%; }
+
+/* ---------- l'entreprise ---------- */
+.faits { width: 100%; margin-top: 6px; border-top: 1px solid rgba(245, 243, 236, .18); }
+.faits li { display: flex; align-items: center; min-height: 54px; padding: 9px 0; border-bottom: 1px solid rgba(245, 243, 236, .18); font-size: 16px; font-weight: 520; }
+.arret .mot--grand { margin-top: 0; padding-left: 0; border-left: 0; }
+.arret .mot--grand p { font-size: clamp(24px, 6.3vw, 38px); line-height: 1.18; }
+
+/* ---------- les arrêts arrivent quand on descend (seulement si le script tourne) ---------- */
+.corde[data-anim] .arret__txt, .corde[data-anim] .arret__img, .corde[data-anim] .arret__mot { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.corde[data-anim] [data-vu] { opacity: 1; transform: none; }
+.corde[data-anim] .arret__img[data-vu] { transition-delay: .08s; }
+
+/* ---------- le sol : la corde s'y love, on y appelle ---------- */
+.sol { position: relative; z-index: 2; border-radius: 22px 22px 0 0; background: var(--papier); color: var(--encre); padding: 84px var(--marge) 52px; scroll-margin-top: calc(var(--tete) - 12px); }
+.sol__lov { position: absolute; left: calc(var(--fil) - 22px); top: -4px; width: 120px; height: 64px; overflow: visible; }
+.sol__in { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+.sol__txt { display: grid; gap: 14px; justify-items: start; }
+.sol .t { font-size: clamp(24px, 6.3vw, 34px); }
+.sol .l { color: var(--encre-2); }
+.sol .act { margin-top: 6px; }
+.btn--tel { min-height: 56px; padding: 0 26px 0 22px; gap: 10px; background: var(--corde); color: #1B1108; font-weight: 700; font-size: 19px; letter-spacing: .01em; }
+.btn--tel:hover { background: #F06A2B; }
+.btn--tel .ico { width: 22px; height: 22px; stroke-width: 1.9; }
+
+@media (min-width: 900px) {
+    .corde { --col-txt: clamp(320px, 31vw, 400px); --col-fil: 92px; --n: calc(var(--col-fil) / -2); --fil: calc(50% + min(590px, 50% - var(--marge)) - var(--col-txt) - var(--col-fil) / 2); }
+    .corde__arrets { max-width: calc(1180px + 2 * var(--marge)); margin: 0 auto; padding: 200px var(--marge) 130px; grid-template-columns: minmax(0, 1fr) var(--col-fil) var(--col-txt); gap: 92px 0; }
+    .arret { display: contents; }
+    .arret__txt { grid-column: 3; grid-row: var(--rang); align-self: start; gap: 12px; }
+    .arret__img { grid-column: 1; grid-row: var(--rang) / span var(--portee); align-self: start; gap: 14px; }
+    .arret__mot { grid-column: 1; grid-row: var(--rang); align-self: center; max-width: 620px; }
+    .corde .l { font-size: 17px; }
+    .arret .mot p { font-size: 22px; }
+    .arret .mot--grand p { font-size: clamp(30px, 3vw, 40px); }
+    .arret__img--arbre img:last-child { margin-top: 64px; }
+    .arret__img--acces { width: 58%; justify-self: end; }
+    .arret__img--cloture { width: 88%; }
+    .arret__img--bois { grid-template-columns: 1.5fr 1fr; align-items: start; }
+    .arret__img--bois img:last-child { aspect-ratio: auto; }
+    .sol { padding: 104px var(--marge) 72px; }
+}

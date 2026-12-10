@@ -1,0 +1,79 @@
+/* Le sol · écrire, appeler, trouver
+   À gauche le formulaire, à côté la carte ; dessous, l'adresse, les horaires, l'e-mail.
+   Sur téléphone : l'un sous l'autre. Sans script, ni formulaire ni carte : restent le téléphone et les coordonnées. */
+
+.sol__in { gap: 30px; }
+.sol__titre { display: grid; gap: 14px; justify-items: start; }
+.contact { display: grid; gap: 30px; }
+
+/* ---------- le formulaire ---------- */
+.demande { display: none; }
+.js .demande { display: grid; gap: 16px 14px; align-content: start; }
+.js .demande[hidden], .demande__ok[hidden] { display: none; }
+.champ { display: grid; gap: 6px; align-content: start; }
+.champ label { font-size: 14px; font-weight: 600; color: var(--encre-2); }
+.champ input, .champ select, .champ textarea { width: 100%; min-height: 52px; margin: 0; padding: 13px 14px; border: 1px solid rgba(23, 33, 27, .26); border-radius: 10px; background: #FFFEFA; color: var(--encre); font: inherit; font-size: 16px; line-height: 1.4; -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s; }
+.champ textarea { display: block; min-height: 132px; resize: vertical; }
+.champ select { padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317211B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; background-size: 18px; cursor: pointer; }
+.champ input:hover, .champ select:hover, .champ textarea:hover { border-color: rgba(23, 33, 27, .5); }
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: none; border-color: var(--encre); box-shadow: 0 0 0 3px rgba(229, 89, 26, .3); }
+.champ[data-erreur] input, .champ[data-erreur] select, .champ[data-erreur] textarea { border-color: #B3261E; }
+.champ__err { font-size: 13.5px; font-weight: 500; color: #A3241B; }
+.demande__bas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 2px; }
+.demande__bas .btn { min-height: 54px; padding: 0 20px 0 26px; font-size: 17px; }
+.demande__bas .btn .ico { transition: transform .25s; }
+.demande__bas .btn:hover .ico { transform: translateX(4px); }
+/* la réponse, à la place du formulaire */
+.demande__ok { display: grid; gap: 12px; align-content: center; justify-items: start; padding: 26px 24px; border: 1px solid var(--trait); border-radius: 14px; background: #FFFEFA; }
+.demande__ok .t { font-size: clamp(22px, 5.6vw, 27px); }
+.lien { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; font-size: 15.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- la carte : une petite carte OpenStreetMap, écrite ici (contact.js) ---------- */
+.carte { display: none; }
+.js .carte { position: relative; display: block; overflow: hidden; height: 280px; border-radius: 14px; background: #E6E3D8; isolation: isolate; touch-action: pan-x pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.carte::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(23, 33, 27, .18); pointer-events: none; }
+.carte[data-glisse] { cursor: grabbing; }
+/* les fonds de carte, un peu éteints pour s'accorder au papier */
+.carte__plan { position: absolute; inset: 0; filter: saturate(.62) sepia(.16) contrast(.98); pointer-events: none; }
+.carte__plan img { position: absolute; left: 0; top: 0; width: 256px; height: 256px; max-width: none; opacity: 0; transition: opacity .35s; }
+.carte__plan img[data-la] { opacity: 1; }
+.carte__plan--vieux img { transition: none; }
+.carte__pin { position: absolute; left: 0; top: 0; z-index: 2; display: block; width: 0; height: 0; color: var(--encre); text-decoration: none; }
+.carte__pin svg { position: absolute; left: -18px; top: -45px; width: 36px; height: 46px; max-width: none; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .32)); transform-origin: 50% 100%; transition: transform .2s; }
+.carte__pin:hover svg { transform: scale(1.08); }
+.carte__pin span { position: absolute; left: 23px; top: -41px; padding: 4px 11px; border-radius: 999px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .22); font-size: 13.5px; font-weight: 650; white-space: nowrap; }
+.carte__zoom { position: absolute; z-index: 3; right: 10px; top: 10px; display: grid; margin: 0; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
+.carte__zoom button, .carte__centre { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; background: #fff; color: var(--encre); cursor: pointer; }
+.carte__zoom button + button { border-top: 1px solid var(--trait); }
+.carte__zoom button:hover, .carte__centre:hover { background: var(--papier); }
+.carte__zoom button:disabled { color: rgba(23, 33, 27, .3); cursor: default; }
+.carte__zoom button:focus-visible, .carte__centre:focus-visible { outline-offset: -3px; }
+.carte__centre { position: absolute; z-index: 3; right: 10px; top: 106px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
+.carte__centre[hidden] { display: none; }
+/* un seul doigt fait défiler la page : on rappelle comment déplacer la carte */
+.carte__mains { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; margin: 0; padding: 20px; background: rgba(23, 33, 27, .6); color: #fff; font-weight: 600; font-size: 16px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.carte[data-mains] .carte__mains { opacity: 1; }
+.carte__source { position: absolute; z-index: 3; right: 6px; bottom: 6px; margin: 0; padding: 1px 7px; border-radius: 5px; background: rgba(255, 255, 255, .88); color: var(--encre-2); font-size: 11px; }
+.carte__source a { text-decoration: none; }
+.carte__source a:hover { text-decoration: underline; }
+
+/* ---------- les coordonnées ---------- */
+.contact .heures { gap: 8px; }
+.contact .heures b { display: block; }
+.joindre__lien { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; font-weight: 600; text-underline-offset: 3px; }
+.joindre__lien .ico { width: 16px; height: 16px; margin: 0; }
+
+@media (min-width: 520px) {
+    .js .demande { grid-template-columns: 1fr 1fr; }
+    .champ--large, .demande__bas { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+    .sol__in { gap: 40px; }
+    .sol__txt { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 48px; }
+    .sol .sol__txt .act { margin: 0 0 4px; }
+    .contact { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 34px clamp(36px, 4.6vw, 64px); }
+    .demande, .demande__ok { grid-column: 1; grid-row: 1; }
+    .js .carte { grid-column: 2; grid-row: 1; height: auto; min-height: 320px; }
+    .contact .joindre { grid-column: 1 / -1; grid-template-columns: 1.25fr 1fr 1fr; column-gap: clamp(28px, 4vw, 56px); }
+    .contact .joindre li { border-bottom: 0; padding: 18px 0 0; }
+}

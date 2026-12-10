@@ -1,0 +1,25 @@
+/* Sébastien Bois · le site
+   L'accueil est une page sombre (premier écran : cime.css ; la corde : corde.css) qui finit sur un sol clair.
+   Ici : le pied de page et la page de texte. */
+
+.p-accueil { background: var(--encre); color: var(--papier); }
+
+/* ---------- pied de page, sur le sol clair ---------- */
+.pied { position: relative; z-index: 2; background: var(--papier); color: var(--encre-2); padding: 0 var(--marge) calc(34px + env(safe-area-inset-bottom)); }
+.pied__in { max-width: 1180px; margin: 0 auto; display: grid; gap: 10px; justify-items: start; }
+.pied__logo { display: block; width: 136px; }
+.pied__nom { font-size: 14.5px; }
+.pied__liens { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; }
+.pied__liens a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.pied .petit { max-width: 64ch; }
+
+/* ---------- page de texte (mentions légales) ---------- */
+.p-mentions { background: var(--papier); }
+.texte { max-width: 760px; padding: calc(var(--tete) + clamp(36px, 8vw, 80px)) var(--marge) clamp(56px, 9vw, 110px); display: grid; gap: 14px; }
+.texte h1 { margin-bottom: 8px; }
+.texte h2 { margin: 22px 0 0; font-weight: 660; font-stretch: 84%; font-size: 21px; }
+.texte p { font-size: 16.5px; line-height: 1.55; color: var(--encre-2); }
+.texte p.k { font-size: 14px; color: var(--corde-fonce); }
+.texte__note { padding: 12px 14px; border-left: 3px solid var(--corde); background: rgba(229, 89, 26, .07); }
+.texte .vide { display: inline-block; margin: 2px 6px 2px 0; }
+.texte .act { margin-top: 20px; }

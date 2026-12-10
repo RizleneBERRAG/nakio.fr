@@ -1,0 +1,188 @@
+/* Premier écran · « Vu d'en haut »
+   L'image est le fond du premier écran : on est à la cime, on regarde le chantier en bas. Son logo et le texte
+   sont posés dessus, en une seule colonne, en haut à gauche ; le téléphone et le devis sont dans la barre du haut.
+   Sur l'image, de simples points : on en touche un, la vue descend vers lui et une fiche claire se lève.
+   « Descendre » fait défiler la page le long de la corde (corde.css). */
+
+.cime { position: relative; background: var(--encre); color: #fff; --txt: 208px; --d: 0; }
+.js .cime { height: 100svh; overflow: hidden; }
+.cime__cadre { position: relative; overflow: hidden; height: 62svh; background: var(--encre); }
+/* quand on descend, la vue se rapproche un peu du sol : elle grossit autour du point où la corde sort de l'écran */
+.js .cime__cadre { position: absolute; inset: 0; height: auto; transform: scale(calc(1 + var(--d) * .07)); transform-origin: var(--sx, 62%) 100%; }
+
+/* La vue : une boîte au format de l'image, qui couvre l'écran. Le zoom vers un repère est une simple
+   transformation de cette boîte, calculée dans cime.js (qui lit sa place ici).
+   --txt est le bas du bloc de texte (mesuré par cime.js) : la vue est descendue juste ce qu'il faut pour que le
+   premier repère situé sous le texte (à --v1 de sa hauteur) reste dessous, sans jamais pousser « Descendre »
+   (à --vd de sa hauteur) hors de l'écran. Si le haut de l'image apparaît, il se fond dans la page sombre. */
+.cime__vue { position: absolute; --r: var(--rp); --v1: .2816; --vd: .7236; --bw: max(100vw, calc(100svh * var(--r))); --bh: calc(var(--bw) / var(--r));
+    --haut: max(calc(100svh - var(--bh)), min(calc(100svh - 80px - var(--bh) * var(--vd)), max(calc((100svh - var(--bh)) / 2), calc(var(--txt) - var(--bh) * var(--v1)))));
+    left: calc((100vw - var(--bw)) / 2); top: var(--haut); width: var(--bw); height: var(--bh); transform-origin: 0 0; transition: transform 1s cubic-bezier(.3, .7, .15, 1); will-change: transform; --z: 1; }
+/* Image horizontale : sur un écran presque carré, elle n'est jamais rognée de plus de 18 % en largeur (sinon les
+   repères des bords sortent de l'écran) ; elle se cale alors en bas. */
+@media (min-aspect-ratio: 1/1) { .cime__vue { --r: var(--rl); --v1: .396; --vd: .7496; --bw: max(100vw, min(calc(100svh * var(--r)), 118vw)); } }
+.cime__vue::after { content: ""; position: absolute; z-index: 1; left: -3%; right: -3%; top: -3%; height: clamp(0px, calc(var(--haut) * 1000), 30%); background: linear-gradient(to bottom, #17211B 10%, rgba(23, 33, 27, 0)); pointer-events: none; }
+/* le vent : la cime bouge un peu */
+.cime__vent { position: absolute; inset: -2%; transform-origin: 50% 110%; animation: vent 8s ease-in-out infinite alternate; }
+@keyframes vent { from { transform: rotate(-.45deg) translate3d(-.35%, 0, 0); } to { transform: rotate(.5deg) translate3d(.4%, .25%, 0); } }
+.cime__vent picture, .cime__vent img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+/* le lointain, derrière le texte, est flou (une petite copie floue du haut de l'image) : le texte se lit sans
+   qu'il faille assombrir toute l'image */
+.cime__vent .cime__flou { bottom: auto; height: 32%; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 46%, rgba(0, 0, 0, 0) 94%); mask-image: linear-gradient(to bottom, #000 0, #000 46%, rgba(0, 0, 0, 0) 94%); transition: opacity .6s; }
+.cime__flou img { object-fit: fill; }
+@media (min-aspect-ratio: 1/1) { .cime__vent .cime__flou { height: 50%; -webkit-mask-image: radial-gradient(ellipse 56% 74% at 10% 0%, #000 0, #000 34%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(ellipse 56% 74% at 10% 0%, #000 0, #000 34%, rgba(0, 0, 0, 0) 100%); } }
+.cime[data-ouvert] .cime__flou { opacity: 0; }
+/* l'ombre derrière le logo et le texte tient à l'image, sous les repères (leurs noms restent bien blancs) */
+.cime__ombre { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(14, 22, 17, .66) 0, rgba(14, 22, 17, .5) 13%, rgba(14, 22, 17, .26) 23%, rgba(14, 22, 17, 0) 31%); transition: opacity .6s; }
+@media (min-aspect-ratio: 1/1) { .cime__ombre { background: radial-gradient(ellipse 72% 48% at 0 0, rgba(14, 22, 17, .82) 0, rgba(14, 22, 17, .64) 38%, rgba(14, 22, 17, .25) 72%, rgba(14, 22, 17, 0) 100%); } }
+.cime[data-ouvert] .cime__ombre { opacity: .3; }
+/* le voile, par-dessus : en bas, l'image se fond dans la page sombre ; en haut, un filet d'ombre sous le menu */
+.cime__voile { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #17211B 0, rgba(23, 33, 27, .62) 24px, rgba(23, 33, 27, 0) 76px); }
+@media (min-width: 1100px) { .cime__voile { background: linear-gradient(to bottom, rgba(14, 22, 17, .4) 0, rgba(14, 22, 17, 0) 92px), linear-gradient(to top, #17211B 0, rgba(23, 33, 27, .62) 24px, rgba(23, 33, 27, 0) 76px); } }
+
+/* ---------- repères : un point fin sur ce qu'on peut toucher ----------
+   Leur nom n'apparaît qu'au survol ou au clavier : l'image reste dégagée.
+   Quand on descend, ils s'effacent : il ne reste que l'image et la corde. */
+.cime__reps { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: calc(1 - var(--d) * 3.4); }
+.rep { position: absolute; left: var(--up); top: var(--vp); z-index: 2; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; pointer-events: auto; transform: translate(-50%, -50%) scale(calc(1 / var(--z))); transition: transform 1s cubic-bezier(.3, .7, .15, 1), opacity .4s; -webkit-tap-highlight-color: transparent; }
+@media (min-aspect-ratio: 1/1) { .rep { left: var(--ul); top: var(--vl); } }
+.cime[data-bas] .rep { pointer-events: none; }
+.rep:focus-visible { border-radius: 50%; outline-offset: 6px; }
+.rep::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; }   /* la zone à toucher : 46 px */
+.rep__pt { position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, .22); box-shadow: inset 0 0 0 1.3px #fff, 0 1px 8px rgba(0, 0, 0, .5); }
+.rep__pt::before { content: ""; position: absolute; inset: 5.5px; border-radius: 50%; background: #fff; transition: background .3s, inset .3s; }
+.rep__pt::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .75); animation: onde 3.6s ease-out infinite; animation-delay: calc(2.4s + var(--i) * .5s); opacity: 0; }
+@keyframes onde { 0% { transform: scale(1); opacity: .8; } 60%, 100% { transform: scale(2.3); opacity: 0; } }
+.rep__nom { position: absolute; left: 100%; top: 50%; display: flex; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .012em; white-space: nowrap; text-shadow: 0 0 2px rgba(0, 0, 0, .75), 0 1px 3px rgba(0, 0, 0, .8), 0 0 14px rgba(0, 0, 0, .65), 0 0 26px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transform: translate(-6px, -50%); transition: opacity .25s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.rep__nom::before { content: ""; flex: none; width: 13px; height: 1.2px; margin: 0 6px 0 5px; border-radius: 1px; background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, .7); }
+.rep--g .rep__nom { left: auto; right: 100%; flex-direction: row-reverse; transform: translate(6px, -50%); }
+.rep--g .rep__nom::before { margin: 0 5px 0 6px; }
+.rep:focus-visible .rep__nom { opacity: 1; transform: translate(0, -50%); }
+.rep:focus-visible .rep__pt::before, .rep[aria-current] .rep__pt::before { background: var(--corde); inset: 4.5px; }
+@media (hover: hover) {
+    .rep:hover .rep__nom { opacity: 1; transform: translate(0, -50%); }
+    .rep:hover .rep__pt::before { background: var(--corde); inset: 4.5px; }
+}
+.cime[data-ouvert] .rep .rep__nom { opacity: 0; }
+.cime[data-ouvert] .rep:not([aria-current]) { opacity: .55; }
+.cime[data-ouvert] .rep__pt::after { animation: none; opacity: 0; }
+
+/* ---------- son logo et le texte : une seule colonne, en haut à gauche ---------- */
+.cime__intro { position: relative; padding: 22px var(--marge) 28px; }
+.js .cime__intro { position: absolute; z-index: 5; inset: 0 0 auto 0; padding: calc(12px + env(safe-area-inset-top)) var(--marge) 0; pointer-events: none; transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.cime[data-ouvert] .cime__intro { opacity: 0; transform: translateY(-14px); }
+.cime__pose { display: grid; justify-items: start; width: fit-content; max-width: 100%; }
+/* quand on descend, le bloc s'efface vers le haut */
+.js .cime__pose { opacity: calc(1 - var(--d) * 2.6); transform: translate3d(0, calc(var(--d) * -52px), 0); }
+.cime__logo { width: 150px; margin-left: -1px; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .5)); }
+.cime__txt { display: grid; justify-items: start; }
+.cime__intro .k { margin-top: 10px; color: #FFD0AE; font-size: 13.5px; text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+.cime__intro .t { margin-top: 4px; font-size: 28px; line-height: 1.08; text-shadow: 0 1px 18px rgba(0, 0, 0, .45); }
+.cime__intro .l { margin-top: 8px; max-width: 23em; color: rgba(255, 255, 255, .93); font-size: 15px; line-height: 1.42; text-wrap: balance; text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+/* téléphone : le logo, puis le lieu et le métier ; la phrase n'apparaît que si l'écran est assez haut */
+@media (max-width: 699px) and (max-height: 819px) { .js .cime__intro .l { display: none; } }
+@media (max-width: 699px) and (max-height: 600px) { .cime__logo { width: 112px; } .js .cime__intro .k { margin-top: 8px; } .cime__intro .t { font-size: 26px; } .cime { --txt: 180px; } }
+@media (max-width: 699px) and (min-height: 701px) { .cime__logo { width: 156px; } .cime { --txt: 222px; } }
+@media (max-width: 699px) and (min-height: 820px) { .cime__logo { width: 164px; } .cime__intro .k { margin-top: 12px; } .cime__intro .t { font-size: 30px; } .cime { --txt: 282px; } }
+/* téléphone couché : le logo et le texte côte à côte, en petit */
+@media (min-width: 560px) and (max-height: 559px) {
+    .cime { --txt: 124px; }
+    .cime__pose { grid-template-columns: auto auto; align-items: end; justify-content: start; column-gap: 16px; }
+    .cime__logo { width: 112px; }
+    .cime__intro .k { margin-top: 0; }
+    .js .cime__intro .l { display: none; }
+}
+
+/* ---------- « Descendre », posé sur le tronc, près de la corde ---------- */
+.cime__bas { display: none; }
+.js .cime__bas { position: absolute; z-index: 3; left: var(--up); top: var(--vp); display: block; width: max-content; margin: 0; transform: translate(-50%, -50%); transition: opacity .4s; }
+@media (min-aspect-ratio: 1/1) { .js .cime__bas { left: var(--ul); top: var(--vl); } }
+.cime__descendre { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 7px 0 19px; border: 0; border-radius: 999px; background: #fff; color: var(--encre); font-weight: 640; font-size: 15px; cursor: pointer; box-shadow: 0 8px 28px rgba(0, 0, 0, .36); transition: background .2s; }
+.cime__descendre:hover { background: var(--papier); }
+.cime__descendre i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--corde); color: #fff; }
+.cime__descendre .ico { width: 17px; height: 17px; stroke-width: 2; animation: descend 1.8s ease-in-out infinite; }
+@keyframes descend { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.cime[data-ouvert] .cime__bas { opacity: 0; pointer-events: none; }
+/* en bas : à gauche le mode d'emploi, à droite la mention « Illustration » */
+.cime__aide { display: none; }
+.js .cime__aide { position: absolute; z-index: 4; left: var(--marge); bottom: max(11px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, .88); font-size: 12.5px; font-weight: 500; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); pointer-events: none; opacity: calc(1 - var(--d) * 3.4); transition: opacity .4s; }
+.cime__aide .souris { display: none; }
+@media (hover: hover) and (pointer: fine) { .cime__aide .tactile { display: none; } .cime__aide .souris { display: inline; } }
+.cime__aide::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .28); }
+.cime[data-ouvert] .cime__aide { opacity: 0; }
+.cime > .illu { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); background: none; color: rgba(255, 255, 255, .7); text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+
+/* ---------- l'arrivée : la vue se pose, puis le logo, le texte, les points, « Descendre » ---------- */
+@keyframes pose { from { opacity: 0; transform: scale(1.11); } 30% { opacity: 1; } }
+@keyframes arrive { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+@keyframes paru { from { opacity: 0; } }
+@keyframes point { from { transform: scale(.2); } }
+.js .cime__logo { animation: arrive .8s .1s cubic-bezier(.2, .7, .2, 1) backwards; }
+.js .cime__intro .k { animation: arrive .7s .24s cubic-bezier(.2, .7, .2, 1) backwards; }
+.js .cime__intro .t { animation: arrive .7s .32s cubic-bezier(.2, .7, .2, 1) backwards; }
+.js .cime__intro .l { animation: arrive .7s .4s cubic-bezier(.2, .7, .2, 1) backwards; }
+/* l'image et ce qui est posé dessus attendent qu'elle soit chargée (cime.js pose data-pret) */
+.js .cime:not([data-pret]) .cime__cadre { opacity: 0; }
+.js .cime:not([data-pret]) .rep, .js .cime:not([data-pret]) .cime__bas, .js .cime:not([data-pret]) .cime__aide { visibility: hidden; }
+.cime[data-pret] .cime__cadre { animation: pose 1.9s cubic-bezier(.16, .84, .24, 1) backwards; }
+.cime[data-pret] .rep { animation: paru .45s calc(.7s + var(--i) * .1s) backwards; }
+.cime[data-pret] .rep__pt { animation: point .6s calc(.7s + var(--i) * .1s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.cime[data-pret] .cime__descendre { animation: arrive .7s 1.45s cubic-bezier(.2, .7, .2, 1) backwards; }
+.cime[data-pret] .cime__aide { animation: paru .8s 1.7s backwards; }
+
+/* ---------- fiches ---------- */
+.fiche { position: relative; background: var(--papier); color: var(--encre); padding: 26px var(--marge) 34px; display: grid; gap: 14px; align-content: start; border-top: 1px solid var(--trait); }
+/* la page défile sous la fiche : un glissement du doigt sur la fiche fait descendre la page (et la referme) */
+.js .fiche { position: absolute; z-index: 40; inset: auto 0 0 0; max-height: 78svh; overflow: auto; padding: 14px var(--marge) calc(22px + env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 50px rgba(0, 0, 0, .28); transform: translateY(104%); visibility: hidden; transition: transform .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .6s; }
+.js .fiche[data-on] { transform: none; visibility: visible; transition-delay: .12s, 0s; }
+.fiche__haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.fiche__x { display: none; }
+.js .fiche__x { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 50%; background: rgba(23, 33, 27, .07); cursor: pointer; }
+.fiche .mot { padding-left: 14px; border-left: 2px solid var(--corde); }
+.fiche .mot p { font-size: clamp(19px, 5vw, 23px); }
+.fiche .act { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px; }
+.fiche__voir { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 15.5px; text-underline-offset: 3px; }
+.fiche__voir .ico { width: 18px; height: 18px; color: var(--corde-fonce); }
+.fiche__suite { display: none; }
+.js .fiche__suite { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; margin-top: 4px; padding: 8px 0; border: 0; border-top: 1px solid var(--trait); background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 16px; }
+.fiche__suite small { display: block; font-weight: 400; font-size: 12.5px; color: var(--encre-3); }
+.fiche__suite .ico { color: var(--corde-fonce); transition: transform .25s; }
+.fiche__suite:hover .ico { transform: translateX(4px); }
+/* téléphone bas (barres du navigateur affichées) : la fiche se resserre pour laisser voir le repère au-dessus */
+@media (max-width: 899px) and (max-height: 620px) {
+    .js .fiche { gap: 10px; padding-top: 8px; }
+    .fiche .l { font-size: 15px; }
+    .fiche .mot p { font-size: 18px; }
+    .fiche .btn { min-height: 44px; }
+    .js .fiche__suite { min-height: 50px; }
+}
+
+/* ---------- quand la place manque (cime.js le mesure), la phrase s'efface ---------- */
+.js[data-serre] .cime__intro .l { display: none; }
+
+/* ---------- tablette, petit ordinateur : la même colonne, en plus grand ---------- */
+@media (min-width: 700px) and (min-height: 560px) {
+    .cime { --txt: 320px; }
+    .js .cime__intro { padding-top: calc(18px + env(safe-area-inset-top)); }
+    .cime__logo { width: clamp(150px, 19.5vw, 196px); }
+    .cime__intro .k { margin-top: 12px; font-size: 14.5px; }
+    .cime__intro .t { margin-top: 6px; font-size: clamp(32px, 4.2vw, 38px); }
+    .cime__intro .l { margin-top: 8px; max-width: 27em; font-size: 16px; line-height: 1.46; }
+    .cime__intro .l span { white-space: nowrap; }   /* la phrase tient sur deux lignes, coupée entre deux prestations */
+    .rep__nom { font-size: 14px; }
+    .js .cime__aide { font-size: 13px; bottom: max(14px, env(safe-area-inset-bottom)); }
+    .cime > .illu { right: var(--marge); bottom: max(13px, env(safe-area-inset-bottom)); }
+}
+/* ---------- ordinateur : le logo se règle aussi sur la hauteur de l'écran ---------- */
+@media (min-width: 1100px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
+    .cime { --txt: 330px; }
+    .cime__logo { width: clamp(164px, min(15vw, 24svh), 220px); }
+    .cime__intro .t { font-size: clamp(34px, 2.9vw, 40px); }
+}
+
+@media (min-width: 900px) {
+    /* la fiche prend la hauteur de son texte ; elle se range du côté opposé à ce qu'on vient de toucher */
+    .js .fiche { inset: calc(var(--tete) + 12px) 28px auto auto; width: 420px; max-height: calc(100svh - var(--tete) - 40px); padding: 22px 30px 30px; border-radius: 20px; box-shadow: 0 24px 70px rgba(0, 0, 0, .36); transform: translateX(calc(100% + 40px)); }
+    .js .fiche[data-cote="g"] { inset: calc(var(--tete) + 12px) auto auto 28px; }
+    .js .fiche[data-cote="g"]:not([data-on]) { transform: translateX(calc(-100% - 40px)); }
+}
