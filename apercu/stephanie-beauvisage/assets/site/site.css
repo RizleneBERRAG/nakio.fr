@@ -4,10 +4,16 @@
    .mur    : le mur d'outils au-dessus du bureau, la caméra va d'un outil à l'autre.
    Couleurs : celles du logo (vert sombre, terre cuite) sur du papier. */
 
-@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* des fichiers fixes, un par graisse : plus légers, et le même dessin dans tous les navigateurs */
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-740.woff2") format("woff2"); font-weight: 740; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-italic-500.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-ext-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-ext-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-ext-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
     --papier: #F5EFE4;
@@ -20,11 +26,20 @@
     --trait: rgba(16, 41, 30, .16);
     --pad: 20px;
     --tete: 66px;
+    /* Sur téléphone, la barre du navigateur se replie quand on défile : l'écran grandit. La scène prend la grande
+       hauteur (--ecran), pour qu'aucune bande vide n'apparaisse en bas ; le texte et les boutons tiennent dans la
+       petite (--vu), celle qu'on voit toujours. À l'ordinateur les deux sont égales. */
+    --ecran: 100vh;
+    --vu: 100vh;
+    --dessous: calc(var(--ecran) - var(--vu));
+    /* la marge de l'encoche du bas ne compte que là où il n'y a pas de barre de navigateur sous le texte */
+    --encoche: max(0px, calc(env(safe-area-inset-bottom) - var(--dessous)));
     --dur: 1.05s;
     --ease: cubic-bezier(.62, .02, .18, 1);
     --titre: "Newsreader", "Iowan Old Style", Georgia, serif;
     --texte: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+@supports (height: 100lvh) { :root { --ecran: 100lvh; --vu: 100svh; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; scroll-snap-type: y proximity; }
 html.menu-ouvert { overflow: hidden; }
@@ -111,20 +126,21 @@ body[data-nuit] .tete .marque { color: var(--clair); }
 
 /* ============================================ la scène qui reste en place pendant qu'on défile */
 .tour { position: relative; }
-.scene { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; isolation: isolate; background: #DFB38B; }
-.crans { margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
-.cran { height: 80vh; height: 80svh; scroll-snap-align: start; }
-.cran:last-child { height: 100vh; height: 100svh; }
+.scene { position: sticky; top: 0; height: var(--ecran); min-height: 480px; overflow: hidden; isolation: isolate; background: #DFB38B; }
+.crans { margin-top: calc(-1 * var(--ecran)); pointer-events: none; }
+.cran { height: calc(.8 * var(--vu)); scroll-snap-align: start; }
+.cran:last-child { height: var(--ecran); }
 
-.cam { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; transition: transform var(--dur) var(--ease); will-change: transform; }
-.cam picture, .cam img { display: block; width: 100%; height: 100%; }
-.cam img { object-fit: cover; user-select: none; -webkit-user-drag: none; animation: arrive 1.3s var(--ease) both; }
-@keyframes arrive { from { opacity: 0; scale: 1.04; } to { opacity: 1; scale: 1; } }
+.cam { position: absolute; inset: 0; animation: arrive 1.3s var(--ease) backwards; }
+.cam picture { display: contents; }
+.cam img, .feuille { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform var(--dur) var(--ease); }
+.cam img { display: block; width: 1000px; height: 1000px; max-width: none; object-fit: cover; user-select: none; -webkit-user-drag: none; will-change: transform; }
+@keyframes arrive { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 .reperes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .reperes > * { position: absolute; left: 0; top: 0; transition: transform var(--dur) var(--ease), opacity .35s; }
-.sans-anim .cam, .sans-anim .reperes > * { transition: none; }
+.sans-anim .cam img, .sans-anim .feuille, .sans-anim .reperes > * { transition: none; }
 
-.txt { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; padding: calc(var(--tete) + 20px) var(--pad) calc(20px + env(safe-area-inset-bottom)); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.txt { position: absolute; inset: 0 0 auto 0; height: var(--vu); min-height: 480px; z-index: 5; display: flex; flex-direction: column; padding: calc(var(--tete) + 20px) var(--pad) calc(20px + var(--encoche)); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
 .txt.is-on { opacity: 1; visibility: visible; transition: opacity .5s .4s, visibility 0s; }
 .txt > * { pointer-events: auto; }
 .txt h1 { font: 500 clamp(1.66rem, 7.2vw, 2rem)/1.1 var(--titre); letter-spacing: -.014em; text-wrap: balance; }
@@ -139,7 +155,7 @@ body[data-nuit] .tete .marque { color: var(--clair); }
 .txt--fin .suite { margin-top: 16px; }
 .txt--fin .suite a { min-height: 40px; padding: 9px 0; }
 
-.rail { position: absolute; z-index: 6; right: var(--pad); bottom: calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.rail { position: absolute; z-index: 6; right: var(--pad); bottom: calc(var(--dessous) + 20px + var(--encoche)); display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
 .scene[data-plan="arret"]:not([data-fin]) .rail { opacity: 1; visibility: visible; transition: opacity .5s .35s, visibility 0s; }
 .rail button:not(.rail__suite) { display: grid; place-items: center; width: 44px; height: 17px; }
 .rail i { display: block; width: 3px; height: 9px; border-radius: 3px; background: rgba(16, 41, 30, .25); transition: height .3s, background .3s; }
@@ -179,7 +195,9 @@ body[data-nuit] .tete .marque { color: var(--clair); }
 .note.is-on[data-n="2"] { transition-delay: 0s, 1.1s; }
 
 /* aux arrêts, le mur se fond dans le papier sous le texte */
-.mur .voile { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s; background: linear-gradient(to top, var(--papier) 0, var(--papier) calc(var(--txt-h, 190px) + 6px), rgba(245, 239, 228, 0) calc(var(--txt-h, 190px) + 96px)); }
+/* aux arrêts, téléphone debout : le papier remonte sous le texte, et descend un peu sous l'en-tête pour que le logo reste
+   lisible quand un objet du mur passe derrière lui */
+.mur .voile { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s; background: linear-gradient(to bottom, rgba(245, 239, 228, .94) 0, rgba(245, 239, 228, .86) calc(var(--tete) - 14px), rgba(245, 239, 228, 0) calc(var(--tete) + 40px)), linear-gradient(to top, var(--papier) 0, var(--papier) calc(var(--dessous) + var(--txt-h, 190px) + 6px), rgba(245, 239, 228, 0) calc(var(--dessous) + var(--txt-h, 190px) + 96px)); }
 .mur .scene[data-plan="arret"] .voile { opacity: 1; }
 .mur .scene[data-plan="intro"]::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(245, 239, 228, .92) 0, rgba(245, 239, 228, .76) calc(var(--haut-h, 180px) + 0px), rgba(245, 239, 228, 0) calc(var(--haut-h, 180px) + 90px)); }
 
@@ -194,42 +212,49 @@ body[data-nuit] .tete .marque { color: var(--clair); }
 
 /* ce qui s'écrit dans l'agenda : à l'encre bleue, posé sur les pages de l'image */
 .pages { position: absolute; inset: 0; pointer-events: none; }
-.feuille { position: absolute; display: flex; flex-direction: column; gap: var(--inter, 30px); font: italic 500 var(--corps, 46px)/1.05 var(--titre); color: #24367A; mix-blend-mode: multiply; transform-origin: 0 0; }
+.feuille { display: flex; flex-direction: column; gap: var(--inter, 30px); font: italic 500 var(--corps, 46px)/1.05 var(--titre); color: #24367A; opacity: .92; }
 .feuille li { white-space: nowrap; width: max-content; clip-path: inset(-14% 102% -14% -2%); transition: clip-path 1.1s cubic-bezier(.35, .1, .3, 1) .6s; }
 .feuille li.est-ecrit { clip-path: inset(-14% -3% -14% -2%); }
 .feuille li em { color: #A8391F; text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .16em; }
 
-/* la lumière du jour : une teinte, le soleil de la fenêtre qui traverse le bureau, puis la lampe */
+/* la lumière du jour : de simples voiles de couleur posés sur l'image, le soleil de la fenêtre qui traverse
+   le bureau, puis la lampe. Pas de mode de fusion, de masque ni de flou : Safari sur iPhone les rend mal. */
 .jour { position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-    --teinte: #DCE5F3; --sx: -40%; --sr: 30deg; --so: .5; --nuit: 0; }
+    --teinte: rgba(28, 48, 112, .15); --sx: -137%; --sr: 30deg; --so: .5; --nuit: 0; }
 .jour > * { position: absolute; inset: 0; }
-.jour__teinte { mix-blend-mode: multiply; background-color: var(--teinte); transition: background-color 1.5s ease; }
-.jour__soleil { inset: -35% -70%; mix-blend-mode: soft-light; opacity: var(--so); transform: translate3d(var(--sx), 0, 0) rotate(var(--sr)); transition: transform 1.7s var(--ease), opacity 1.4s ease; filter: blur(16px);
-    background: linear-gradient(90deg, rgba(255, 246, 222, 0) 30%, rgba(255, 246, 222, .96) 33.5%, rgba(255, 246, 222, .96) 43%, rgba(60, 50, 30, .25) 43.8%, rgba(60, 50, 30, .25) 45%, rgba(255, 246, 222, .96) 45.8%, rgba(255, 246, 222, .96) 55.5%, rgba(255, 246, 222, 0) 59%); }
-.jour__nuit { background: #10162E; mix-blend-mode: multiply; opacity: var(--nuit); transition: opacity 1.6s ease;
-    -webkit-mask-image: radial-gradient(ellipse var(--hrx, 58%) var(--hry, 31%) at var(--hx, 70%) var(--hy, 60%), rgba(0, 0, 0, .1) 0, rgba(0, 0, 0, .2) 38%, rgba(0, 0, 0, .62) 72%, #000 100%);
-    mask-image: radial-gradient(ellipse var(--hrx, 58%) var(--hry, 31%) at var(--hx, 70%) var(--hy, 60%), rgba(0, 0, 0, .1) 0, rgba(0, 0, 0, .2) 38%, rgba(0, 0, 0, .62) 72%, #000 100%); }
-.jour__lampe { opacity: var(--nuit); transition: opacity 1.6s ease .3s; mix-blend-mode: screen;
+.jour__teinte { background-color: var(--teinte); transition: background-color 1.5s ease; }
+.jour__soleil { inset: -35% auto -35% 1.8%; width: 70%; opacity: var(--so); transform-origin: 68.9% 50%; transform: translate3d(var(--sx), 0, 0) rotate(var(--sr)); transition: transform 1.7s var(--ease), opacity 1.4s ease;
+    background: linear-gradient(90deg, rgba(255, 243, 212, 0) 0, rgba(255, 243, 212, .3) 17%, rgba(255, 243, 212, .3) 42%, rgba(255, 243, 212, .1) 47%, rgba(255, 243, 212, .1) 51%, rgba(255, 243, 212, .3) 56%, rgba(255, 243, 212, .3) 83%, rgba(255, 243, 212, 0) 100%); }
+.jour__nuit { opacity: var(--nuit); transition: opacity 1.6s ease;
+    background: radial-gradient(ellipse var(--hrx, 58%) var(--hry, 31%) at var(--hx, 70%) var(--hy, 60%), rgba(10, 14, 32, .08) 0, rgba(10, 14, 32, .2) 38%, rgba(10, 14, 32, .62) 72%, rgba(10, 14, 32, .88) 100%); }
+.jour__lampe { opacity: var(--nuit); transition: opacity 1.6s ease .3s;
     background: radial-gradient(ellipse var(--hrx, 58%) var(--hry, 31%) at var(--hx, 70%) var(--hy, 60%), rgba(255, 190, 110, .17) 0, rgba(255, 186, 110, .06) 55%, rgba(255, 180, 100, 0) 92%); }
-.jour__ampoule { opacity: var(--nuit); transition: opacity 1.2s ease .7s; mix-blend-mode: color-dodge;
-    background: radial-gradient(circle var(--lr, 64px) at var(--lx, 70%) var(--ly, 45%), rgba(255, 200, 120, .52) 0, rgba(255, 186, 104, .38) 62%, rgba(255, 180, 100, 0) 100%); }
+.jour__ampoule { opacity: var(--nuit); transition: opacity 1.2s ease .7s;
+    background: radial-gradient(circle var(--lr, 64px) at var(--lx, 70%) var(--ly, 45%), rgba(255, 234, 186, .86) 0, rgba(255, 214, 150, .7) 58%, rgba(255, 196, 120, 0) 100%); }
 /* les heures : chaque étape dit la sienne (data-lumiere) */
-.scene[data-lumiere="matin"] .jour  { --teinte: #EEF2F6; --sx: -26%; --sr: 22deg; --so: .85; }
-.scene[data-lumiere="matin2"] .jour { --teinte: #F8FAFB; --sx: -16%; --sr: 15deg; --so: .95; }
-.scene[data-lumiere="midi"] .jour   { --teinte: #FFFFFF; --sx: -6%; --sr: 9deg; --so: 1; }
-.scene[data-lumiere="midi2"] .jour  { --teinte: #FFF9EE; --sx: 3%; --sr: 0deg; --so: 1; }
-.scene[data-lumiere="apres"] .jour  { --teinte: #FFF2DC; --sx: 12%; --sr: -9deg; --so: .95; }
-.scene[data-lumiere="fin"] .jour    { --teinte: #FFD6A2; --sx: 30%; --sr: -25deg; --so: .9; }
-.scene[data-lumiere="nuit"] .jour   { --teinte: #D8C2A8; --sx: 46%; --sr: -32deg; --so: 0; --nuit: .93; }
+.scene[data-lumiere="matin"] .jour  { --teinte: rgba(28, 48, 112, .07); --sx: -89%; --sr: 22deg; --so: .85; }
+.scene[data-lumiere="matin2"] .jour { --teinte: rgba(28, 48, 112, .03); --sx: -55%; --sr: 15deg; --so: .95; }
+.scene[data-lumiere="midi"] .jour   { --teinte: rgba(205, 110, 10, 0); --sx: -21%; --sr: 9deg; --so: 1; }
+.scene[data-lumiere="midi2"] .jour  { --teinte: rgba(205, 110, 10, .04); --sx: 10%; --sr: 0deg; --so: 1; }
+.scene[data-lumiere="apres"] .jour  { --teinte: rgba(205, 110, 10, .11); --sx: 41%; --sr: -9deg; --so: .95; }
+.scene[data-lumiere="fin"] .jour    { --teinte: rgba(210, 96, 0, .3); --sx: 103%; --sr: -25deg; --so: .9; }
+.scene[data-lumiere="nuit"] .jour   { --teinte: rgba(90, 50, 10, .14); --sx: 158%; --sr: -32deg; --so: 0; --nuit: 1; }
 
 /* le texte est en haut ; l'agenda garde le bas de l'écran */
 .bureau .voile { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .bureau .voile::before, .bureau .voile::after { content: ""; position: absolute; inset: 0; transition: opacity 1.2s ease; }
 .bureau .voile::before { background: linear-gradient(to bottom, rgba(245, 239, 228, .97) 0, rgba(245, 239, 228, .95) calc(var(--txt-bas, 240px) + 6px), rgba(245, 239, 228, 0) calc(var(--txt-bas, 240px) + 84px)); }
 .bureau .voile::after { opacity: 0; background: linear-gradient(to bottom, rgba(14, 19, 38, .97) 0, rgba(14, 19, 38, .94) calc(var(--txt-bas, 240px) + 6px), rgba(14, 19, 38, 0) calc(var(--txt-bas, 240px) + 84px)); }
+/* petit écran : le casque et la tasse passent sous le texte. Le papier devient plein, pour qu'on ne les devine pas derrière les lignes. */
+.bureau .scene.objets-caches .voile::before { background: linear-gradient(to bottom, rgb(245, 239, 228) 0, rgb(245, 239, 228) calc(var(--txt-bas, 240px) + 2px), rgba(245, 239, 228, 0) calc(var(--txt-bas, 240px) + 64px)); }
+.bureau .scene.objets-caches .voile::after { background: linear-gradient(to bottom, rgb(14, 19, 38) 0, rgb(14, 19, 38) calc(var(--txt-bas, 240px) + 2px), rgba(14, 19, 38, 0) calc(var(--txt-bas, 240px) + 64px)); }
 .bureau .scene[data-lumiere="nuit"] .voile::before { opacity: 0; }
 .bureau .scene[data-lumiere="nuit"] .voile::after { opacity: 1; }
 .bureau .txt { justify-content: flex-start; }
+/* téléphone debout : les repères du bureau se couchent à côté de la flèche, sous les lignes écrites dans l'agenda */
+:where(.bureau) .rail { flex-direction: row; gap: 0; }
+:where(.bureau) .rail button:not(.rail__suite) { width: 20px; height: 44px; }
+:where(.bureau) .rail__suite { margin: 0 0 0 10px; }
 .bureau .txt--intro .actions { margin-top: 18px; }
 .bureau .txt[data-lumiere="nuit"] { color: var(--clair); }
 .bureau .txt[data-lumiere="nuit"] .cap { color: rgba(247, 241, 230, .75); }
@@ -237,19 +262,18 @@ body[data-nuit] .tete .marque { color: var(--clair); }
 .bureau .scene[data-lumiere="nuit"] .rail i { background: rgba(255, 255, 255, .35); }
 .bureau .scene[data-lumiere="nuit"] .rail button.is-on i { background: #fff; }
 
-/* téléphone dans Safari, barres visibles : la dernière étape du mur garde le titre, le bouton et deux liens, pour que l'outil reste entier au-dessus du texte */
-@media (max-width: 899px) and (max-height: 700px) and (orientation: portrait) {
-    .mur .txt--fin .fiche > p:not(.cap) { display: none; }
-    .mur .txt--fin .suite li:nth-child(n+3) { display: none; }
-}
-@media (max-height: 600px) {
-    .txt h1 { font-size: 1.5rem; }
-    .txt h2 { font-size: 1.44rem; }
-    .txt--arret .fiche > p:not(.cap), .txt--fin .fiche > p:not(.cap) { font-size: .94rem; line-height: 1.45; }
-    .txt--fin .suite li:nth-child(n+2) { display: none; }
-    .bureau .txt--fin .suite { display: none; }
-    .sommaire__bas p { display: none; }
-}
+/* Les écrans courts. Ces règles suivent la petite hauteur d'écran, celle où tient le texte : le script la mesure et pose
+   .vu-700 (téléphone debout, 700 px ou moins) et .vu-600 sur <html>. Une requête « max-height » changerait d'avis chaque
+   fois que la barre du téléphone se replie, et le texte changerait de taille en plein défilement. */
+/* téléphone dans Safari : la dernière étape du mur garde le titre, le bouton et deux liens, pour que l'outil reste entier au-dessus du texte */
+:where(.vu-700) .mur .txt--fin .fiche > p:not(.cap) { display: none; }
+:where(.vu-700) .mur .txt--fin .suite li:nth-child(n+3) { display: none; }
+:where(.vu-600) .txt h1 { font-size: 1.5rem; }
+:where(.vu-600) .txt h2 { font-size: 1.44rem; }
+:where(.vu-600) .txt--arret .fiche > p:not(.cap), :where(.vu-600) .txt--fin .fiche > p:not(.cap) { font-size: .94rem; line-height: 1.45; }
+:where(.vu-600) .txt--fin .suite li:nth-child(n+2) { display: none; }
+:where(.vu-600) .bureau .txt--fin .suite { display: none; }
+:where(.vu-600) .sommaire__bas p { display: none; }
 
 /* ------------------------------------------------------------------ ordinateur */
 @media (min-width: 900px) and (min-height: 500px) {
@@ -263,7 +287,7 @@ body[data-nuit] .tete .marque { color: var(--clair); }
     .menu a:hover { background: rgba(16, 41, 30, .07); }
     .menu a[aria-current] { background: var(--encre); color: #fff; }
     .tel { width: 46px; height: 46px; }
-    .illus { top: auto; bottom: 18px; }
+    .illus { top: auto; bottom: calc(var(--dessous) + 18px); }
 
     .txt { padding: calc(var(--tete) + 22px) max(var(--pad), calc((100% - 1320px) / 2)) 44px; }
     .txt h1 { font-size: clamp(2.2rem, 3.2vw, 2.9rem); max-width: 15em; }
@@ -272,7 +296,7 @@ body[data-nuit] .tete .marque { color: var(--clair); }
     .txt--arret .actions, .txt--fin .actions { margin-top: 24px; }
     .txt--fin .actions .btn, .mur .txt--intro .actions .btn { flex: 0 0 auto; }
     .txt--fin .suite { margin-top: 26px; }
-    .rail { right: auto; left: 50%; translate: -50% 0; bottom: 36px; flex-direction: row; gap: 0; }
+    .rail { right: auto; left: 50%; translate: -50% 0; bottom: calc(var(--dessous) + 36px); flex-direction: row; gap: 0; }
     .rail button:not(.rail__suite) { width: 22px; height: 44px; }
     .rail__suite { margin: 0 0 0 14px; }
 
@@ -315,9 +339,9 @@ body[data-nuit] .tete .marque { color: var(--clair); }
     :root { --tete: 58px; }
     .marque svg { width: 48px; height: 42px; }
     .marque span { font-size: 1.16rem; }
-    .scene { min-height: 300px; }
-    .illus { top: auto; bottom: 8px; }
-    .txt { justify-content: center; padding: calc(var(--tete) + 4px) max(var(--pad), env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)); }
+    .scene, .txt { min-height: 300px; }
+    .illus { top: auto; bottom: calc(var(--dessous) + 8px); }
+    .txt { justify-content: center; padding: calc(var(--tete) + 4px) max(var(--pad), env(safe-area-inset-left)) calc(12px + var(--encoche)); }
     .txt h1 { font-size: 1.36rem; }
     .txt h2 { font-size: 1.3rem; }
     .txt .cap { margin-bottom: 6px; }
@@ -326,7 +350,7 @@ body[data-nuit] .tete .marque { color: var(--clair); }
     .txt--fin .actions .btn, .mur .txt--intro .actions .btn { flex: 0 0 auto; }
     .txt--fin .suite { margin-top: 10px; }
     .btn { min-height: 42px; }
-    .rail { right: auto; left: 50%; translate: -50% 0; bottom: calc(8px + env(safe-area-inset-bottom)); flex-direction: row; gap: 0; }
+    .rail { right: auto; left: 50%; translate: -50% 0; bottom: calc(var(--dessous) + 8px + var(--encoche)); flex-direction: row; gap: 0; }
     .rail button:not(.rail__suite) { width: 20px; height: 40px; }
     .rail__suite { width: 40px; height: 40px; margin: 0 0 0 10px; }
 
@@ -353,8 +377,13 @@ body[data-nuit] .tete .marque { color: var(--clair); }
     .sommaire__pages { grid-template-columns: repeat(4, 1fr); min-height: 150px; }
     .sommaire__bas { flex-direction: row; align-items: center; justify-content: center; margin-top: 10px; }
 }
+/* ------------------------------------------------ au doigt : un geste = une étape */
+@media (hover: none) and (pointer: coarse) {
+    html { scroll-snap-type: y mandatory; }
+    .cran { scroll-snap-stop: always; }
+}
 @media (prefers-reduced-motion: reduce) {
-    .cam, .reperes > *, .txt, .mur .voile, .sommaire, .carreau { transition-duration: .01s !important; transition-delay: 0s !important; }
+    .cam img, .feuille, .reperes > *, .txt, .mur .voile, .sommaire, .carreau { transition-duration: .01s !important; transition-delay: 0s !important; }
     .jour > *, .feuille li, .bureau .voile::before, .bureau .voile::after { transition-duration: .01s !important; transition-delay: 0s !important; }
-    .pt i::after, .cam img, .pt i, .pt span { animation: none; }
+    .pt i::after, .cam, .pt i, .pt span { animation: none; }
 }

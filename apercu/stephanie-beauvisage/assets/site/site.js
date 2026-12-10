@@ -16,19 +16,38 @@
     function tete() { return parseFloat(window.getComputedStyle(racine).getPropertyValue("--tete")) || 66; }
     function liste(sel, dans) { return [].slice.call((dans || doc).querySelectorAll(sel)); }
 
+    /* Les écrans courts : on mesure la hauteur où tient le texte (elle ne bouge pas quand la barre du téléphone se
+       replie) et on le dit à la feuille de style. Posé avant les scènes : elles mesurent leur texte ensuite. */
+    function ecran() {
+        var x = doc.querySelector(".txt"), L = racine.clientWidth, V = (x && x.offsetHeight) || window.innerHeight;
+        racine.classList.toggle("vu-700", L < 900 && V <= 700 && V > L);
+        racine.classList.toggle("vu-600", V <= 600);
+    }
+    ecran();
+    window.addEventListener("resize", ecran);
+
     /* ------------------------------------------------------------ ce que les deux scènes ont en commun */
     function monter(tour, role) {
         var scene = tour.querySelector(".scene");
         var textes = liste(".txt", scene);
         var rail = liste(".rail button[data-aller]", scene);
         var boite = tour.querySelector(".crans");
-        var t = { tour: tour, scene: scene, cam: scene.querySelector(".cam"), textes: textes, etape: -1, derniere: textes.length - 1, dedans: true };
-        var dernierL = 0, dernierH = 0, attente = 0, prevu = false;
+        var t = { tour: tour, scene: scene, img: scene.querySelector(".cam img"), textes: textes, etape: -1, derniere: textes.length - 1, dedans: true };
+        var dernierL = 0, dernierH = 0, dernierV = 0, attente = 0, prevu = false;
 
         while (boite.children.length < textes.length) { boite.appendChild(doc.createElement("div")).className = "cran"; }
         while (boite.children.length > textes.length) { boite.removeChild(boite.lastChild); }
         function pas() { return boite.firstElementChild.offsetHeight || 1; }
 
+        /* La scène couvre tout l'écran, barre du navigateur repliée ; le texte, lui, tient dans la hauteur qu'on voit
+           toujours (barre dépliée). C'est cette hauteur-là qui sert à cadrer. */
+        t.vu = function () { return (textes[0] && textes[0].offsetHeight) || scene.clientHeight; };
+        /* l'image est un calque à elle seule : on la déplace, elle, et rien d'autre */
+        t.poser = function (BW, BH, tx, ty, s) {
+            if (!t.img) { return; }
+            t.img.style.width = BW + "px"; t.img.style.height = BH + "px";
+            t.img.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+        };
         t.fiche = function () {
             var x = textes[Math.max(0, t.etape)];
             return x ? (x.querySelector(".fiche") || x.querySelector(".txt__haut")) : null;
@@ -65,10 +84,10 @@
         /* La barre de Safari qui se replie déclenche « resize » pendant qu'on défile : on ne recadre
            sans transition que si la taille change vraiment. */
         window.addEventListener("resize", function () {
-            var W = scene.clientWidth, H = scene.clientHeight;
-            if (W === dernierL && Math.abs(H - dernierH) < 2) { return; }
+            var W = scene.clientWidth, H = scene.clientHeight, V = t.vu();
+            if (W === dernierL && Math.abs(H - dernierH) < 2 && Math.abs(V - dernierV) < 2) { return; }
             var seulementBarre = W === dernierL && Math.abs(H - dernierH) < 130;
-            dernierL = W; dernierH = H;
+            dernierL = W; dernierH = H; dernierV = V;
             if (!seulementBarre) { scene.classList.add("sans-anim"); }
             role.cadrer(t, Math.max(0, t.etape));
             window.clearTimeout(attente);
@@ -82,7 +101,7 @@
         });
 
         scene.classList.add("sans-anim");
-        dernierL = scene.clientWidth; dernierH = scene.clientHeight;
+        dernierL = scene.clientWidth; dernierH = scene.clientHeight; dernierV = t.vu();
         lire();
         if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(function () { role.cadrer(t, Math.max(0, t.etape)); }); }
         window.requestAnimationFrame(function () {
@@ -95,6 +114,8 @@
     var BUREAU = {
         images: { e: [1520, 3267], l: [2688, 1596] },
         centre: { e: [.5, 1], l: [.6, .5] },                  /* en hauteur : on garde le bas, là où est l'agenda */
+        objets: .456,                                         /* en hauteur : le haut du casque, de la tasse et de la lampe */
+        lignes: .835,                                         /* en hauteur : le bas de la dernière ligne écrite dans l'agenda */
         lampe:  { e: [.825, .540], l: [.835, .215] },         /* la lampe, qui s'allume le soir */
         rayon:  { e: .150, l: .0685 },                        /* le rayon de son abat-jour (fraction de la largeur) */
         halo:   { e: [.740, .690], l: [.800, .440] },         /* le centre de la lumière qu'elle pose sur la page de droite */
@@ -120,19 +141,33 @@
                 if (nuit) { doc.body.setAttribute("data-nuit", ""); } else { doc.body.removeAttribute("data-nuit"); }
             },
             cadrer: function (t, i) {
-                var W = scene.clientWidth, H = scene.clientHeight, lg = large(W, H) || couche(W, H), m = lg ? "l" : "e";
+                var W = scene.clientWidth, H = scene.clientHeight, Hv = t.vu(), lg = large(W, Hv) || couche(W, Hv), m = lg ? "l" : "e";
                 var dim = D.images[m], BW = 1000, BH = 1000 * dim[1] / dim[0];
-                t.cam.style.width = BW + "px"; t.cam.style.height = BH + "px";
                 var s = Math.max(W / BW, H / BH) * (1 + .012 * i);       /* la caméra s'approche à peine, au fil des étapes */
                 var tx = W / 2 - s * BW * D.centre[m][0], ty = H / 2 - s * BH * D.centre[m][1];
                 tx = Math.min(0, Math.max(W - s * BW, tx));
                 ty = Math.min(0, Math.max(H - s * BH, ty));
-                t.cam.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+                /* Téléphone debout, écran dont la hauteur ne change pas (le navigateur d'une appli, par exemple) : l'image
+                   calée en bas glisserait le casque et la tasse sous le texte. On la descend juste assez pour qu'ils
+                   restent sous le plus long des textes, tant que les lignes de l'agenda tiennent au-dessus de la flèche.
+                   Si les deux ne tiennent pas (petit écran), on garde l'image calée en bas : le texte, puis l'agenda.
+                   La dernière étape ne compte pas : son texte, plus long, passe exprès sur les objets. */
+                if (!lg) {
+                    var plusBas = 0, sFin = s / (1 + .012 * i) * (1 + .012 * (t.textes.length - 1));
+                    t.textes.forEach(function (x) {
+                        var fi = x.querySelector(".fiche") || x.querySelector(".txt__haut");
+                        if (fi && !x.classList.contains("txt--fin")) { plusBas = Math.max(plusBas, fi.offsetTop + fi.offsetHeight); }
+                    });
+                    /* on décide une fois pour toutes les étapes, avec la caméra la plus proche : sinon l'image sauterait d'une étape à l'autre */
+                    if (plusBas + 4 - sFin * BH * D.objets <= Hv - 44 - sFin * BH * D.lignes) { ty = Math.min(0, Math.max(ty, plusBas + 4 - s * BH * D.objets)); }
+                }
+                t.poser(BW, BH, tx, ty, s);
 
+                /* ce qui s'écrit dans l'agenda suit l'image, page par page */
                 feuilles.forEach(function (f) {
                     var p = D.pages[m][f.getAttribute("data-page")];
-                    f.style.left = (p[0] * BW) + "px"; f.style.top = (p[1] * BH) + "px"; f.style.width = (p[2] * BW) + "px";
-                    f.style.transform = "rotate(" + p[3] + "deg)";
+                    f.style.width = (p[2] * BW) + "px";
+                    f.style.transform = "translate3d(" + (tx + s * BW * p[0]).toFixed(1) + "px," + (ty + s * BH * p[1]).toFixed(1) + "px,0) scale(" + s.toFixed(4) + ") rotate(" + p[3] + "deg)";
                     f.style.setProperty("--corps", p[4] + "px"); f.style.setProperty("--inter", p[5] + "px");
                 });
                 jour.style.setProperty("--lx", (tx + s * BW * D.lampe[m][0]).toFixed(0) + "px");
@@ -142,15 +177,21 @@
                 jour.style.setProperty("--hy", (ty + s * BH * D.halo[m][1]).toFixed(0) + "px");
 
                 var f = t.fiche();
-                /* le voile du texte descend au moins jusqu'à 27 % de l'écran : le haut de l'image en hauteur est une rallonge */
-                if (f) { scene.style.setProperty("--txt-bas", Math.max(f.offsetTop + f.offsetHeight, lg ? 0 : H * .27).toFixed(0) + "px"); }
+                /* quand les objets du bureau passent sous le texte (petit écran debout), le voile devient plein */
+                scene.classList.toggle("objets-caches", !lg && !!f && ty + s * BH * D.objets < f.offsetTop + f.offsetHeight - 12);
+                /* le voile du texte couvre au moins les 27 % du haut de l'image en hauteur : c'est une rallonge */
+                if (f) { scene.style.setProperty("--txt-bas", Math.max(f.offsetTop + f.offsetHeight, lg ? 0 : ty + s * BH * .27).toFixed(0) + "px"); }
             }
         });
     }
 
     /* ------------------------------------------------------------ le mur d'outils */
     var MUR = {
-        images: { e: [2160, 3840], l: [3840, 2160] },
+        images: { e: [2160, 4848], l: [3840, 2160] },
+        /* L'image en hauteur est rallongée vers le bas (du panneau perforé, pour l'écran qui grandit quand la barre du
+           téléphone se replie). Toutes les mesures ci-dessous restent celles de l'image d'origine : « utile » est la part
+           de la hauteur qu'elle occupe. */
+        utile: { e: 3840 / 4848, l: 1 },
         centre: { e: [.5, .5], l: [.5, .5] },
         /* où est chaque outil (son point), et de quel côté va son nom */
         outils: {
@@ -202,12 +243,11 @@
                 notes.forEach(function (n) { n.classList.toggle("is-on", Number(n.getAttribute("data-pour")) === i); });
             },
             cadrer: function (t, i) {
-                var W = scene.clientWidth, H = scene.clientHeight, lg = large(W, H), cc = !lg && couche(W, H), m = (lg || cc) ? "l" : "e";
+                var W = scene.clientWidth, H = scene.clientHeight, Hv = t.vu(), lg = large(W, Hv), cc = !lg && couche(W, Hv), m = (lg || cc) ? "l" : "e";
                 var actif = t.textes[i], vue = D.vues[actif.getAttribute("data-vue")];
                 scene.setAttribute("data-cote", (lg || cc) ? (actif.getAttribute("data-cote") || "g") : "g");   /* avant de mesurer le texte */
-                var dim = D.images[m], BW = 1000, BH = 1000 * dim[1] / dim[0];
-                t.cam.style.width = BW + "px"; t.cam.style.height = BH + "px";
-                var couvre = Math.max(W / BW, H / BH), s, tx, ty, f = t.fiche();
+                var dim = D.images[m], BW = 1000, BH = 1000 * dim[1] / dim[0], UH = BH * D.utile[m];      /* UH : la hauteur de l'image d'origine */
+                var couvre = Math.max(W / BW, H / BH, Hv / UH), s, tx, ty, f = t.fiche();
 
                 scene.style.setProperty("--txt-h", (f ? f.offsetHeight + 20 : 190) + "px");
                 if (!vue) {
@@ -215,12 +255,12 @@
                     scene.style.setProperty("--haut-h", ((haut ? haut.offsetHeight : 120) + tete() + 12) + "px");
                     s = couvre;
                     tx = W / 2 - s * BW * D.centre[m][0];
-                    ty = H / 2 - s * BH * D.centre[m][1];
+                    ty = Hv / 2 - s * UH * D.centre[m][1];
                 } else {
-                    var r = vue[m], c = cadre(t, W, H, lg, cc);
-                    s = Math.max(couvre, Math.min(c.w / ((r[2] - r[0]) * BW), c.h / ((r[3] - r[1]) * BH)));
+                    var r = vue[m], c = cadre(t, W, Hv, lg, cc);
+                    s = Math.max(couvre, Math.min(c.w / ((r[2] - r[0]) * BW), c.h / ((r[3] - r[1]) * UH)));
                     tx = c.x + c.w / 2 - s * BW * (r[0] + r[2]) / 2;
-                    ty = c.y + c.h / 2 - s * BH * (r[1] + r[3]) / 2;
+                    ty = c.y + c.h / 2 - s * UH * (r[1] + r[3]) / 2;
                 }
                 /* Le mur couvre toujours tout l'écran visible. Aux arrêts, son bord peut s'arrêter sous la partie
                    opaque du voile du texte : c'est ce qui permet d'amener à l'écran un outil accroché au bord du mur. */
@@ -229,14 +269,14 @@
                     if (lg || cc) {
                         var part = W * (lg ? .30 : .40) - 4;
                         if (scene.getAttribute("data-cote") === "d") { aDroite = part; } else { aGauche = part; }
-                    } else { dessous = f ? f.offsetHeight + 20 : 0; }
+                    } else { dessous = (H - Hv) + (f ? f.offsetHeight + 20 : 0); }
                 }
                 tx = Math.min(aGauche, Math.max(W - s * BW - aDroite, tx));
                 ty = Math.min(0, Math.max(H - s * BH - dessous, ty));
-                t.cam.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+                t.poser(BW, BH, tx, ty, s);
 
                 function poser(el, p) {
-                    el.style.transform = "translate3d(" + (tx + s * BW * p[0]).toFixed(1) + "px," + (ty + s * BH * p[1]).toFixed(1) + "px,0)";
+                    el.style.transform = "translate3d(" + (tx + s * BW * p[0]).toFixed(1) + "px," + (ty + s * UH * p[1]).toFixed(1) + "px,0)";
                 }
                 points.forEach(function (el) {
                     var o = D.outils[el.getAttribute("data-de")];
@@ -263,13 +303,14 @@
     function mener(y) { window.scrollTo({ top: y, behavior: calme ? "auto" : "smooth" }); }
     function finir() {
         if (doigt || Date.now() - molette < 900) { return; }
-        var y = window.scrollY, H = window.innerHeight;
+        var y = window.scrollY;
         for (var i = 1; i < tours.length; i++) {
-            var arrivee = tours[i].getBoundingClientRect().top + y, depart = arrivee - H;
+            var avant = tours[i - 1].querySelector(".cran:last-child");
+            var arrivee = tours[i].getBoundingClientRect().top + y, depart = arrivee - (avant ? avant.offsetHeight : window.innerHeight);
             if (y > depart + 12 && y < arrivee - 12) { mener(sens > 0 ? arrivee : depart); return; }
         }
     }
-    function prevoir() { window.clearTimeout(attente); attente = window.setTimeout(finir, 140); }
+    function prevoir() { window.clearTimeout(attente); attente = window.setTimeout(finir, 260); }
     if (tours.length > 1) {
         window.addEventListener("scroll", function () {
             var y = window.scrollY;

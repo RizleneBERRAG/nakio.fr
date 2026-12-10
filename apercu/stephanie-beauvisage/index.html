@@ -18,9 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aperçu du site de L'Atelier du Contact : un bureau vu de haut, un agenda ouvert, un casque, une tasse et une lampe">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg?v=12101507" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site/site.css?v=12101507">
+<link rel="icon" href="assets/img/favicon.svg?v=12101640" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site/site.css?v=12101640">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="index">
@@ -56,8 +56,14 @@
 <source media="(min-width: 900px) and (min-height: 500px), (max-height: 499px) and (orientation: landscape)" srcset="assets/img/bureau-large.webp">
 <img src="assets/img/bureau.webp" decoding="async" alt="Un bureau en bois clair vu de haut : un agenda ouvert, un casque avec micro, une tasse, un stylo et une lampe.">
 </picture>
+</div>
+
+<div class="jour" aria-hidden="true">
+<div class="jour__teinte"></div>
+<div class="jour__soleil"></div>
+<!-- L'encre passe au-dessus du soleil (il ne la délave pas) et sous la nuit (elle s'éteint avec la page). -->
 <!-- ce qui s'écrit dans l'agenda, posé sur ses deux pages -->
-<div class="pages" aria-hidden="true">
+<div class="pages">
 <ol class="feuille" data-page="g">
 <li data-des="1">Vos appels</li>
 <li data-des="2">Vos rendez-vous</li>
@@ -69,11 +75,6 @@
 <li data-des="5"><em>Demain&nbsp;: vous&nbsp;?</em></li>
 </ol>
 </div>
-</div>
-
-<div class="jour" aria-hidden="true">
-<div class="jour__teinte"></div>
-<div class="jour__soleil"></div>
 <div class="jour__nuit"></div>
 <div class="jour__lampe"></div><div class="jour__ampoule"></div>
 </div>
@@ -235,6 +236,6 @@
 <p>Les images sont des illustrations générées par ordinateur : elles ne montrent pas son lieu de travail.</p>
 </div>
 </footer>
-<script src="assets/site/site.js?v=12101507" defer></script>
+<script src="assets/site/site.js?v=12101640" defer></script>
 </body>
 </html>
