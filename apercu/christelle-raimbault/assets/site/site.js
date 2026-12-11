@@ -589,7 +589,8 @@
     function lire() {
         if (saisie && tactile) { return; }      // on écrit : le téléphone peut faire défiler la page pour montrer le champ, l'écran reste
         var y = window.scrollY - tour.offsetTop;
-        montrer(Math.max(0, Math.min(DERNIERE, Math.round(y / pas()))));
+        var bout = racine.scrollHeight - window.innerHeight - window.scrollY < 4;      // tout en bas : toujours le dernier écran
+        montrer(bout ? DERNIERE : Math.max(0, Math.min(DERNIERE, Math.round(y / pas()))));
     }
     function mener(y) { window.scrollTo({ top: y, behavior: calme ? "auto" : "smooth" }); }
     function aller(i) { mener(tour.offsetTop + Math.max(0, Math.min(DERNIERE, i)) * pas()); }
@@ -629,8 +630,8 @@
     });
 
     /* À la souris et au clavier, un geste = un écran. Laissé à lui-même, l'aimant du navigateur ramène en arrière
-       un cran de molette isolé : on mène donc la page nous-mêmes jusqu'à l'écran voisin, puis jusqu'au pied de page.
-       Le doigt, lui, garde le défilement du téléphone. */
+       un cran de molette isolé : on mène donc la page nous-mêmes jusqu'à l'écran voisin, puis jusqu'au bout.
+       Le doigt, lui, garde le défilement libre du téléphone, sans aimant. */
     function arrets() {
         var pts = [], haut = tour.offsetTop, p = pas();
         for (var i = 0; i <= DERNIERE; i++) { pts.push(Math.round(haut + i * p)); }
@@ -814,6 +815,35 @@
     function remesurer() { try { mesurer(); } catch (err) { /* jamais bloquant */ } }
     if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(remesurer); }
     window.addEventListener("load", remesurer);
+
+    /* ?mesures dans l'adresse : un petit cadre affiche ce que le téléphone mesure vraiment (hauteurs, position, écran).
+       Sert à un essai sur un vrai iPhone : une capture d'écran tout en bas suffit pour savoir ce qui se passe. */
+    if (/[?&]mesures\b/.test(window.location.search)) {
+        var cadreMesures = doc.createElement("pre");
+        cadreMesures.setAttribute("aria-hidden", "true");
+        cadreMesures.style.cssText = "position:fixed;z-index:99;left:8px;top:calc(76px + env(safe-area-inset-top));margin:0;padding:8px 10px;" +
+            "font:11px/1.4 ui-monospace,Menlo,monospace;color:#fff;background:rgba(20,30,24,.86);border-radius:8px;pointer-events:none;white-space:pre";
+        doc.body.appendChild(cadreMesures);
+        var ecrire = function () {
+            var vv = window.visualViewport, ios = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []);
+            var fin = racine.scrollHeight - window.innerHeight, sc = scene.getBoundingClientRect();
+            cadreMesures.textContent = [
+                "iOS " + (ios[1] ? ios[1] + "." + ios[2] : "?") + (/CriOS/.test(navigator.userAgent) ? " Chrome" : /FxiOS/.test(navigator.userAgent) ? " Firefox" : ""),
+                "écran " + etape + " / " + DERNIERE,
+                "défilé " + Math.round(window.scrollY) + " / " + Math.round(fin),
+                "fenêtre " + window.innerHeight + (vv ? " · visible " + Math.round(vv.height) : ""),
+                "svh " + cadre.clientHeight + " · lvh " + scene.offsetHeight,
+                "scène " + Math.round(sc.top) + " → " + Math.round(sc.bottom),
+                "aimant " + getComputedStyle(racine).scrollSnapType
+            ].join("\n");
+        };
+        var mesuresPrevu = false;
+        var plusTard = function () { if (mesuresPrevu) { return; } mesuresPrevu = true; window.requestAnimationFrame(function () { mesuresPrevu = false; ecrire(); }); };
+        window.addEventListener("scroll", plusTard, { passive: true });
+        window.addEventListener("resize", plusTard);
+        if (window.visualViewport) { window.visualViewport.addEventListener("resize", plusTard); }
+        ecrire();
+    }
     window.requestAnimationFrame(boucle);
     window.LDN = {      // pour outils/verifier.py
         feuilles: function () { return L; }, etape: function () { return etape; }, menu: function () { return menu; },

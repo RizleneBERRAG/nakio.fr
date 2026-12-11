@@ -47,7 +47,7 @@ button { font: inherit; color: inherit; }
 .menu-btn[aria-expanded="true"] i::after { top: 3.5px; transform: rotate(-45deg); }
 
 /* ------------------------------------------------------------ la scène */
-.tour { position: relative; }
+.tour { position: relative; background: #efe9dc; }      /* la couleur du bas de la scène : si un écran montre plus haut qu'elle, rien ne se voit */
 .scene { position: sticky; top: 0; height: var(--ecran); min-height: 440px; overflow: hidden; isolation: isolate; background: radial-gradient(120% 80% at 50% 20%, #fbf8f2 0, var(--papier) 60%, #efe9dc 100%); }
 .cadre { position: absolute; left: 0; right: 0; top: 0; height: var(--vu); min-height: 440px; }
 .crans { margin-top: calc(-1 * var(--ecran)); pointer-events: none; }
@@ -58,10 +58,11 @@ button { font: inherit; color: inherit; }
    dedans, et, barre de Safari dépliée, un glissé doux s'arrêtait dans cette zone morte, scène remontée, pied de page invisible. */
 .cran:last-child { height: var(--vu); }
 .crans::after { content: ""; display: block; height: calc(var(--ecran) - var(--vu)); }
-/* au doigt : un glissé = un écran, même lancé fort (sans ça, l'élan du téléphone fait défiler plusieurs écrans d'un coup) */
+/* Au doigt : aucun aimant. La page défile librement, comme n'importe quel site ; la scène, elle, reste en place et montre
+   l'écran le plus proche. (Avec l'aimant, sur iPhone, Safari ramenait la page en arrière dès qu'on poussait au-delà du dernier
+   écran, barre dépliée : impossible de descendre tout en bas. Le 11/12/2026, deux versions avec aimant ont échoué sur son iPhone.) */
 @media (hover: none) and (pointer: coarse) {
-    html { scroll-snap-type: y mandatory; }
-    .cran { scroll-snap-stop: always; }
+    html { scroll-snap-type: none; }
 }
 canvas.feuilles { position: absolute; z-index: 4; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 
