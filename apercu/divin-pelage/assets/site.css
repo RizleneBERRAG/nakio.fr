@@ -1,0 +1,141 @@
+/* Chatterie du Divin Pelage · le site entier, sur la fusion D « L'anneau au verger ».
+   Chargé après a.css et d.css. Les pages intérieures gardent la même mécanique : la scène reste en place,
+   l'anneau tourne à chaque étape et montre ses vrais chats ; le verger s'approche doucement. */
+
+/* ----- haltes 0 à 7 (a.css n'en prévoit que 5) ----- */
+.scene[data-halte="0"] .t0,.scene[data-halte="1"] .t1,.scene[data-halte="2"] .t2,.scene[data-halte="3"] .t3,.scene[data-halte="4"] .t4,.scene[data-halte="5"] .t5,.scene[data-halte="6"] .t6,.scene[data-halte="7"] .t7{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .45s,transform .8s cubic-bezier(.2,.7,.2,1) .45s}
+.scene[data-halte="0"] .v0,.scene[data-halte="1"] .v1,.scene[data-halte="2"] .v2,.scene[data-halte="3"] .v3,.scene[data-halte="4"] .v4,.scene[data-halte="5"] .v5,.scene[data-halte="6"] .v6,.scene[data-halte="7"] .v7{opacity:1;transform:none}
+.scene[data-halte="0"] .l0,.scene[data-halte="1"] .l1,.scene[data-halte="2"] .l2,.scene[data-halte="3"] .l3,.scene[data-halte="4"] .l4,.scene[data-halte="5"] .l5,.scene[data-halte="6"] .l6,.scene[data-halte="7"] .l7{opacity:1;transition:opacity .6s ease .75s}
+.scene[data-halte="0"] .haltes [data-halte="0"]::before,.scene[data-halte="1"] .haltes [data-halte="1"]::before,.scene[data-halte="2"] .haltes [data-halte="2"]::before,.scene[data-halte="3"] .haltes [data-halte="3"]::before,.scene[data-halte="4"] .haltes [data-halte="4"]::before,.scene[data-halte="5"] .haltes [data-halte="5"]::before,.scene[data-halte="6"] .haltes [data-halte="6"]::before,.scene[data-halte="7"] .haltes [data-halte="7"]::before{background:var(--sauge-fonce);transform:scale(1.25)}
+
+/* ----- pages intérieures : un seul paysage, qui s'approche d'un pas à chaque étape ----- */
+.page .fond.seul{opacity:1;transform:scale(calc(1 + var(--pas, 0) * .045))}
+.page .fond.miroir img{transform:scaleX(-1)}
+
+/* l'anneau : photo, ou le chat dessiné du logo quand l'étape n'a pas de photo (classe posée par site.js) */
+.page .scene.vrai[data-halte="4"]:not(.trait) .rond{opacity:1;transform:none}
+.page .scene.vrai[data-halte="4"]:not(.trait) .dessin{opacity:0}
+.page .scene.trait .rond{opacity:0;transform:scale(.94)}
+.page .scene.trait .dessin{opacity:1;transform:none}
+.page .arc text{font-size:50px}
+/* étape sans anneau (formulaire) : l'anneau s'efface, le texte prend toute la hauteur */
+.page .cote{transition:opacity .5s ease .15s,visibility 0s linear 0s,transform 1.3s cubic-bezier(.55,.05,.2,1)}
+.page .scene.libre .cote{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s,transform 1.3s cubic-bezier(.55,.05,.2,1)}
+html:not(.large) .t.haut{top:calc(-1 * var(--S) - 4px);display:flex;flex-direction:column;justify-content:center;padding-bottom:18px}
+/* téléphone : sous le formulaire, le verger s'assombrit pour que les champs se lisent */
+.page .vu{z-index:1}
+html:not(.large) .page .scene::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,rgba(28,36,16,.5),rgba(28,36,16,.66));opacity:0;transition:opacity .6s ease;pointer-events:none}
+html:not(.large) .page .scene.libre::after{opacity:1}
+html:not(.large) .scene.libre .haltes{opacity:0;pointer-events:none}
+
+/* téléphone : un anneau plus petit qu'à l'accueil, pour laisser la place aux textes */
+html:not(.large) .page .vu{--S:min(76vw,calc(var(--vu) * .40))}
+/* le texte des pages commence plus haut qu'à l'accueil : le voile du pré commence plus tôt et plus franchement */
+html:not(.large) .page .textes::before{top:-34px;background:linear-gradient(to bottom,rgba(30,40,16,0) 0,rgba(30,40,16,.4) 64px,rgba(30,40,16,.42) 100%)}
+html.petit .page .vu{--S:min(64vw,calc(var(--vu) * .33))}
+html:not(.large) .page h1{font-size:36px}
+html:not(.large) .page h2{font-size:30px;margin-bottom:8px}
+html:not(.large) .page .corps{font-size:14px;line-height:1.5}
+html.petit .page h1{font-size:31px}
+html.petit .page h2{font-size:26px;margin-bottom:5px}
+html.petit .page .corps{font-size:13px;line-height:1.45}
+html.petit .page .t .sur{display:none}
+.page .corps + .corps{margin-top:7px}
+p.etat{margin-top:9px;font-size:13px;color:var(--c-doux)}
+p.etat em{font:italic 500 17px/1 var(--titre);color:var(--c-accent);padding-left:5px}
+.d .menu-marque{text-decoration:none;color:var(--papier)}
+
+/* ----- bandeau : la page en cours ----- */
+.liens a[aria-current="page"]{border-bottom-color:var(--sauge-fonce)}
+.d .menu-liste a[aria-current="page"] .nom b{color:#e4ecc6}
+.d .menu-liste a[aria-current="page"] .pastille{border-color:#eef3d6;border-width:2px}
+
+/* ----- petits éléments ----- */
+.legende{margin-top:8px;font:italic 500 16px/1.2 var(--titre);color:var(--c-sur)}
+.note-apercu{display:inline-flex;align-items:baseline;gap:7px;margin-top:10px;padding:5px 11px;border-radius:999px;background:rgba(251,248,241,.88);color:var(--encre);font-size:11.5px;line-height:1.3;text-shadow:none;text-align:left}
+.note-apercu b{font:600 10px/1 var(--texte);letter-spacing:.07em;text-transform:uppercase;color:var(--sauge-fonce)}
+.statut{font:italic 500 15px/1.2 var(--titre);color:var(--c-accent)}
+.suite-page{margin-top:12px;font-size:13px}
+.suite-page a{color:var(--c-texte);font-weight:600;text-decoration:none;border-bottom:1px solid var(--c-filet);padding-bottom:2px}
+.t .actions + .suite-page{margin-top:10px}
+.reseaux{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.reseaux a{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--c-filet);font-size:12.5px;font-weight:600;text-decoration:none;color:var(--c-texte);text-shadow:none}
+.faits a{color:inherit;text-decoration:none;word-break:break-all}
+.d .faits.tests b{width:auto}
+
+/* les fiches des chatons */
+.fiches{display:flex;justify-content:center;gap:10px;margin:12px auto 0;max-width:360px}
+.fiches li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.fiches img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:1.5px solid #c3c8a2;padding:2px;margin-bottom:3px}
+.fiches b{font:500 18px/1.1 var(--titre)}
+.fiches b em{font-style:italic;color:var(--c-accent)}
+.fiches small{font-size:11.5px;line-height:1.25;color:var(--c-doux)}
+
+/* les étapes de la liste d'attente */
+.etapes{counter-reset:e;max-width:340px;margin:10px auto 0;text-align:left}
+.etapes li{counter-increment:e;display:flex;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--c-filet);font-size:13.5px;line-height:1.35}
+.etapes li:last-child{border-bottom:0}
+.etapes li::before{content:counter(e);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #c3c8a2;font:500 15px/1 var(--titre);transform:translateY(5px)}
+.etapes li i{font-style:normal;color:var(--c-doux)}
+
+/* les avis */
+.note-google{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 6px}
+.note-google b{font:500 64px/1 var(--titre)}
+.note-google span{font-size:13px;color:var(--c-doux)}
+.etoiles{letter-spacing:3px;color:#e9cf7c;font-size:17px}
+.citation{font:italic 500 24px/1.22 var(--titre);margin:4px auto 10px;max-width:16em}
+.citation::before{content:"« "}
+.citation::after{content:" »"}
+.auteur{font-size:13px;color:var(--c-doux)}
+.auteur b{color:var(--c-texte);font-weight:600}
+
+/* ----- formulaires (aperçu : rien n'est envoyé) ----- */
+.d{--c-champ:rgba(251,248,241,.12);--c-champ-bord:rgba(251,248,241,.42);--c-champ-texte:var(--papier)}
+.formulaire{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:380px;margin:12px auto 0;text-align:left;text-shadow:none}
+.formulaire .large{grid-column:1/-1}
+.champ{display:flex;flex-direction:column;gap:4px;min-width:0}
+.champ span,.choix legend{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--c-doux)}
+.champ input,.champ textarea{width:100%;height:44px;padding:0 13px;border-radius:12px;border:1px solid var(--c-champ-bord);background:var(--c-champ);color:var(--c-champ-texte);font:500 16px/1.3 var(--texte);outline:none;-webkit-appearance:none;appearance:none}
+.champ textarea{height:62px;padding:10px 13px;resize:none}
+.champ input::placeholder,.champ textarea::placeholder{color:transparent}
+html.couche .champ input::placeholder,html.couche .champ textarea::placeholder{color:var(--c-doux)}
+.champ input:focus,.champ textarea:focus{border-color:var(--c-texte)}
+.choix{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.choix legend{float:left;margin-right:4px}
+.choix label{position:relative}
+.choix input{position:absolute;opacity:0;width:1px;height:1px}
+.choix label span{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--c-champ-bord);font-size:13px;cursor:pointer}
+.choix input:checked + span{background:var(--c-texte);color:#2b3420;border-color:var(--c-texte)}
+.formulaire .btn{width:100%;height:46px;border:0;cursor:pointer}
+html.petit .champ textarea{height:48px}
+html.petit .formulaire{gap:6px;margin-top:8px}
+html.petit .champ input{height:40px}
+
+/* ----- écran large ----- */
+@media (min-width:900px),(min-width:640px) and (orientation:landscape){
+  .d{--c-champ:rgba(255,255,255,.72);--c-champ-bord:rgba(58,59,47,.22);--c-champ-texte:var(--encre)}
+  .page .scene.libre .textes{width:min(62vw,620px);transform:translateX(calc(41vw - 50%))}
+  .fiches,.etapes,.formulaire{margin-left:0;margin-right:0}
+  .fiches{justify-content:flex-start;max-width:440px}
+  .reseaux{justify-content:flex-start}
+  .citation{font-size:clamp(28px,2.6vw,38px);margin:6px 0 14px}
+  .note-google{justify-content:flex-start}
+  .note-google b{font-size:clamp(64px,6vw,90px)}
+  .formulaire{max-width:560px}
+  .choix input:checked + span{color:var(--papier)}
+  .legende{font-size:19px}
+}
+/* téléphone couché */
+html.couche .page .t .sur,html.couche .page .t .legende{display:none}
+html.couche .page .corps + .corps{display:none}
+html.couche .fiches img{width:50px;height:50px}
+html.couche .fiches{margin-top:6px}
+html.couche .etapes li{padding:3px 0;font-size:12.5px}
+html.couche .citation{font-size:24px;margin-bottom:6px}
+html.couche .note-google b{font-size:54px}
+html.couche .formulaire{grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;max-width:none}
+html.couche .champ span{display:none}
+html.couche .champ input{height:38px}
+html.couche .champ textarea{height:38px;padding-top:8px}
+html.couche .formulaire .btn{height:40px}
+html.couche .note-apercu{margin-top:6px}

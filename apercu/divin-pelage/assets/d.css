@@ -1,0 +1,113 @@
+/* Fusion A + C · « L'anneau au verger » — l'anneau de son logo et ses vrais chats (A), posés dans le verger en fleurs (C).
+   De C on ne garde que le paysage : aucun chat détouré. Se charge après a.css, dont il reprend toute la mécanique. */
+
+.d{--c-texte:var(--papier);--c-doux:rgba(251,248,241,.82);--c-sur:#e6e8d3;--c-accent:#c9dcf3;--c-filet:rgba(251,248,241,.28)}
+.scene{background:#dfe3cf}
+
+/* ----- le paysage : on avance d'un pas à chaque halte (le décor quitté grossit, le suivant vient par-dessus) ----- */
+.fond{position:absolute;inset:0;opacity:0;transform-origin:54% 38%;transition:opacity 1.2s ease,transform 1.8s cubic-bezier(.3,.6,.2,1)}
+.fond img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.f0,.scene:not([data-halte="0"]) .f1,.scene[data-halte="2"] .f2,.scene[data-halte="3"] .f2,.scene[data-halte="4"] .f2,.scene[data-halte="3"] .f3,.scene[data-halte="4"] .f3,.scene[data-halte="4"] .f4{opacity:1}
+.scene:not([data-halte="0"]) .f0,.scene[data-halte="2"] .f1,.scene[data-halte="3"] .f1,.scene[data-halte="4"] .f1,.scene[data-halte="3"] .f2,.scene[data-halte="4"] .f2,.scene[data-halte="4"] .f3{transform:scale(1.35)}
+
+/* ----- l'anneau : un halo ivoire, pour que le vert sauge et les fleurs du logo se lisent devant les arbres ----- */
+.boite::before{content:"";position:absolute;inset:-3%;border-radius:50%;background:radial-gradient(circle closest-side at 49.3% 48.7%,rgba(251,248,241,.93) 0,rgba(251,248,241,.9) 80%,rgba(251,248,241,.5) 90%,rgba(251,248,241,0) 100%)}
+
+/* ----- les textes : ivoire sur le pré (téléphone) ----- */
+.textes{z-index:2}
+.t{color:var(--c-texte);text-shadow:0 1px 2px rgba(30,42,16,.42)}
+.t .btn{text-shadow:none}
+.sur,.signe{color:var(--c-sur)}
+.corps{color:var(--c-texte)}
+.t em.bleu{color:var(--c-accent)}
+.faits,.faits li,.pages li{border-color:var(--c-filet)}
+.faits span{color:var(--c-doux)}
+.faits.etat span{color:var(--c-accent)}
+.coord{color:var(--c-doux)}
+.coord a{color:var(--c-texte)}
+.t .btn.plein{background:var(--papier);color:var(--encre)}
+.t .btn.clair{border-color:rgba(251,248,241,.62);color:var(--papier);background:rgba(251,248,241,.1)}
+.haltes button::before{background:rgba(251,248,241,.85)}
+.suite{color:var(--papier);text-shadow:0 1px 3px rgba(40,50,25,.55)}
+.suite i{background:var(--papier)}
+html:not(.large) .suite{bottom:3px}
+/* la mention se range tout en bas de la scène (sous la barre de Safari tant qu'elle est dépliée), hors des textes */
+.mention{left:10px;top:calc(var(--ecran) - 32px - env(safe-area-inset-bottom,0px));bottom:auto;max-width:none;padding:3px 9px;border-radius:999px;background:rgba(251,248,241,.8);color:var(--encre);opacity:1;white-space:nowrap}
+html:not(.large) .mention{max-width:none}
+html:not(.large) .mention span{display:none}
+
+/* ----- écran large : l'anneau roule d'un côté à l'autre, le texte à l'encre dans un banc de brume ----- */
+@media (min-width:900px),(min-width:640px) and (orientation:landscape){
+  .d{--c-texte:var(--encre);--c-doux:var(--encre-douce);--c-sur:var(--encre-douce);--c-accent:var(--bleu);--c-filet:var(--filet)}
+  .fond{transform-origin:50% 56%}
+  .fond img{object-position:50% 50%}
+  .vu,html.petit .vu{--S:min(46vw,calc(var(--vu) * .86))}
+  .cote{z-index:3}
+  .t{text-shadow:none}
+  .textes::before{content:"";position:absolute;z-index:-1;left:-24%;right:-24%;top:calc(50% + 20px - 30vh);height:60vh;background:radial-gradient(closest-side,rgba(251,248,241,.9) 0,rgba(251,248,241,.86) 42%,rgba(251,248,241,.48) 72%,rgba(251,248,241,0) 100%)}
+  .t .btn.plein{background:var(--encre);color:var(--papier)}
+  .t .btn.clair{border-color:rgba(58,59,47,.35);color:var(--encre);background:rgba(251,248,241,.6)}
+}
+
+/* téléphone debout : un voile vert sous le texte, calé sur le bas de l'anneau, pour tous les formats d'iPhone */
+html:not(.large) .textes::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-70px;bottom:-240px;background:linear-gradient(to bottom,rgba(30,40,16,0) 0,rgba(30,40,16,.24) 90px,rgba(30,40,16,.3) 100%);pointer-events:none}
+/* téléphone couché : la liste LOOF tient sur une ligne, comme sur le petit iPhone */
+html.couche .faits{display:flex;gap:16px;border:0;margin-top:8px}
+html.couche .faits li{border:0;padding:0}
+html.couche .faits b{width:auto}
+html.couche .faits span{display:none}
+html.couche .faits.etat{flex-direction:column;gap:2px}
+html.couche .faits.etat span{display:inline}
+html.couche .faits.etat li{gap:10px}
+
+/* ----- bouton Menu : un petit anneau ouvert, comme celui du logo ----- */
+.d .bouton-menu i{width:14px;height:14px;border:1.6px solid currentColor;border-radius:50%;border-right-color:transparent;transform:rotate(-35deg)}
+
+/* ----- le menu : le verger voilé derrière, son anneau qui tourne, une photo ronde par page ----- */
+.d .menu{background:#2b3420;color:var(--papier)}
+.d .menu-fond,.d .menu-fond img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d .menu-vu{padding:max(10px,env(safe-area-inset-top)) 22px 16px}
+.d .menu-tete{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;height:50px;padding-left:4px;flex:none}
+.d .menu-marque{display:flex;align-items:center;gap:9px;font:500 21px/1 var(--titre);white-space:nowrap}
+.d .menu-marque img{width:38px;height:38px;border-radius:50%;background:rgba(251,248,241,.94)}
+.d .menu-fermer{position:static;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(251,248,241,.42);background:rgba(251,248,241,.08);color:var(--papier)}
+.d .menu-fermer i{position:relative;width:11px;height:11px}
+.d .menu-fermer i::before,.d .menu-fermer i::after{content:"";position:absolute;left:50%;top:-1px;width:1.5px;height:13px;margin-left:-.75px;background:currentColor;transform:rotate(45deg)}
+.d .menu-fermer i::after{transform:rotate(-45deg)}
+.d .menu-anneau{width:128vw;max-width:640px;right:-58vw;top:12%;opacity:.17;transform:rotate(-80deg);transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
+.d .menu.ouvert .menu-anneau{transform:rotate(0deg)}
+
+.d .menu-liste{justify-content:center;gap:0}
+.d .menu-liste a{display:flex;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid rgba(251,248,241,.15);font:inherit;color:var(--papier);opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+.d .menu-liste a:last-child{border-bottom:0}
+.d .menu.ouvert .menu-liste a,.d .menu.ouvert .menu-pied{opacity:1;transform:none;transition:opacity .5s ease calc(.15s + var(--i) * .06s),transform .7s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--i) * .06s)}
+.d .pastille{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid #c3c8a2;padding:2.5px;transition:transform .3s ease}
+.d .pastille img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.d .pastille.logo img{background:var(--papier);object-fit:contain;padding:5px 4px 3px}
+.d .menu-liste a:active .pastille{transform:scale(1.08)}
+.d .nom{display:flex;flex-direction:column;min-width:0}
+.d .nom b{font:500 24px/1.1 var(--titre)}
+.d .nom small{display:block;font:500 12.5px/1.3 var(--texte);color:rgba(251,248,241,.7);margin-top:3px}
+
+.d .menu-pied{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid rgba(251,248,241,.18);color:var(--papier);opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+.d .menu-pied .btn.plein{background:var(--papier);color:var(--encre);height:44px}
+.d .menu-pied .tel{color:var(--papier);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+
+/* petit iPhone : photos et titres un peu plus petits, sans sous-titres */
+html.petit .d .menu-vu{padding:max(8px,env(safe-area-inset-top)) 20px 12px}
+html.petit .d .menu-liste a{padding:5px 0;gap:12px}
+html.petit .d .pastille{width:40px;height:40px}
+html.petit .d .nom b{font-size:21px}
+html.petit .d .menu-pied{padding-top:10px}
+html.petit .d .menu-pied .btn.plein{height:40px}
+
+/* téléphone couché : deux colonnes */
+html.couche .d .menu-vu{padding:8px 40px 10px}
+html.couche .d .menu-liste{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-content:center}
+html.couche .d .menu-liste a{padding:5px 0;gap:12px}
+html.couche .d .menu-liste a:nth-last-child(2){border-bottom:0}
+html.couche .d .pastille{width:38px;height:38px}
+html.couche .d .nom b{font-size:20px}
+html.couche .d .menu-pied{padding-top:8px}
+html.couche .d .menu-pied .btn.plein{height:38px}
+html.couche .d .menu-anneau{width:64vw;right:-18vw;top:-34%}
