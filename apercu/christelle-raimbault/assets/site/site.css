@@ -52,10 +52,12 @@ button { font: inherit; color: inherit; }
 .cadre { position: absolute; left: 0; right: 0; top: 0; height: var(--vu); min-height: 440px; }
 .crans { margin-top: calc(-1 * var(--ecran)); pointer-events: none; }
 .cran { height: calc(.8 * var(--vu)); scroll-snap-align: start; }
-/* le dernier cran fait tout l'écran : la scène reste en place jusqu'au dernier écran compris, puis remonte avec le pied de page.
-   (Une marge intérieure sur .tour ne suffit pas : un élément collant s'arrête au bord du contenu, et sur iPhone le dernier
-   écran remontait de la hauteur de la barre de Safari, en-tête coupé et bande vide en bas.) */
-.cran:last-child { height: var(--ecran); }
+/* Après le dernier cran, la piste se prolonge jusqu'à faire tout l'écran : la scène reste en place jusqu'au dernier écran compris.
+   (Une marge intérieure sur .tour ne suffit pas : un élément collant s'arrête au bord du contenu.)
+   Le cran lui-même ne dépasse pas ce qu'on voit : un cran plus haut que l'écran visible laisse la page s'arrêter n'importe où
+   dedans, et, barre de Safari dépliée, un glissé doux s'arrêtait dans cette zone morte, scène remontée, pied de page invisible. */
+.cran:last-child { height: var(--vu); }
+.crans::after { content: ""; display: block; height: calc(var(--ecran) - var(--vu)); }
 /* au doigt : un glissé = un écran, même lancé fort (sans ça, l'élan du téléphone fait défiler plusieurs écrans d'un coup) */
 @media (hover: none) and (pointer: coarse) {
     html { scroll-snap-type: y mandatory; }
@@ -190,13 +192,6 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .sommaire__bas a { text-decoration: none; font-weight: 600; color: var(--encre); }
 .scene.menu .rail, .scene.menu .suivant { opacity: 0; pointer-events: none; }
 
-/* ------------------------------------------------------------ pied de page */
-.bas { position: relative; z-index: 2; scroll-snap-align: end; padding: 26px var(--pad) calc(26px + env(safe-area-inset-bottom)); font-size: 13.5px; line-height: 1.55; background: var(--encre); color: rgba(246, 242, 234, .78); }
-.bas p { margin: 0 0 4px; max-width: 70ch; }
-.bas strong { color: var(--papier); font-weight: 600; }
-.bas nav { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 10px 0; }
-.bas nav a { color: var(--papier); text-decoration: none; font-weight: 600; padding: 3px 0; }
-.bas nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--vert); text-underline-offset: 4px; }
 
 /* ------------------------------------------------------------ écrans courts (iPhone dans Safari : 553 px de haut)
    Pas de requête sur la hauteur : elle change quand la barre de Safari se replie, et la mise en page sauterait en plein défilement.
@@ -214,6 +209,22 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 :where(.court) .rameau span { font-size: 18px; } :where(.court) .rameau i { width: 44px; height: 44px; }
 :where(.court) .sommaire .rameau span { font-size: 23px; } :where(.court) .sommaire .rameau i { width: 48px; height: 48px; }
 :where(.court) .champ { padding: 6px 13px 5px; } :where(.court) .champ textarea { height: 4.05em; }
+/* ------------------------------------------------------------ l'écran de fin
+   C'est le pied de page, mais dans la scène : le dernier écran de chaque page. Il se cale donc comme tous les autres (par le haut,
+   à un écran du précédent). Un pied de page posé après la scène se calait « par le bas », à une distance à part : sur iPhone, où la
+   hauteur visible change quand la barre de Safari se replie, on n'arrivait pas à le voir en entier. */
+.txt--cloture h2 { margin-bottom: 6px; font-size: 27px; }
+.cloture__ou { font-size: 15px; }
+.txt--cloture .bloc .cloture__ou { margin-bottom: 0; }
+.cloture__pages { width: 100%; max-width: 430px; margin: 18px 0 16px; padding: 9px 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+.cloture__pages ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.cloture__pages a { display: block; padding: 7px 0; font: 500 18.5px/1.3 "Playfair", Georgia, serif; color: var(--encre); text-decoration: none; }
+.cloture__pages a[aria-current] { font-style: italic; color: var(--accent); }
+.txt--cloture .bloc .cloture__note { margin: 0; max-width: 36ch; font-size: 12.5px; line-height: 1.5; color: rgba(27, 54, 37, .72); }
+:where(.court) .txt--cloture h2 { font-size: 24px; }
+:where(.court) .cloture__pages { margin: 13px 0 12px; padding: 6px 0; }
+:where(.court) .cloture__pages a { padding: 5px 0; font-size: 17px; }
+
 @media (max-width: 359px) {
     :root { --pad: 16px; }
     h1, h2 { font-size: 26px; }
@@ -243,7 +254,6 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
     .coord a, .coord b { font-size: 20px; } .coord li { padding: 14px 0; }
     .suite b { font-size: 26px; } .suite small { font-size: 15px; }
     .vitre { left: 40px; right: 40px; }
-    .bas { font-size: 14.5px; }
     .sommaire .rameau span { font-size: 38px; } .sommaire .rameau i { width: 92px; height: 92px; }
     .sommaire__bas { font-size: 17px; }
     .fiche { gap: 12px; max-width: 620px; } .duo { gap: 12px; }
@@ -317,7 +327,6 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
     .coord a, .coord b { font-size: 20px; } .coord li { padding: 15px 0; }
     .suite { align-self: center; padding: 22px 0; border-bottom: 1px solid var(--trait); }
     .suite b { font-size: clamp(24px, 2.4vw, 32px); } .suite small { font-size: 15px; }
-    .bas { padding-top: 34px; padding-bottom: 34px; font-size: 14.5px; }
 }
 @media (min-width: 760px) and (max-width: 1020px) and (min-aspect-ratio: 1/1) {
     .appel { width: 50px; padding: 0; justify-content: center; } .appel span { display: none; }
@@ -353,6 +362,29 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
     .champ input, .champ select, .champ textarea { font-size: 16px; } .champ textarea { height: 2.8em; }
     .champ--choix::after { right: 15px; bottom: 13px; }
     .bloc .envoi__mot { font-size: 12.5px; }
+}
+
+/* l'écran de fin sur les écrans larges : les pages sur une seule ligne */
+@media (min-width: 700px) and (max-aspect-ratio: 1/1) {
+    .cloture__pages { max-width: 730px; margin: 28px 0 24px; padding: 12px 0; }
+    .cloture__pages ul { gap: 0 26px; }
+    .cloture__pages a { font-size: 21px; }
+    .cloture__ou { font-size: 18px; }
+    .txt--cloture .bloc .cloture__note { max-width: 52ch; font-size: 14px; }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+    .cloture__pages { max-width: 820px; margin: 26px 0 22px; padding: 12px 0; }
+    .cloture__pages ul { gap: 0 34px; }
+    .cloture__pages a { font-size: 21px; }
+    .txt--cloture .bloc .cloture__note { max-width: 100ch; font-size: 13.5px; }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) and (max-height: 500px) {
+    .txt--cloture .sur { margin-bottom: 4px; }
+    .txt--cloture h2 { margin-bottom: 2px; font-size: 24px; }
+    .cloture__pages { max-width: 720px; margin: 8px 0; padding: 2px 0; }
+    .cloture__pages ul { gap: 0 26px; }
+    .cloture__pages a { padding: 4px 0; font-size: 17px; }
+    .txt--cloture .bloc .cloture__note { max-width: 90ch; font-size: 11.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
