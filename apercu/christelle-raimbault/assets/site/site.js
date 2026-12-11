@@ -438,7 +438,7 @@
     }
     function tailler() {
         W = scene.clientWidth; H = scene.clientHeight;
-        ratio = Math.min(window.devicePixelRatio || 1, 3);
+        ratio = Math.min(window.devicePixelRatio || 1, tactile ? 2 : 3);      // au téléphone, une toile plus légère : le défilement reste fluide
         toile.width = Math.round(W * ratio); toile.height = Math.round(H * ratio);
         mesurer();
     }
@@ -590,9 +590,6 @@
         if (saisie && tactile) { return; }      // on écrit : le téléphone peut faire défiler la page pour montrer le champ, l'écran reste
         var y = window.scrollY - tour.offsetTop;
         montrer(Math.max(0, Math.min(DERNIERE, Math.round(y / pas()))));
-        /* tout en bas, la scène remonte pour laisser la place au pied de page : les boutons du haut la suivent */
-        var haut = scene.getBoundingClientRect().top;
-        tete.style.transform = haut < -1 ? "translate3d(0," + Math.round(haut) + "px,0)" : "";
     }
     function mener(y) { window.scrollTo({ top: y, behavior: calme ? "auto" : "smooth" }); }
     function aller(i) { mener(tour.offsetTop + Math.max(0, Math.min(DERNIERE, i)) * pas()); }
@@ -607,10 +604,14 @@
     /* La barre de Safari qui se replie déclenche « resize » pendant qu'on défile :
        on ne remesure que si la largeur ou la hauteur utile changent vraiment. */
     var dl = 0, dh = 0, attente = 0;
+    /* Écran court : on le sait par la hauteur utile (100svh), qui ne bouge pas quand la barre de Safari se replie.
+       Une requête CSS sur la hauteur, elle, changerait la mise en page en plein défilement. */
+    function court() { racine.classList.toggle("court", cadre.clientHeight <= 600); }
     function retailler(force) {
         var l = scene.clientWidth, h = cadre.clientHeight;
         if (force !== true && l === dl && Math.abs(h - dh) < 2) { return; }
         dl = l; dh = h;
+        court();
         scene.classList.add("sans-anim");
         if (menu && large.matches) { ouvrir(false); }
         try { tailler(); poser(); } catch (err) { /* jamais bloquant */ }
@@ -693,6 +694,8 @@
             if (!EM) { mesurer(); }
         }
         menu = oui;
+        /* le menu ouvert, la page ne défile pas ; l'écouteur n'est posé que le temps du menu, sinon il freinerait chaque glissé */
+        if (oui) { window.addEventListener("touchmove", figer, { passive: false }); } else { window.removeEventListener("touchmove", figer, { passive: false }); }
         scene.classList.toggle("menu", oui);
         racine.classList.toggle("menu-ouvert", oui);
         racine.style.overflow = oui ? "hidden" : "";
@@ -709,8 +712,8 @@
         sommaire.inert = true;
         bouton.addEventListener("click", function () { ouvrir(!menu); });
         sommaire.addEventListener("click", function (ev) { if (ev.target.closest("a[aria-current]")) { ev.preventDefault(); ouvrir(false); } });
-        window.addEventListener("touchmove", function (ev) { if (menu) { ev.preventDefault(); } }, { passive: false });
     }
+    function figer(ev) { ev.preventDefault(); }
 
     /* ================================================================== le formulaire de la page « Me joindre »
        Il n'envoie rien tout seul : il prépare l'e-mail (objet et message) dans la messagerie de la personne.
@@ -794,6 +797,7 @@
 
     /* ================================================================== démarrer */
     dl = scene.clientWidth; dh = cadre.clientHeight;
+    court();
     lire();
     if (etape < 0) { montrer(0); }
     tailler(); poser();

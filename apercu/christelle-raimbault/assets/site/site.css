@@ -13,7 +13,11 @@
     --papier: #f6f2ea; --accent: #cf1f7c; --doux: rgba(27, 54, 37, .82); --trait: rgba(27, 54, 37, .2);
     --pad: 22px; --ease: cubic-bezier(.62, .04, .2, 1);
     --haut-tete: calc(70px + env(safe-area-inset-top));
+    /* les deux hauteurs d'un téléphone : --vu, ce qu'on voit barre de Safari dépliée (ne bouge jamais) ; --ecran, l'écran entier barre repliée.
+       La scène prend --ecran, les textes tiennent dans --vu. (outils/verifier.py force l'une ou l'autre pour imiter l'iPhone.) */
+    --vu: 100vh; --ecran: 100vh;
 }
+@supports (height: 100svh) { :root { --vu: 100svh; --ecran: 100lvh; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; scroll-snap-type: y proximity; }
 body { margin: 0; background: var(--papier); color: var(--encre); font-family: "Atkinson", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
@@ -23,7 +27,8 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 /* ------------------------------------------------------------ en-tête */
-.tete { position: fixed; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; }
+/* l'en-tête est dans la scène : en bas de page il part avec elle, sans script */
+.tete { position: absolute; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; }
 .tete > * { pointer-events: auto; }
 .marque { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(27, 54, 37, .1), 0 2px 12px rgba(27, 54, 37, .12); transition: opacity .4s ease, transform .5s var(--ease), visibility 0s; }
 .marque img { display: block; height: 37px; width: auto; }
@@ -42,12 +47,20 @@ button { font: inherit; color: inherit; }
 .menu-btn[aria-expanded="true"] i::after { top: 3.5px; transform: rotate(-45deg); }
 
 /* ------------------------------------------------------------ la scène */
-.tour { position: relative; padding-bottom: calc(100lvh - 100svh); }
-.scene { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 440px; overflow: hidden; isolation: isolate; background: radial-gradient(120% 80% at 50% 20%, #fbf8f2 0, var(--papier) 60%, #efe9dc 100%); }
-.cadre { position: absolute; left: 0; right: 0; top: 0; height: 100vh; height: 100svh; min-height: 440px; }
-.crans { margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
-.cran { height: 80vh; height: 80svh; scroll-snap-align: start; }
-.cran:last-child { height: 100vh; height: 100svh; }
+.tour { position: relative; }
+.scene { position: sticky; top: 0; height: var(--ecran); min-height: 440px; overflow: hidden; isolation: isolate; background: radial-gradient(120% 80% at 50% 20%, #fbf8f2 0, var(--papier) 60%, #efe9dc 100%); }
+.cadre { position: absolute; left: 0; right: 0; top: 0; height: var(--vu); min-height: 440px; }
+.crans { margin-top: calc(-1 * var(--ecran)); pointer-events: none; }
+.cran { height: calc(.8 * var(--vu)); scroll-snap-align: start; }
+/* le dernier cran fait tout l'écran : la scène reste en place jusqu'au dernier écran compris, puis remonte avec le pied de page.
+   (Une marge intérieure sur .tour ne suffit pas : un élément collant s'arrête au bord du contenu, et sur iPhone le dernier
+   écran remontait de la hauteur de la barre de Safari, en-tête coupé et bande vide en bas.) */
+.cran:last-child { height: var(--ecran); }
+/* au doigt : un glissé = un écran, même lancé fort (sans ça, l'élan du téléphone fait défiler plusieurs écrans d'un coup) */
+@media (hover: none) and (pointer: coarse) {
+    html { scroll-snap-type: y mandatory; }
+    .cran { scroll-snap-stop: always; }
+}
 canvas.feuilles { position: absolute; z-index: 4; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .txt { position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--haut-tete) var(--pad) calc(22px + env(safe-area-inset-bottom)); visibility: hidden; pointer-events: none; transition: visibility 0s .4s; }
@@ -166,7 +179,7 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 /* ------------------------------------------------------------ le menu : une branche, un rameau par page */
 .sommaire { position: absolute; z-index: 3; inset: 0; background: radial-gradient(120% 80% at 50% 20%, #fbf8f2 0, var(--papier) 60%, #efe9dc 100%); visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s .35s; }
 .sommaire.is-ouvert { visibility: visible; opacity: 1; transition-delay: 0s; }
-.sommaire__dans { height: 100vh; height: 100svh; min-height: 440px; display: flex; flex-direction: column; padding: var(--haut-tete) var(--pad) calc(22px + env(safe-area-inset-bottom)); }
+.sommaire__dans { height: var(--vu); min-height: 440px; display: flex; flex-direction: column; padding: var(--haut-tete) var(--pad) calc(22px + env(safe-area-inset-bottom)); }
 .sommaire .rameau { margin: 0; }
 .sommaire .rameau span { font-size: 25px; white-space: nowrap; }
 .sommaire .rameau i { width: 56px; height: 56px; margin-left: 34px; }
@@ -185,22 +198,22 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .bas nav a { color: var(--papier); text-decoration: none; font-weight: 600; padding: 3px 0; }
 .bas nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--vert); text-underline-offset: 4px; }
 
-/* ------------------------------------------------------------ écrans courts (iPhone dans Safari : 553 à 664 px) */
-@media (max-height: 600px) {
-    h1, h2 { font-size: 26px; margin-bottom: 8px; }
-    .txt--centre h2 { font-size: 28px; }
-    .mot { font-size: 38px; }
-    .bloc p { margin-bottom: 12px; font-size: 15px; line-height: 1.42; }
-    .btn { height: 46px; padding: 0 18px; font-size: 15px; }
-    .sur { margin-bottom: 7px; font-size: 15px; }
-    .descendre { margin-top: 10px; font-size: 13px; }
-    .coord li { padding: 7px 0; } .coord { margin-bottom: 12px; }
-    .suite { margin-top: 12px; padding-top: 9px; }
-    .publics span { font-size: 15px; }
-    .rameau span { font-size: 18px; } .rameau i { width: 44px; height: 44px; }
-    .sommaire .rameau span { font-size: 23px; } .sommaire .rameau i { width: 48px; height: 48px; }
-    .champ { padding: 6px 13px 5px; } .champ textarea { height: 4.05em; }
-}
+/* ------------------------------------------------------------ écrans courts (iPhone dans Safari : 553 px de haut)
+   Pas de requête sur la hauteur : elle change quand la barre de Safari se replie, et la mise en page sauterait en plein défilement.
+   site.js mesure la hauteur utile (100svh, qui ne bouge pas) et pose la classe « court » sur <html>. */
+:where(.court) h1, :where(.court) h2 { font-size: 26px; margin-bottom: 8px; }
+:where(.court) .txt--centre h2 { font-size: 28px; }
+:where(.court) .mot { font-size: 38px; }
+:where(.court) .bloc p { margin-bottom: 12px; font-size: 15px; line-height: 1.42; }
+:where(.court) .btn { height: 46px; padding: 0 18px; font-size: 15px; }
+:where(.court) .sur { margin-bottom: 7px; font-size: 15px; }
+:where(.court) .descendre { margin-top: 10px; font-size: 13px; }
+:where(.court) .coord li { padding: 7px 0; } :where(.court) .coord { margin-bottom: 12px; }
+:where(.court) .suite { margin-top: 12px; padding-top: 9px; }
+:where(.court) .publics span { font-size: 15px; }
+:where(.court) .rameau span { font-size: 18px; } :where(.court) .rameau i { width: 44px; height: 44px; }
+:where(.court) .sommaire .rameau span { font-size: 23px; } :where(.court) .sommaire .rameau i { width: 48px; height: 48px; }
+:where(.court) .champ { padding: 6px 13px 5px; } :where(.court) .champ textarea { height: 4.05em; }
 @media (max-width: 359px) {
     :root { --pad: 16px; }
     h1, h2 { font-size: 26px; }
