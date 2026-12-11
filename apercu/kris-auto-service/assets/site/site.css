@@ -64,6 +64,7 @@ svg { display: block; }
 .prix li { display: flex; align-items: baseline; gap: 8px; padding: 8px 0 7px; border-bottom: 1px solid var(--trait); font-size: 14.5px; line-height: 1.3; }
 .prix li i { flex: 1 1 10px; min-width: 10px; height: 0; border-bottom: 1.5px dotted rgba(12, 16, 24, .32); transform: translateY(-3px); }
 .prix li b { flex: none; font-weight: 600; color: var(--bleu); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prix b small, .forfait b small { font: inherit; color: inherit; }   /* à l'ordinateur, « à partir de » s'écrit comme le tarif */
 @media (min-width: 900px) { .prix li { font-size: 15.5px; padding: 10px 0 9px; } .prix { margin-top: 18px; } }
 
 /* Une liste de ce qu'il fait : deux colonnes de mots, séparés par un filet */
@@ -373,6 +374,59 @@ html:not(.cote) .lieu--2l span { white-space: normal; width: 66px; text-align: c
 .court .scene[data-pose="d"] .rail { right: auto; left: var(--bord); }
 .court .rail__suite { width: 40px; height: 40px; }
 .court .scene--tour .illus { bottom: auto; top: var(--tete); left: auto; right: var(--bord); }
+
+/* ───────── Le téléphone : une finition de fiche d'atelier ─────────
+   Moins de poids partout : un en-tête qui se fait discret, des titres plus fins, des arrêts numérotés,
+   des tarifs alignés sans pointillés, des boutons et des choix pleins au lieu de contours. */
+@media (max-width: 899px) {
+  .marque img { width: 46px; }
+  .tete .btn.tel { width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 50%; }
+  .tel span { display: none; }
+  .menu-btn, .menu__fermer { box-shadow: none; background: #eef1f6; }
+  .menu-btn i { width: 15px; height: 1.6px; box-shadow: 0 5.5px 0 var(--encre); transform: translateY(-2.75px); }
+}
+.court .tete .btn.tel { width: 38px; height: 38px; }
+.court .menu-btn, .court .menu__fermer { width: 38px; height: 38px; }
+
+.vu, .texte { counter-reset: n; }
+.txt--arret, .txt--fin, .rub[id] { counter-increment: n; }
+html:not(.cote) .sur, .court .sur { gap: 9px; font-family: var(--texte); font-weight: 500; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--encre-2); }
+html:not(.cote) .sur::before, .court .sur::before { width: 14px; height: 1.5px; background: var(--bleu); }
+html:not(.cote) :is(.txt--arret, .txt--fin, .rub[id]) .sur::before,
+.court :is(.txt--arret, .txt--fin, .rub[id]) .sur::before { content: counter(n, decimal-leading-zero); width: auto; height: auto; background: none; font-weight: 600; font-size: 12.5px; color: var(--bleu); font-variant-numeric: tabular-nums; }
+html:not(.cote) .bloc .sur { padding-right: 52px; }
+html:not(.cote) .bloc .sur + .titre { margin-top: 4px; }
+
+html:not(.cote) .titre { font-weight: 600; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+html:not(.cote) .titre--2 { font-size: 21px; line-height: 1.17; letter-spacing: -.015em; }
+.vu-620:not(.cote) .titre { font-size: 25px; }
+.vu-620:not(.cote) .titre--2 { font-size: 19px; }
+.court .titre { font-weight: 600; letter-spacing: -.015em; }
+
+html:not(.cote) :is(.prix, .liste, .prix li, .liste li, .forfait), .court :is(.prix, .liste, .prix li, .liste li) { border-color: rgba(12, 16, 24, .1); }
+html:not(.cote) .prix li { gap: 12px; padding: 10px 0 9px; }
+html:not(.cote) .prix li i, html:not(.cote) .forfait h3 i, .court .prix li i { border: 0; }
+html:not(.cote) :is(.prix, .forfait) b small, .court .prix b small { font-size: 12px; font-weight: 400; color: var(--encre-2); }
+html:not(.cote) .liste li { padding: 9px 0 8px; }
+
+html:not(.cote) .btn, .court .btn { border-radius: 12px; }
+html:not(.cote) .btn { min-height: 48px; }
+html:not(.cote) .actions .btn { flex: 1 1 auto; }
+html:not(.cote) .btn--trait, .court .btn--trait { box-shadow: none; background: #eef1f6; }
+html:not(.cote) .btn--trait:hover, .court .btn--trait:hover { box-shadow: none; background: #e3e8f0; }
+html:not(.cote) .choix button, .court .choix button { border-radius: 10px; box-shadow: none; background: #eef1f6; }
+html:not(.cote) .choix button[aria-pressed="true"], .court .choix button[aria-pressed="true"] { background: var(--bleu); }
+
+html:not(.cote) .rail__traits { display: none; }
+html:not(.cote) .rail__suite { width: 38px; height: 38px; margin-left: 0; background: #eef1f6; color: var(--encre); }
+.court .rail__suite { background: #eef1f6; color: var(--encre); }
+html:not(.cote) .illus, .court .illus { padding: 3px 6px; border-radius: 4px; font-size: 9.5px; letter-spacing: .03em; color: rgba(12, 16, 24, .5); background: rgba(255, 255, 255, .72); }
+
+/* le sommaire des tarifs : une table des matières numérotée, comme les rubriques */
+html:not(.cote) .sommaire { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; gap: 0 18px; border-top: 1px solid rgba(12, 16, 24, .1); counter-reset: som; }
+html:not(.cote) .sommaire a { gap: 9px; min-height: 46px; padding: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid rgba(12, 16, 24, .1); font-size: 14.5px; counter-increment: som; }
+html:not(.cote) .sommaire a::before { content: counter(som, decimal-leading-zero); font-weight: 600; font-size: 12.5px; color: var(--bleu); font-variant-numeric: tabular-nums; }
+html:not(.cote) .sommaire a:hover { box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
