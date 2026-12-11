@@ -1,0 +1,145 @@
+/* Chatterie La Folie Fauve — base commune aux ébauches.
+   Couleurs : celles de son logo (bleu nuit, or, crème).
+   Polices auto-hébergées, aucun appel extérieur : Cinzel (proche des capitales de son logo),
+   Cormorant Garamond (les titres), Jost (le texte). */
+@import url('polices/fonts.css');
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  --pierre: 'Cinzel', 'Times New Roman', serif;
+  --plume: 'Cormorant Garamond', Georgia, serif;
+  --texte: 'Jost', system-ui, sans-serif;
+  --dorure: linear-gradient(100deg, #f3e2b4 0%, #d9b972 44%, #b08a44 100%);
+  --or: #c9a45c;
+  --or-clair: #ecd9a8;
+  --nuit: #011634;
+  --nuit-profonde: #010d20;
+  --creme: #f6efe2;
+  --bandeau: 56px;
+  --marge: 20px;
+  --ecran: 100vh;
+  --ecran-court: 100vh;
+}
+@supports (height: 100lvh) {
+  :root { --ecran: 100lvh; --ecran-court: 100svh; }
+}
+
+html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+body {
+  margin: 0;
+  font-family: var(--texte);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.or {
+  background: var(--dorure);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── le bandeau : la marque à gauche, les pages à droite ── */
+.bandeau {
+  position: fixed; z-index: 40; inset: 0 0 auto 0;
+  height: var(--bandeau);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--marge);
+  color: var(--encre-bandeau, #f6efe2);
+}
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.marque img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px var(--or); }
+.marque span { display: flex; flex-direction: column; line-height: 1.1; }
+.marque small {
+  font-family: var(--texte); font-size: 10px; letter-spacing: .26em;
+  text-transform: uppercase; opacity: .82;
+}
+.marque b { font-family: var(--pierre); font-weight: 500; font-size: 15px; letter-spacing: .07em; }
+
+.pages { display: none; }
+.cle {
+  font-family: var(--texte); font-weight: 400; font-size: 14px; letter-spacing: .04em;
+  padding: 10px 0 10px 14px;
+  display: flex; align-items: center; gap: 9px;
+}
+.cle i { display: block; width: 20px; height: 9px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+
+@media (min-width: 1000px) and (min-height: 520px) {
+  :root { --bandeau: 72px; --marge: 40px; }
+  .marque img { width: 40px; height: 40px; }
+  .marque b { font-size: 17px; }
+  .cle { display: none; }
+  .pages { display: flex; gap: 28px; font-size: 14.5px; font-weight: 400; }
+  .pages a { text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .25s; }
+  .pages a:hover,
+  .pages a:focus-visible { border-bottom-color: currentColor; }
+}
+
+/* ── le menu déplié (téléphone) : tient dans l'écran visible, sans défiler ── */
+.menu {
+  position: fixed; z-index: 60; inset: 0;
+  height: var(--ecran-court);
+  display: flex; flex-direction: column;
+  padding: 14px var(--marge) 26px;
+  background: var(--fond-menu, #011634);
+  color: var(--encre-menu, #f6efe2);
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .3s, transform .3s, visibility 0s .3s;
+}
+.menu.ouvert { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .3s; }
+.menu-tete { display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none; }
+.menu-tete b { font-family: var(--pierre); font-weight: 500; font-size: 15px; letter-spacing: .07em; }
+.menu-fermer { font-size: 14px; font-weight: 400; padding: 10px 0 10px 14px; }
+.menu-liens {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(2px, 1.2vh, 10px);
+}
+.menu-liens a {
+  font-family: var(--plume); font-size: clamp(24px, min(4.4vh, 7vw), 31px); line-height: 1.15;
+  text-decoration: none; padding: 7px 0;
+  border-bottom: 1px solid var(--filet-menu, rgba(201, 164, 92, .3));
+}
+.menu-pied { flex: none; display: flex; flex-direction: column; gap: 2px; font-size: 15px; font-weight: 400; }
+.menu-pied a { text-decoration: none; padding: 4px 0; }
+/* téléphone couché : les pages sur deux colonnes, les coordonnées sur une ligne */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .menu { padding-bottom: 12px; }
+  .menu-liens { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 0; align-content: center; }
+  .menu-liens a { font-size: 23px; padding: 6px 0; }
+  .menu-pied { flex-direction: row; gap: 24px; font-size: 14px; }
+}
+
+.bulle {
+  position: fixed; z-index: 90; left: 50%; bottom: 46px; transform: translate(-50%, 12px);
+  width: max-content; max-width: calc(100vw - 32px);
+  padding: 10px 16px; border-radius: 10px;
+  background: rgba(10, 10, 10, .88); color: #fff; font-size: 14px; font-weight: 400; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+}
+.bulle.vue { opacity: 1; transform: translate(-50%, 0); }
+
+:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 3px; }
+
+/* Sur téléphone, le doigt s'arrête à chaque halte : on ne reste jamais entre deux. */
+@media (hover: none) and (pointer: coarse) {
+  html { scroll-snap-type: y mandatory; }
+  .cran { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+.crans { position: absolute; inset: 0; pointer-events: none; }
+.cran { position: absolute; left: 0; width: 1px; height: var(--ecran); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

@@ -1,0 +1,378 @@
+/* Chatterie La Folie Fauve — les pages intérieures : on fait le tour de la maison, la nuit.
+   Chaque écran est une scène :
+     .foret  la forêt du sentier, sous un autre angle (le titre de la page) ;
+     .mur    le mur de la maison, ses lanternes et ses fenêtres éclairées (ses photos, vues du dehors) ;
+     .porte  la porte ouverte (la page suivante, les coordonnées).
+   Règles iPhone : scènes à 100lvh, contenu dans la boîte 100svh, arrêt obligatoire à chaque scène,
+   ni mix-blend-mode, ni mask-image, ni bascule de « visibility ». */
+body.autour { background: #050a16; color: #f6efe2; }
+
+.scene {
+  position: relative; height: var(--ecran); overflow: hidden;
+  scroll-snap-align: start; scroll-snap-stop: always;
+}
+.dedans {
+  position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: var(--ecran-court);
+  padding: calc(var(--bandeau) + 4px) var(--marge) 30px;
+  display: flex; flex-direction: column;
+}
+/* le bandeau reste lisible sur toutes les scènes */
+.scene::before {
+  content: ''; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 120px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 6, 16, .72), rgba(2, 6, 16, 0));
+}
+
+/* ── la neige qui tombe devant tout ── */
+.flocons { position: fixed; z-index: 30; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ── les textes ── */
+.rubrique {
+  font-family: var(--texte); font-weight: 400; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--or-clair);
+}
+.texte h1, .texte h2 {
+  margin-top: 7px;
+  font-family: var(--plume); font-weight: 400; line-height: 1.04; letter-spacing: -.005em; text-wrap: balance;
+}
+.texte h1 { font-size: clamp(38px, 11vw, 50px); }
+.texte h2 { font-size: clamp(28px, 8vw, 35px); }
+.texte h1 em, .texte h2 em { font-style: italic; color: var(--or-clair); }
+.texte p { margin-top: 9px; font-size: 15.5px; line-height: 1.5; font-weight: 300; max-width: 31em; }
+.texte p.rubrique { margin-top: 0; font-size: 11.5px; line-height: 1.4; }
+.texte p.dit { font-family: var(--plume); font-style: italic; font-size: 19px; line-height: 1.3; font-weight: 400; }
+.texte p.signe { margin-top: 5px; font-size: 12.5px; letter-spacing: .06em; color: var(--or-clair); font-weight: 400; }
+.texte { text-shadow: 0 1px 10px rgba(1, 8, 22, .8); }
+.lien {
+  display: inline-block; margin-top: 10px; padding: 6px 0;
+  font-weight: 400; font-size: 14.5px; letter-spacing: .03em; text-decoration: none;
+  border-bottom: 1px solid var(--or);
+}
+.lien::after { content: '  →'; white-space: pre; color: var(--or-clair); }
+
+/* la fiche d'un chat : quelques faits, pas un tableau */
+.fiche { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 7px; }
+.fiche li {
+  font-size: 13px; font-weight: 400; line-height: 1.25; padding: 4px 11px 5px; border-radius: 999px;
+  background: rgba(1, 12, 30, .62); box-shadow: inset 0 0 0 1px rgba(201, 164, 92, .42);
+  text-shadow: none;
+}
+.fiche li b { font-weight: 500; color: var(--or-clair); }
+/* ce qui n'est pas public : à faire confirmer par l'éleveuse, jamais inventé */
+.fiche li.aconf, .aconf {
+  background: none; box-shadow: none; border: 1px dashed rgba(236, 217, 168, .7); color: var(--or-clair);
+}
+span.aconf { display: inline-block; font-size: 12px; font-weight: 400; padding: 0 8px 1px; border-radius: 999px; white-space: nowrap; }
+/* un mot pour l'éleveuse, propre à l'aperçu */
+.note {
+  margin-top: 12px; padding: 8px 12px 9px; border-left: 2px solid var(--or);
+  font-size: 13.5px; line-height: 1.42; font-weight: 400; background: rgba(1, 12, 30, .6); max-width: 30em; text-shadow: none;
+}
+.note b { font-weight: 500; color: var(--or-clair); }
+
+/* l'entrée des textes : seulement l'opacité et un petit glissement */
+.js .scene .texte, .js .scene .vitrine, .js .scene .chat { opacity: 0; transform: translateY(14px); transition: opacity .7s, transform .7s; }
+.js .scene.vue .texte, .js .scene.vue .vitrine, .js .scene.vue .chat { opacity: 1; transform: none; }
+.js .scene .vitrine { transition-delay: .12s; }
+
+/* ══ la forêt : le titre de la page ══ */
+.scene.foret { background: #071226; }
+.foret .fond { position: absolute; inset: 0; overflow: hidden; }
+.foret .fond img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: var(--fx-p, 50%) var(--fy-p, 50%);
+  transform: scale(var(--zoom-p, 1)); transform-origin: var(--fx-p, 50%) var(--fy-p, 50%);
+}
+.foret .fond::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(2, 8, 22, .5) 0%, rgba(2, 8, 22, .16) 44%, rgba(2, 8, 22, .05) 70%, rgba(2, 8, 22, .4) 100%);
+}
+.foret .texte { position: relative; margin-top: clamp(6px, 2.6vh, 26px); }
+.foret .texte::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -40px -60px -50px -60px;
+  background: radial-gradient(closest-side, rgba(1, 10, 26, .74), rgba(1, 10, 26, .46) 56%, rgba(1, 10, 26, 0));
+}
+.foret .chat {
+  position: absolute; z-index: 2; bottom: -1.5%; height: 47%; width: auto;
+}
+.js .scene.foret .chat { transition-delay: .15s; }
+.foret .chat.droite { right: -7%; }
+.foret .chat.gauche { left: -9%; }
+/* la neige soulevée au pied du chat : ses pattes s'y fondent */
+.foret .congere {
+  position: absolute; z-index: 2; bottom: -9%; height: 22%; width: 120%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(232, 240, 255, .92), rgba(204, 218, 246, .5) 50%, rgba(190, 208, 244, 0));
+}
+.foret .congere.droite { right: -46%; }
+.foret .congere.gauche { left: -48%; }
+.suite {
+  margin-top: auto; align-self: flex-start; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; color: var(--creme);
+  text-shadow: 0 1px 8px rgba(1, 8, 22, .9);
+}
+.suite i { display: block; width: 1px; height: 26px; background: linear-gradient(180deg, var(--or-clair), rgba(236, 217, 168, 0)); margin-left: 3px; }
+.foret .suite { position: relative; z-index: 4; }
+
+/* ══ le mur de la maison ══ */
+.scene.mur {
+  --lx: calc(100% - 38px); --ly: calc(var(--bandeau) + 68px);
+  background-color: #070d1c;
+  background-image:
+    radial-gradient(ellipse 64% 34% at var(--lx) var(--ly), rgba(255, 170, 78, .34), rgba(255, 150, 60, .1) 52%, rgba(255, 150, 60, 0) 76%),
+    linear-gradient(180deg, rgba(3, 7, 18, .74) 0%, rgba(3, 7, 18, .34) 30%, rgba(3, 7, 18, .4) 68%, rgba(3, 7, 18, .7) 100%),
+    url(decor/planches.webp);
+  background-size: auto, auto, 464px 225px;
+}
+.mur .lanterne {
+  position: absolute; z-index: 1; width: 96px; height: auto;
+  left: calc(var(--lx) - 48px); top: calc(var(--ly) - 61px);
+  pointer-events: none;
+}
+.mur .neige {
+  position: absolute; z-index: 2; left: 50%; bottom: -1px; width: max(100%, 760px); height: auto; transform: translate(-50%, 34%);
+  pointer-events: none;
+}
+/* sur téléphone la lanterne pend en haut à droite : le texte la contourne */
+.mur .texte .reserve { float: right; width: 50px; height: 118px; margin: 0 0 4px 8px; }
+
+/* la vitrine : la place laissée aux fenêtres ; pages.js règle leur taille pour qu'elles y tiennent */
+.vitrine {
+  position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center;
+  gap: var(--g, 16px);
+}
+.fenetre { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; flex: none; }
+a.fenetre { text-decoration: none; }
+.chassis {
+  position: relative; display: block;
+  width: var(--fl, 200px); height: var(--fh, 240px);
+  padding: 8px;
+  background: linear-gradient(180deg, #5b4028, #33210f 55%, #46301c);        /* le dormant, réchauffé par la lumière */
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(8, 5, 2, .7),
+    0 0 38px 4px rgba(255, 178, 86, .40),
+    0 0 110px 26px rgba(255, 160, 70, .20),
+    0 9px 20px rgba(0, 0, 0, .5);
+}
+.chassis img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 0 0 2px #f0c574; }
+/* la vitre : un reflet, et l'ombre du dormant */
+.chassis i {
+  position: absolute; inset: 8px; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 30%);
+  box-shadow: inset 0 0 22px rgba(40, 18, 0, .45), inset 0 0 0 1px rgba(255, 228, 170, .5);
+}
+/* la neige posée sur le linteau */
+.chassis::before {
+  content: ''; position: absolute; left: -6px; right: -6px; top: -8px; height: 13px; z-index: 1;
+  border-radius: 12px 16px 3px 3px / 11px 12px 2px 2px;
+  background: linear-gradient(180deg, #ffffff, #dce6f6);
+  box-shadow: inset 0 -3px 4px rgba(140, 168, 214, .5), 0 1px 0 rgba(80, 110, 170, .45);
+}
+/* l'appui de fenêtre, et sa neige */
+.appui {
+  position: relative; display: block; width: calc(var(--fl, 200px) + 26px); height: 9px; margin-top: -1px;
+  background: linear-gradient(180deg, #6a4a2d, #2c1b0d);
+  border-radius: 2px; box-shadow: 0 6px 12px rgba(0, 0, 0, .55);
+}
+.appui::before {
+  content: ''; position: absolute; left: 4px; right: 8px; top: -6px; height: 8px;
+  border-radius: 9px 12px 2px 2px / 7px 8px 1px 1px;
+  background: linear-gradient(180deg, #ffffff, #dfe8f7);
+  box-shadow: inset 0 -2px 3px rgba(140, 168, 214, .5);
+}
+/* la plaque de laiton, sous la fenêtre */
+.plaque {
+  display: block; width: max-content; max-width: max(140px, calc(var(--fl, 200px) + 40px)); margin: 9px auto 0;
+  padding: 3px 12px 4px;
+  font-family: var(--pierre); font-weight: 500; font-size: 12.5px; letter-spacing: .1em; line-height: 1.2; text-align: center;
+  color: #3b2a0a;
+  background: linear-gradient(180deg, #f1dfae, #cdaa62 60%, #b8924a);
+  border-radius: 2px;
+  box-shadow: 1px 2px 5px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 244, 210, .6);
+}
+.plaque small { display: block; font-family: var(--texte); font-weight: 400; font-size: 11px; letter-spacing: .05em; }
+.plaque.libre { box-shadow: 1px 2px 5px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 244, 210, .6), 0 0 0 2px #011735, 0 0 0 3px var(--or-clair); }
+/* une fenêtre pas encore éclairée : ce qui est à venir */
+.fenetre.eteinte .chassis {
+  background: linear-gradient(180deg, #2c2118, #1a120b);
+  box-shadow: 0 0 0 1px rgba(8, 5, 2, .7), 0 9px 20px rgba(0, 0, 0, .5);
+}
+.fenetre.eteinte .chassis span {
+  display: grid; place-items: center; width: 100%; height: 100%; padding: 6px; text-align: center; overflow: hidden;
+  background: linear-gradient(160deg, #0c1a36, #050c1c 60%, #0a1730);
+  font-family: var(--plume); font-style: italic; font-size: clamp(11px, calc(var(--fl, 200px) * .12), 17px); line-height: 1.22; color: rgba(236, 217, 168, .86);
+}
+.fenetre.eteinte .chassis i { background: linear-gradient(118deg, rgba(190, 210, 255, .14) 0%, rgba(190, 210, 255, 0) 34%); box-shadow: inset 0 0 0 1px rgba(160, 180, 220, .22); }
+
+/* un panneau de bois accroché au mur : les étapes, les mentions */
+.panneau {
+  position: relative; margin: 16px auto 0; width: 100%; max-width: 560px; flex: none;
+  padding: 16px 18px 18px;
+  background: linear-gradient(180deg, rgba(74, 52, 32, .96), rgba(44, 29, 16, .97));
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(8, 5, 2, .7), inset 0 0 0 1px rgba(236, 200, 130, .28), 0 0 60px 6px rgba(255, 170, 80, .16), 0 12px 24px rgba(0, 0, 0, .5);
+}
+.panneau li { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(236, 200, 130, .2); }
+.panneau li:last-child { border-bottom: 0; padding-bottom: 0; }
+.panneau li:first-child { padding-top: 0; }
+.panneau li > b { font-family: var(--plume); font-weight: 400; font-size: 26px; line-height: 1; color: var(--or-clair); }
+.panneau h3 { margin: 0; font-family: var(--plume); font-weight: 500; font-size: 19.5px; line-height: 1.15; }
+.panneau p { margin: 2px 0 0; font-size: 14px; line-height: 1.42; font-weight: 300; }
+.panneau.lettre { padding: 18px 20px 20px; }
+.panneau.lettre p { font-size: 14.5px; margin-top: 8px; }
+.panneau.lettre p:first-child { margin-top: 0; }
+.panneau.lettre b { font-weight: 500; color: var(--or-clair); }
+
+/* ══ la porte : la suite, et comment la joindre ══ */
+.scene.porte { background: #0a0f1c; }
+.porte .decor-porte { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.porte .dedans { padding: 0; display: block; }
+.seuil {
+  position: absolute; left: 50%; top: var(--py, 50%); transform: translate(-50%, -50%);
+  width: var(--pl, 300px); max-width: calc(100vw - 40px);
+  text-align: center; color: #0b1c3d;
+}
+.seuil .rubrique { color: #7d5f20; }
+.seuil h1 { margin-top: 4px; font-family: var(--pierre); font-weight: 500; font-size: clamp(24px, 7vw, 30px); letter-spacing: .1em; text-transform: uppercase; line-height: 1.1; }
+.seuil .suivante {
+  display: block; margin: 5px auto 0; width: max-content; max-width: 100%;
+  font-family: var(--plume); font-size: clamp(31px, 9vw, 40px); line-height: 1.08; text-decoration: none;
+  border-bottom: 1px solid rgba(125, 95, 32, .6); padding-bottom: 5px;
+}
+.seuil .suivante::after { content: ' →'; white-space: pre; color: #7d5f20; }
+.seuil .mot { margin: 12px auto 0; max-width: 20em; font-family: var(--plume); font-style: italic; font-size: 18px; line-height: 1.3; }
+.seuil .joindre { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14.5px; font-weight: 400; }
+.seuil .joindre a { text-decoration: none; padding: 3px 0; }
+.seuil .joindre a.tel { font-size: 21px; font-weight: 500; letter-spacing: .03em; }
+.seuil .joindre small { font-size: 12.5px; opacity: .85; }
+.seuil .pages-toutes { margin: 14px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 14px; font-size: 13.5px; font-weight: 400; max-width: 22em; }
+.seuil .pages-toutes a { text-decoration: none; border-bottom: 1px solid rgba(125, 95, 32, .45); padding: 2px 0; }
+.seuil .pages-toutes a[aria-current] { border-bottom-color: transparent; opacity: .6; }
+.seuil .credits { margin-top: 12px; font-size: 10.5px; letter-spacing: .05em; line-height: 1.5; color: rgba(11, 28, 61, .68); }
+.seuil .credits a { color: inherit; }
+
+/* ── les points : une scène par point ── */
+.fil {
+  position: fixed; z-index: 35; right: 1px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.fil button { display: grid; place-items: center; width: 18px; height: 22px; }
+.fil button::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(246, 239, 226, .55); box-shadow: 0 0 0 1px rgba(1, 10, 26, .35);
+  transition: transform .3s, background-color .3s;
+}
+.fil button[aria-current]::before { background: var(--or-clair); transform: scale(1.7); }
+.fil.clair button::before { background: rgba(11, 28, 61, .4); box-shadow: none; }
+.fil.clair button[aria-current]::before { background: #7d5f20; }
+
+.mention {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 3px;
+  text-align: center; font-size: 9.5px; letter-spacing: .08em; font-weight: 400;
+  color: rgba(246, 239, 226, .66); text-shadow: 0 1px 4px rgba(1, 10, 26, .9); pointer-events: none;
+}
+
+/* ── petits téléphones (hauteur visible réduite) ── */
+@media (max-height: 600px) and (max-aspect-ratio: 1/1) {
+  .texte h1 { font-size: 36px; }
+  .texte h2 { font-size: 27px; }
+  .texte p { font-size: 14.5px; margin-top: 7px; line-height: 1.45; }
+  .texte p.dit { font-size: 17.5px; }
+  .fiche { margin-top: 8px; gap: 5px 6px; }
+  .fiche li { font-size: 12.5px; padding: 3px 10px 4px; }
+  .vitrine { margin-top: 12px; }
+  .note { font-size: 12.5px; margin-top: 8px; padding: 6px 10px 7px; }
+  .panneau { padding: 12px 14px 14px; margin-top: 10px; }
+  .panneau li { padding: 6px 0; }
+  .panneau h3 { font-size: 18px; }
+  .panneau p { font-size: 13px; line-height: 1.36; }
+  .seuil .mot { font-size: 16.5px; margin-top: 8px; }
+  .seuil .joindre { margin-top: 10px; }
+  .seuil .pages-toutes { margin-top: 9px; }
+}
+
+/* ── écrans larges : le texte d'un côté, les fenêtres de l'autre ── */
+@media (min-aspect-ratio: 1/1) {
+  .dedans { padding: calc(var(--bandeau) + 22px) clamp(44px, 6vw, 110px) 54px; }
+  .foret .fond img {
+    object-position: var(--fx-l, 50%) var(--fy-l, 50%);
+    transform: scale(var(--zoom-l, 1)); transform-origin: var(--fx-l, 50%) var(--fy-l, 50%);
+  }
+  .foret .dedans { justify-content: center; }
+  .foret .texte { margin-top: 0; width: min(520px, 46vw); }
+  .foret.cote-droit .texte { margin-left: auto; }
+  .foret .chat { height: 62%; bottom: -3%; }
+  .foret .chat.droite { right: 6%; }
+  .foret .chat.gauche { left: 6%; }
+  .foret .congere { width: 60%; height: 30%; bottom: -14%; }
+  .foret .congere.droite { right: -10%; }
+  .foret .congere.gauche { left: -10%; }
+  .foret .suite { position: absolute; left: 50%; bottom: 26px; margin: 0; transform: translateX(-50%); align-items: center; }
+  .foret .suite i { margin-left: 0; }
+  .texte h1 { font-size: clamp(44px, 5.4vw, 72px); }
+  .texte h2 { font-size: clamp(32px, 3.5vw, 48px); }
+  .texte p { font-size: 16.5px; }
+  .texte p.dit { font-size: 22px; }
+
+  .scene.mur { --lx: 9%; --ly: 30%; background-size: auto, auto, 620px 300px; }
+  .scene.mur.inverse { --lx: 91%; }
+  .mur .lanterne { width: 150px; left: calc(var(--lx) - 75px); top: calc(var(--ly) - 95px); }
+  .mur .neige { width: max(100%, 1100px); transform: translate(-50%, 46%); }
+  .mur .dedans { flex-direction: row; align-items: center; gap: clamp(30px, 5vw, 90px); }
+  .mur.inverse .dedans { flex-direction: row-reverse; }
+  .mur .texte { flex: 0 0 min(410px, 36%); margin-left: clamp(30px, 7vw, 120px); }
+  .mur .texte .reserve { display: none; }
+  .mur.inverse .texte { margin-left: 0; margin-right: clamp(30px, 7vw, 120px); }
+  .vitrine { margin-top: 0; align-self: stretch; --g: 26px; }
+  .chassis { padding: 11px; }
+  .chassis i { inset: 11px; }
+  .plaque { font-size: 14px; padding: 4px 16px 5px; }
+  .plaque small { font-size: 12px; }
+  .mur.ecrit .dedans { justify-content: center; }
+  .mur.ecrit .texte { flex: 0 0 min(400px, 34%); }
+  .panneau { margin: 0; flex: 0 1 560px; padding: 24px 28px 26px; }
+  .panneau h3 { font-size: 22px; }
+  .panneau p { font-size: 15px; }
+  .panneau.lettre p { font-size: 16.5px; line-height: 1.5; margin-top: 12px; }
+  .panneau.lettre p:first-child { margin-top: 0; }
+  .seuil h1 { font-size: 30px; }
+  .seuil .suivante { font-size: 44px; }
+  .seuil .joindre { font-size: 16px; margin-top: 20px; }
+  .seuil .joindre a.tel { font-size: 24px; }
+  .seuil .pages-toutes { font-size: 15px; margin-top: 18px; }
+  .seuil .credits { font-size: 11.5px; margin-top: 16px; }
+  .fil { right: 12px; }
+  .fil button { width: 22px; }
+}
+/* téléphone couché, petits portables */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .dedans { padding: calc(var(--bandeau) + 2px) 44px 22px; }
+  .texte h1 { font-size: 32px; }
+  .texte h2 { font-size: 25px; }
+  .texte p { font-size: 14px; margin-top: 5px; line-height: 1.4; }
+  .texte p.dit { font-size: 17px; }
+  .lien { margin-top: 5px; padding: 4px 0; }
+  .scene.mur { --lx: 36px; --ly: 34%; }
+  .scene.mur.inverse { --lx: calc(100% - 36px); }
+  .mur .lanterne { width: 84px; left: calc(var(--lx) - 42px); top: calc(var(--ly) - 53px); }
+  .mur .dedans { padding-left: 84px; padding-right: 84px; gap: 30px; }
+  .mur .texte, .mur.inverse .texte { margin: 0; }
+  .plaque { font-size: 11px; padding: 2px 9px 3px; margin-top: 7px; }
+  .plaque small { font-size: 10px; }
+  .vitrine { --g: 18px; }
+  .panneau { padding: 12px 16px 14px; }
+  .panneau li { padding: 5px 0; grid-template-columns: 24px 1fr; }
+  .panneau li > b { font-size: 21px; }
+  .panneau h3 { font-size: 17px; }
+  .panneau p { font-size: 12.5px; line-height: 1.32; }
+  .foret .suite { display: none; }
+  .seuil h1 { font-size: 20px; }
+  .seuil .suivante { font-size: 27px; padding-bottom: 2px; }
+  .seuil .mot { display: none; }
+  .seuil .joindre { margin-top: 6px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 14px; font-size: 13px; }
+  .seuil .joindre a.tel { font-size: 15px; }
+  .seuil .pages-toutes { margin-top: 5px; font-size: 12px; max-width: none; }
+  .seuil .credits { display: none; }
+  .fil { right: 4px; gap: 0; }
+  .fil button { width: 18px; height: 18px; }
+}

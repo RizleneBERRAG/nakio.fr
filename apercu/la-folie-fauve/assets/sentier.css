@@ -1,0 +1,316 @@
+/* Ébauche A — « Le sentier d'hiver ».
+   Une seule scène épinglée : on avance dans la forêt enneigée jusqu'à la porte de la maison.
+   Le décor est une illustration ; les chats sont ses vraies photos, détourées. */
+
+body.sentier {
+  background: var(--nuit-profonde);
+  color: var(--creme);
+  --encre-bandeau: #f6efe2;
+  --fond-menu: #011634;
+  --encre-menu: #f6efe2;
+  --filet-menu: rgba(201, 164, 92, .3);
+}
+
+/* Le bandeau reste posé sur le décor : la nuit du ciel le porte. */
+body.sentier .bandeau::before {
+  content: ''; position: absolute; inset: 0 0 -34px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(1, 10, 26, .82), rgba(1, 10, 26, .46) 55%, rgba(1, 10, 26, 0));
+}
+
+.scene { position: relative; height: calc(var(--ecran) * 7.2); }
+.plateau {
+  position: sticky; top: 0;
+  height: var(--ecran);
+  overflow: hidden;
+  background: var(--nuit-profonde);
+  contain: layout paint;
+}
+
+/* ── le décor ── */
+.fond { position: absolute; inset: 0; }
+.decor {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+#decor-porte { opacity: 0; }
+
+/* ── les chats ── */
+.cartes { position: absolute; inset: 0; pointer-events: none; }
+.carte {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.carte img { position: absolute; left: 0; top: 0; }
+/* La neige soulevée au pied du chat : ses pattes s'y fondent, il ne flotte pas. */
+.carte .brume {
+  position: absolute; display: block; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232, 240, 255, .9), rgba(204, 218, 246, .5) 46%, rgba(190, 208, 244, 0));
+}
+
+.flocons { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* La neige qui se lève entre deux haltes, puis la lumière de la maison quand on passe la porte. */
+.voile, .lueur { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity; }
+.voile {
+  background: radial-gradient(120% 80% at 50% 46%, rgba(226, 236, 255, .95), rgba(170, 192, 236, .82) 44%, rgba(70, 96, 156, .7) 80%, rgba(20, 38, 84, .66));
+}
+.lueur {
+  background: radial-gradient(120% 80% at 50% 48%, rgba(255, 244, 214, .98), rgba(250, 222, 160, .9) 42%, rgba(214, 170, 96, .74) 78%, rgba(120, 92, 50, .66));
+}
+
+/* L'air de la nuit : un peu d'ombre au sol et sur les bords, elle fait tenir les chats et le décor ensemble. */
+.air {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(1, 10, 26, .5), rgba(1, 10, 26, .12) 18%, rgba(1, 10, 26, 0) 32%),
+    radial-gradient(130% 90% at 50% 40%, rgba(1, 10, 26, 0) 55%, rgba(1, 10, 26, .34));
+}
+
+/* ── les textes : ils tiennent dans l'écran visible ── */
+.sur {
+  position: absolute; left: 0; top: 0; width: 100%;
+  height: var(--ecran-court);
+  pointer-events: none;
+}
+.etape { position: absolute; opacity: 0; will-change: opacity, transform; }
+.etape.vue { pointer-events: auto; }
+
+.etape {
+  left: var(--marge); right: var(--marge);
+  top: calc(var(--bandeau) + clamp(10px, 3.2vh, 30px));
+  --tx: 0px; --ty: 0%;
+  transform: translate(var(--tx), calc(var(--ty) + var(--dy, 0px)));
+}
+
+/* Un halo de nuit sous le texte, comme l'ombre d'un sapin : pas de boîte. */
+.etape::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -44px -64px -52px -64px;
+  background: radial-gradient(closest-side, rgba(1, 10, 26, .74), rgba(1, 10, 26, .48) 56%, rgba(1, 10, 26, 0));
+}
+.etape { text-shadow: 0 1px 12px rgba(1, 10, 26, .85), 0 0 3px rgba(1, 10, 26, .55); }
+.etape h1 { filter: drop-shadow(0 2px 12px rgba(1, 10, 26, .9)); text-shadow: none; }
+.etape h1, .etape h2 { text-wrap: balance; }
+.etape.cote-droit { text-align: right; }
+.etape.cote-gauche { text-align: left; }
+
+.rubrique {
+  font-family: var(--texte); font-weight: 400; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--or-clair);
+}
+.etape h2 {
+  margin-top: 8px;
+  font-family: var(--plume); font-weight: 400; font-size: clamp(29px, 8.4vw, 36px); line-height: 1.04;
+  letter-spacing: -.005em;
+}
+.etape h2 em { font-style: italic; color: var(--or-clair); }
+.etape p:not(.rubrique) { margin-top: 10px; font-size: 15.5px; line-height: 1.5; font-weight: 300; max-width: 31em; }
+.etape.cote-droit p:not(.rubrique) { margin-left: auto; }
+.etape p.dit { font-family: var(--plume); font-style: italic; font-size: 18.5px; line-height: 1.32; font-weight: 400; }
+.etape p.dit span { display: block; margin-top: 4px; font-family: var(--texte); font-style: normal; font-size: 12.5px; letter-spacing: .06em; color: var(--or-clair); }
+.lien {
+  display: inline-block; margin-top: 12px; padding: 6px 0;
+  font-weight: 400; font-size: 14.5px; letter-spacing: .03em; text-decoration: none;
+  border-bottom: 1px solid var(--or);
+}
+.lien::after { content: '  →'; white-space: pre; color: var(--or-clair); }
+
+/* Le nom du chat, juste au-dessus de ses oreilles : il avance avec lui. */
+.nom {
+  position: absolute; white-space: nowrap;
+  transform: translate(-50%, -100%);
+  font-size: 12.5px; font-weight: 400; letter-spacing: .05em; line-height: 1.2;
+  color: var(--creme);
+  padding: 4px 12px 5px; border-radius: 999px;
+  background: rgba(1, 14, 36, .72);
+  box-shadow: 0 0 0 1px rgba(201, 164, 92, .5);
+}
+.nom b { font-family: var(--plume); font-weight: 500; font-size: 16.5px; letter-spacing: 0; color: var(--or-clair); }
+
+/* ── l'ouverture : son emblème dans le ciel, son nom dessous ── */
+.etape.ouverture { text-align: center; top: calc(var(--bandeau) + clamp(2px, 1.6vh, 18px)); }
+.etape.ouverture::before {
+  inset: -30px -40px -36px -40px;
+  background: radial-gradient(closest-side, rgba(1, 10, 26, .8), rgba(1, 10, 26, .52) 56%, rgba(1, 10, 26, 0));
+}
+.embleme { height: min(34vw, 150px); width: auto; margin: 0 auto; }
+.etape h1 {
+  margin-top: 4px;
+  font-family: var(--pierre); font-weight: 500; font-size: clamp(29px, 8.9vw, 40px); line-height: 1.08; letter-spacing: .04em;
+  white-space: nowrap;
+}
+.enseigne {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 5px;
+  font-family: var(--texte); font-weight: 400; font-size: 11.5px; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--or-clair);
+}
+.enseigne::before, .enseigne::after { content: ''; width: 34px; height: 1px; background: var(--or); }
+.enseigne span { margin-right: -.42em; }
+.etape.ouverture p.lieu { margin: 8px auto 0; font-size: 13.5px; font-weight: 400; letter-spacing: .04em; line-height: 1.4; max-width: 23em; }
+.etape p.chapo {
+  margin: 0 auto; max-width: 17em;
+  font-family: var(--plume); font-style: italic; font-size: 20px; line-height: 1.24; font-weight: 400;
+}
+
+/* Le bas du premier écran : sa phrase, puis l'invitation à avancer. */
+.etape.pied-ouverture { top: auto; bottom: clamp(14px, 3.6vh, 36px); text-align: center; }
+.etape.pied-ouverture::before { inset: -40px -50px -30px -50px; }
+.invite {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
+  margin-top: 12px; padding: 8px 18px 0;
+  font-size: 12px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--or-clair);
+}
+.invite i {
+  display: block; width: 1px; height: 34px;
+  background: linear-gradient(to bottom, var(--or-clair), rgba(236, 217, 168, 0));
+  animation: descend 2.4s cubic-bezier(.5, 0, .3, 1) infinite;
+  transform-origin: 50% 0;
+}
+@keyframes descend {
+  0% { transform: scaleY(0); opacity: 0; }
+  35% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1) translateY(14px); opacity: 0; }
+}
+
+/* ── le seuil : les pages du site, écrites dans la lumière de la porte ── */
+.etape.seuil {
+  --tx: -50%; --ty: -50%;
+  left: 50%; right: auto; top: 50%;
+  width: var(--porte-l, 280px);
+  text-align: center;
+  color: #0b1c3d;
+  text-shadow: none;
+}
+.etape.seuil::before {
+  inset: -10% -2%;
+  background: radial-gradient(closest-side, rgba(255, 248, 228, .82), rgba(255, 242, 206, .5) 60%, rgba(255, 238, 196, 0));
+}
+.seuil .rubrique { color: #7a5a1c; }
+.seuil h2 { font-family: var(--pierre); font-weight: 500; font-size: clamp(24px, 6.6vw, 30px); letter-spacing: .1em; margin-top: 4px; }
+.portes { margin-top: clamp(6px, 1.6vh, 14px); }
+.portes a {
+  display: block; padding: clamp(4px, 1vh, 8px) 0;
+  font-family: var(--plume); font-weight: 500; font-size: clamp(21px, 3.6vh, 26px); line-height: 1.12;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(11, 28, 61, .2);
+}
+.portes li:last-child a { border-bottom: 0; }
+.portes a:hover, .portes a:focus-visible { color: #7a5a1c; }
+.joindre {
+  margin-top: clamp(8px, 1.8vh, 16px);
+  display: flex; flex-direction: column; gap: 1px;
+  font-size: 13.5px; font-weight: 400; line-height: 1.4;
+}
+.etape.seuil p.joindre, .etape.seuil p.menus { max-width: none; }
+.joindre a, .menus a { text-decoration: none; }
+.joindre a:first-child { font-weight: 500; font-size: 16px; }
+.etape.seuil p.menus {
+  margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px;
+  font-size: 12.5px; opacity: .88;
+}
+.menus a { border-bottom: 1px solid rgba(11, 28, 61, .4); }
+
+/* ── le fil des haltes ── */
+.fil {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.fil button { display: grid; place-items: center; width: 22px; height: 22px; }
+.fil button::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(246, 239, 226, .55);
+  box-shadow: 0 0 0 1px rgba(1, 10, 26, .35);
+  transition: transform .3s, background-color .3s;
+}
+.fil button[aria-current]::before { background: var(--or-clair); transform: scale(1.7); }
+
+.mention {
+  position: absolute; left: 0; right: 0; bottom: 3px;
+  text-align: center; font-size: 9.5px; letter-spacing: .08em; font-weight: 400;
+  color: rgba(246, 239, 226, .66);
+  text-shadow: 0 1px 4px rgba(1, 10, 26, .9);
+  pointer-events: none;
+  transition: color .3s;
+}
+.plateau.clair .mention { color: rgba(11, 28, 61, .6); text-shadow: none; }
+
+/* ── écrans bas (téléphone couché, petits portables) ── */
+@media (max-height: 520px) {
+  .etape { top: calc(var(--bandeau) + 4px); }
+  .etape h2 { font-size: 27px; }
+  .etape p:not(.rubrique) { font-size: 14.5px; margin-top: 6px; }
+  .etape.ouverture { top: calc(var(--bandeau) - 6px); }
+  .embleme { height: 74px; }
+  .etape h1 { font-size: 30px; margin-top: 0; }
+  .etape.ouverture p.lieu { margin-top: 4px; max-width: none; }
+  .etape p.chapo { font-size: 17px; max-width: 30em; }
+  .etape.pied-ouverture { bottom: 12px; }
+  .invite { margin-top: 4px; gap: 4px; }
+  .invite i { height: 16px; }
+  .lien { margin-top: 6px; }
+  .fil { right: 4px; gap: 0; }
+  .fil button { width: 18px; height: 18px; }
+}
+
+/* ── écrans larges : le texte passe sur le côté opposé au chat ── */
+@media (min-aspect-ratio: 1/1) {
+  .etape {
+    top: 50%; left: auto; right: auto;
+    width: min(400px, 40vw);
+    --ty: -50%;
+  }
+  .etape.cote-droit { right: clamp(44px, 7vw, 120px); text-align: left; }
+  .etape.cote-gauche { left: clamp(44px, 7vw, 120px); }
+  .etape.cote-droit p:not(.rubrique) { margin-left: 0; }
+  .etape::before { inset: -70px -90px; }
+  .etape.ouverture { --tx: -50%; --ty: 0%; left: 50%; top: calc(var(--bandeau) + clamp(0px, 1.5vh, 20px)); width: min(680px, 80vw); }
+  .etape.pied-ouverture { --tx: -50%; --ty: 0%; left: 50%; top: auto; width: min(620px, 80vw); }
+  .etape p.chapo { max-width: 27em; }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 521px) {
+  .etape h2 { font-size: clamp(36px, 3.6vw, 52px); }
+  .etape p:not(.rubrique) { font-size: 17px; }
+  .etape p.dit { font-size: 22px; }
+  .rubrique { font-size: 12.5px; }
+  .embleme { height: clamp(120px, 21vh, 210px); }
+  .etape h1 { font-size: clamp(40px, 4.4vw, 64px); }
+  .enseigne { font-size: 13px; }
+  .etape.ouverture p.lieu { font-size: 15.5px; max-width: none; }
+  .etape p.chapo { font-size: 24px; }
+  .lien { font-size: 15.5px; }
+  .nom { font-size: 13.5px; padding: 5px 13px 6px; }
+  .nom b { font-size: 19px; }
+  .portes { column-count: 2; column-gap: 30px; }
+  .portes li { break-inside: avoid; }
+  .portes li:nth-child(3) a { border-bottom: 0; }
+  .seuil h2 { font-size: 34px; }
+  .seuil.etroit .portes { column-count: 1; }
+  .seuil.etroit .portes li:nth-child(3) a { border-bottom: 1px solid rgba(11, 28, 61, .2); }
+  .seuil.etroit .portes a { font-size: clamp(20px, 3.2vh, 24px); padding: clamp(3px, .7vh, 6px) 0; }
+  .seuil.etroit h2 { font-size: 28px; }
+  .joindre { font-size: 14.5px; }
+  .fil { right: 16px; gap: 6px; }
+  .mention { font-size: 10.5px; bottom: 6px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .etape { width: min(330px, 40vw); }
+  .portes { column-count: 2; column-gap: 22px; margin-top: 4px; }
+  .portes li { break-inside: avoid; }
+  .portes li:nth-child(3) a { border-bottom: 0; }
+  .portes a { font-size: 18px; padding: 3px 0; }
+  .seuil h2 { font-size: 21px; margin-top: 0; }
+  .seuil .rubrique { display: none; }
+  .joindre { margin-top: 5px; font-size: 12.5px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+  .joindre a:first-child { font-size: 12.5px; }
+  .etape.seuil p.menus { margin-top: 2px; font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite i { animation: none; }
+}
