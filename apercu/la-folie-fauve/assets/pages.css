@@ -5,7 +5,7 @@
      .porte  la porte ouverte (la page suivante, les coordonnées).
    Règles iPhone : scènes à 100lvh, contenu dans la boîte 100svh, arrêt obligatoire à chaque scène,
    ni mix-blend-mode, ni mask-image, ni bascule de « visibility ». */
-body.autour { background: #050a16; color: #f6efe2; }
+body.autour { --menton: #050a16; background: var(--menton); color: #f6efe2; }
 
 .scene {
   position: relative; height: var(--ecran); overflow: hidden;

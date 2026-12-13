@@ -3,7 +3,8 @@
    Le décor est une illustration ; les chats sont ses vraies photos, détourées. */
 
 body.sentier {
-  background: var(--nuit-profonde);
+  --menton: var(--nuit-profonde);
+  background: var(--menton);
   color: var(--creme);
   --encre-bandeau: #f6efe2;
   --fond-menu: #011634;

@@ -135,6 +135,17 @@ ul, ol { list-style: none; }
 /* Aucun aimant de défilement, au doigt comme à la souris : sur iPhone, l'aimant obligatoire
    fait sauter la page quand la barre de Safari se replie et empêche d'aller tout en bas. */
 
+/* iPhone (Safari d'iOS 26) : sous la page, autour de ses boutons, Safari garde une bande qu'il peint d'une couleur
+   unie prise sur le site (le fond de la page, ou d'un élément fixe au bord). Aucun site ne peut y montrer son image.
+   On fond donc le bas de l'écran dans cette même couleur (--menton, aussi le fond de la page) : plus d'arête. */
+body { background: var(--menton, #010d20); }
+@media (hover: none) and (pointer: coarse) {
+  body::after {
+    content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 48px; z-index: 34; pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--menton, #010d20));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
