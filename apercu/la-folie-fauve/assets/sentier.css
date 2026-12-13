@@ -145,7 +145,7 @@ body.sentier .bandeau::before {
 }
 .enseigne {
   display: flex; align-items: center; justify-content: center; gap: 12px;
-  margin-top: 5px;
+  margin: 5px auto 0; max-width: none;     /* toute la largeur du bloc : centrée sous le nom, à toutes les tailles */
   font-family: var(--texte); font-weight: 400; font-size: 11.5px; letter-spacing: .42em; text-transform: uppercase;
   color: var(--or-clair);
 }
