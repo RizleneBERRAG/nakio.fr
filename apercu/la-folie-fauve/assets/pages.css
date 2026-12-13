@@ -92,14 +92,17 @@ span.aconf { display: inline-block; font-size: 12px; font-weight: 400; padding: 
   background: radial-gradient(closest-side, rgba(1, 10, 26, .74), rgba(1, 10, 26, .46) 56%, rgba(1, 10, 26, 0));
 }
 .foret .chat {
-  position: absolute; z-index: 2; bottom: -1.5%; height: 47%; width: auto;
+  position: absolute; z-index: 2; width: auto;
+  /* au bas de l'écran visible barres de Safari comprises (100svh), pas au bas de la scène (100lvh) */
+  bottom: calc(var(--ecran) - var(--ecran-court) - var(--ecran-court) * .03); height: calc(var(--ecran-court) * .47);
 }
 .js .scene.foret .chat { transition-delay: .15s; }
 .foret .chat.droite { right: -7%; }
 .foret .chat.gauche { left: -9%; }
 /* la neige soulevée au pied du chat : ses pattes s'y fondent */
 .foret .congere {
-  position: absolute; z-index: 2; bottom: -9%; height: 22%; width: 120%; border-radius: 50%; pointer-events: none;
+  position: absolute; z-index: 2; width: 120%; border-radius: 50%; pointer-events: none;
+  bottom: calc(var(--ecran) - var(--ecran-court) - var(--ecran-court) * .1); height: calc(var(--ecran-court) * .26);
   background: radial-gradient(closest-side, rgba(232, 240, 255, .92), rgba(204, 218, 246, .5) 50%, rgba(190, 208, 244, 0));
 }
 .foret .congere.droite { right: -46%; }
@@ -224,9 +227,12 @@ a.fenetre { text-decoration: none; }
 .panneau.lettre b { font-weight: 500; color: var(--or-clair); }
 
 /* ══ la porte : la suite, et comment la joindre ══ */
-.scene.porte { background: #0a0f1c; }
+.scene.porte { background: #0a0f1c; overflow: hidden; overflow: clip; }
+/* La porte (dernier écran) colle au haut de l'écran : tout en bas de la page, Safari ressort ses barres et la
+   scène remonte (jusqu'à 205 px sur un iPhone récent) ; la porte, elle, reste sous le bandeau, barres ou pas.
+   « overflow: clip » et non « hidden » : un conteneur « hidden » empêcherait la porte de coller. */
+.porte .dedans { padding: 0; display: block; position: sticky; top: 0; }
 .porte .decor-porte { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
-.porte .dedans { padding: 0; display: block; }
 .seuil {
   position: absolute; left: 50%; top: var(--py, 50%); transform: translate(-50%, -50%);
   width: var(--pl, 300px); max-width: calc(100vw - 40px);

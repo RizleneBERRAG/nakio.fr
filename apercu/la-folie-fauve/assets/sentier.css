@@ -25,6 +25,11 @@ body.sentier .bandeau::before {
   background: var(--nuit-profonde);
   contain: layout paint;
 }
+/* Au doigt, la scène est fixe : tout en bas de la page, Safari ressort ses barres et une scène collante
+   remonterait d'autant (205 px sur un iPhone récent). Fixe, elle ne bouge jamais ; la page ne sert qu'à avancer. */
+@media (hover: none) and (pointer: coarse) {
+  .plateau { position: fixed; left: 0; right: 0; top: 0; }
+}
 
 /* ── le décor ── */
 .fond { position: absolute; inset: 0; }

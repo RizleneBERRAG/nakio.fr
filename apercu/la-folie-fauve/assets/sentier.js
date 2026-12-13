@@ -102,11 +102,8 @@
       G.zt1 = Math.max(1.05, 1.5 * G.H / dh);
       G.F = { x: G.W / 2, y: milieu };
     } else {
-      /* téléphone : toute la porte tient à l'écran, le linteau juste sous le bandeau.
-         Tout en bas de la page, Safari ressort sa barre et la scène remonte de (100lvh - 100svh) :
-         la porte et sa liste sont donc calées sur le bas de la scène, pour rester sous le bandeau. */
+      /* téléphone : toute la porte tient dans l'écran visible (barres de Safari comprises), le linteau sous le bandeau */
       G.zt1 = Math.max(1.05, 0.86 * G.W / dl);
-      dec = Math.max(0, G.H - G.Hs);
       G.F = { x: G.W / 2, y: dec + b + 4 + dh * G.zt1 / 2 };
     }
     var haut = G.F.y - dh * G.zt1 / 2, bas = Math.min(G.F.y + dh * G.zt1 / 2, dec + G.Hs - 14);
@@ -117,16 +114,19 @@
 
     var i = G.paysage ? 1 : 0;
     cartes.forEach(function (c) {
-      var h = c.h[i] * G.H, w = h * c.asp;
+      /* Au téléphone, Safari cache jusqu'à 205 px du bas de l'écran sous ses barres : le chat se pose au bas
+         de ce qui reste visible (Hs), ses pattes juste sous le bord, dans la neige soulevée. */
+      var Hv = G.paysage ? G.H : G.Hs;
+      var h = c.h[i] * Hv, w = h * c.asp;
       if (!G.paysage && w > 0.72 * G.W) { w = 0.72 * G.W; h = w / c.asp; }
       if (!G.paysage) {
         /* petit écran : le chat ne monte pas jusque dans le texte, son nom garde sa place */
         var t = document.querySelector('article.etape[data-etape="' + c.k + '"]');
-        var libre = t ? c.bas[i] * G.H - (t.offsetTop + t.offsetHeight + 48) : h;
+        var libre = t ? c.bas[i] * Hv - (t.offsetTop + t.offsetHeight + 48) : h;
         if (h > libre && libre > 110) { h = libre; w = h * c.asp; }
       }
       c.ax = c.droite ? G.W * (1 + c.ecart[i]) - w / 2 : G.W * c.ecart[i] + w / 2;
-      c.ay = c.bas[i] * G.H;
+      c.ay = c.bas[i] * Hv + (G.paysage ? 0 : Math.min(G.H - Hv, 0.08 * h));
       c.im.style.cssText = 'width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;left:' + (-w / 2).toFixed(1) + 'px;top:' + (-h).toFixed(1) + 'px';
       var bl = w * 1.8, bh = h * 0.36, by = -h * 0.2;
       c.br.style.cssText = 'left:' + (-bl / 2).toFixed(1) + 'px;top:' + by.toFixed(1) + 'px;width:' + bl.toFixed(1) + 'px;height:' + bh.toFixed(1) + 'px';
