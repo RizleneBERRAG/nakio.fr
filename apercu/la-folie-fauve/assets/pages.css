@@ -23,7 +23,7 @@ body.autour { background: #050a16; color: #f6efe2; }
 }
 
 /* ── la neige qui tombe devant tout ── */
-.flocons { position: fixed; z-index: 30; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.flocons { position: fixed; z-index: 30; left: 0; top: 0; width: 100%; height: var(--ecran); pointer-events: none; }
 
 /* ── les textes ── */
 .rubrique {

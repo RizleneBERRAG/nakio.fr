@@ -5,6 +5,7 @@
   var doc = document.documentElement;
   var scenes = [].slice.call(document.querySelectorAll('.scene'));
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doigt = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   var G = { W: 0, H: 0, Hs: 0 };
 
   doc.classList.add('js');
@@ -78,16 +79,19 @@
     var w0 = nw * e, h0 = nh * e;
     var dl = PORTE.l * w0, dh = PORTE.h * h0;
     var b = parseFloat(getComputedStyle(doc).getPropertyValue('--bandeau')) || 56;
+    /* Téléphone debout : la porte est le dernier écran, et tout en bas Safari ressort sa barre ; l'écran remonte
+       alors de (100lvh - 100svh). On cale donc la porte et son texte sur le bas de la scène, pas sur le haut. */
+    var dec = G.W < G.H ? Math.max(0, G.H - G.Hs) : 0;
     var z, fx = G.W / 2, fy;
     if (G.W >= G.H && G.H >= 520) { z = Math.max(1.05, 0.92 * G.H / dh); fy = b + 10 + dh * z / 2; }
     else if (G.W >= G.H) { z = Math.max(1.05, 1.5 * G.H / dh); fy = b + (G.Hs - b - 14) / 2; }
-    else { z = Math.max(1.05, 0.86 * G.W / dl); fy = b + 4 + dh * z / 2; }
+    else { z = Math.max(1.05, 0.86 * G.W / dl); fy = dec + b + 4 + dh * z / 2; }
     var gx = T.borne(fx - z * PORTE.cx * w0, G.W - z * w0, 0);
     var gy = T.borne(fy - z * PORTE.cy * h0, G.H - z * h0, 0);
     im.style.width = w0.toFixed(1) + 'px';
     im.style.height = h0.toFixed(1) + 'px';
     im.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0) scale(' + z.toFixed(4) + ')';
-    var haut = Math.max(fy - dh * z / 2, b), bas = Math.min(fy + dh * z / 2, G.Hs - 14);
+    var haut = Math.max(fy - dh * z / 2, dec + b), bas = Math.min(fy + dh * z / 2, dec + G.Hs - 14);
     seuil.style.setProperty('--pl', Math.max(228, Math.round(dl * z - 34)) + 'px');
     seuil.style.setProperty('--py', Math.round(haut + (bas - haut) / 2) + 'px');
   }
@@ -108,7 +112,7 @@
   })();
   function semer() {
     if (!toile) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = doigt ? 1 : Math.min(window.devicePixelRatio || 1, 2);   /* au doigt : flocons flous, une toile légère */
     toile.width = Math.round(G.W * dpr); toile.height = Math.round(G.H * dpr);
     encre.setTransform(dpr, 0, 0, dpr, 0, 0);
     grains = [];
@@ -130,8 +134,10 @@
     }
     encre.globalAlpha = 1;
   }
+  var impair = false;
   function boucle(maintenant) {
-    if (!document.hidden) neige(maintenant / 1000);
+    impair = !impair;
+    if (!document.hidden && (!doigt || impair)) neige(maintenant / 1000);   /* au doigt : 30 images par seconde */
     requestAnimationFrame(boucle);
   }
 
@@ -172,7 +178,7 @@
     scenes.forEach(function (sc, i) {
       var haut = sc.offsetTop;
       if (y >= haut - G.H * 0.5) ici = i;
-      if (y >= haut - G.H * 0.62) sc.classList.add('vue');
+      if (y >= haut - G.H * 0.92) sc.classList.add('vue');   /* dès que l'écran entre, pas quand il est déjà à moitié là */
     });
     points.forEach(function (b, n) {
       if (n === ici) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');

@@ -55,9 +55,11 @@
   });
   invite.addEventListener('click', function () { T.allerA(scene, 1 / N); });
 
-  /* Au doigt, pas d'aimant (voir base.css) : chaque halte dure plus longtemps, pour qu'un glissé s'y pose. */
+  /* Au doigt (pas d'aimant, voir base.css), le défilement ne fait que choisir la halte la plus proche :
+     la scène s'y rend à son propre rythme, toujours d'un mouvement doux, quel que soit l'élan du doigt. */
   var doigt = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  var PAUSE = doigt ? 0.32 : 0.2;
+  var PAUSE = 0.2;
+  var R = { cible: null, v: 0, t: 0 };
 
   /* ── mise en place ── */
   function lire(im, rp, rl) {
@@ -85,12 +87,13 @@
     G.S = lire(imgS, REPERES.foretP, REPERES.foretL);
     G.Tm = lire(imgT, REPERES.porte, REPERES.porte);
     G.pret = !!(G.S && G.Tm);
+    G.sale = true;
     if (!G.pret) return;
 
     /* Le seuil : la porte grandit jusqu'à encadrer la liste des pages. */
     var dl = G.Tm.rep.l * G.Tm.w0, dh = G.Tm.rep.h * G.Tm.h0;
     var b = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bandeau')) || 56;
-    var milieu = b + (G.Hs - b - 14) / 2;
+    var milieu = b + (G.Hs - b - 14) / 2, dec = 0;
     if (G.paysage && G.H >= 520) {
       /* grand écran : le linteau sous le bandeau, les lanternes de chaque côté */
       G.zt1 = Math.max(1.05, 0.92 * G.H / dh);
@@ -99,13 +102,16 @@
       G.zt1 = Math.max(1.05, 1.5 * G.H / dh);
       G.F = { x: G.W / 2, y: milieu };
     } else {
-      /* téléphone : toute la porte tient à l'écran, le linteau juste sous le bandeau */
+      /* téléphone : toute la porte tient à l'écran, le linteau juste sous le bandeau.
+         Tout en bas de la page, Safari ressort sa barre et la scène remonte de (100lvh - 100svh) :
+         la porte et sa liste sont donc calées sur le bas de la scène, pour rester sous le bandeau. */
       G.zt1 = Math.max(1.05, 0.86 * G.W / dl);
-      G.F = { x: G.W / 2, y: b + 4 + dh * G.zt1 / 2 };
+      dec = Math.max(0, G.H - G.Hs);
+      G.F = { x: G.W / 2, y: dec + b + 4 + dh * G.zt1 / 2 };
     }
-    var haut = G.F.y - dh * G.zt1 / 2, bas = Math.min(G.F.y + dh * G.zt1 / 2, G.Hs - 14);
+    var haut = G.F.y - dh * G.zt1 / 2, bas = Math.min(G.F.y + dh * G.zt1 / 2, dec + G.Hs - 14);
     seuil.style.setProperty('--porte-l', Math.max(228, Math.round(dl * G.zt1 - 34)) + 'px');
-    seuil.style.top = Math.round(Math.max(haut, b) + (bas - Math.max(haut, b)) / 2) + 'px';
+    seuil.style.top = Math.round(Math.max(haut, dec + b) + (bas - Math.max(haut, dec + b)) / 2) + 'px';
     /* porte étroite : deux colonnes couperaient « La vie à la maison », on revient à une seule */
     seuil.classList.toggle('etroit', G.paysage && G.H >= 520 && dl * G.zt1 - 34 < 420);
 
@@ -131,7 +137,7 @@
       c.nom.style.top = (-h - 7).toFixed(1) + 'px';
     });
 
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = doigt ? 1 : Math.min(window.devicePixelRatio || 1, 2);   /* au doigt : flocons flous, une toile légère */
     toile.width = Math.round(G.W * dpr); toile.height = Math.round(G.H * dpr);
     encre.setTransform(dpr, 0, 0, dpr, 0, 0);
     semer();
@@ -187,17 +193,53 @@
     }
     encre.globalAlpha = 1;
   }
+  var impair = false;
   function boucle(maintenant) {
-    if (!document.hidden) neige(maintenant / 1000);
+    if (!document.hidden) {
+      marcher(maintenant / 1000);
+      impair = !impair;
+      if (!doigt || impair) neige(maintenant / 1000);   /* au doigt : 30 images par seconde suffisent à la neige */
+    }
     requestAnimationFrame(boucle);
+  }
+
+  /* Au doigt : un ressort amorti mène c vers la halte choisie (départ et arrivée en douceur, vitesse bornée). */
+  function marcher(t) {
+    var dt = R.t ? Math.min(0.08, t - R.t) : 0.016;
+    R.t = t;
+    if (R.cible === null || !G.pret) return;
+    var d = R.cible - G.c;
+    if (Math.abs(d) < 0.0008 && Math.abs(R.v) < 0.01) {
+      if (G.c !== R.cible) rendre(R.cible);
+      R.v = 0;
+      return;
+    }
+    var w = 5.2;
+    R.v += (w * w * d - 2 * w * R.v) * dt;
+    R.v = T.borne(R.v, -2.6, 2.6);              /* au plus 2,6 haltes par seconde */
+    rendre(G.c + R.v * dt);
   }
 
   /* ── une image ── */
   function image() {
     if (!G.pret) return;
     var p = T.avancee(scene);
-    var u = p * N, i = Math.min(Math.floor(u), N - 1), fr = u - i;
-    var c = i + T.doux(T.entre(fr, PAUSE, 1 - PAUSE));   /* on s'arrête un moment à chaque halte */
+    var u = p * N;
+    if (doigt) {
+      /* la halte la plus proche, avec un peu de marge pour ne pas hésiter entre deux */
+      var k = Math.round(u);
+      if (R.cible === null) { R.cible = k; rendre(k); return; }
+      if (k !== R.cible && Math.abs(u - R.cible) > 0.58) R.cible = k;
+      if (calme) rendre(R.cible);
+      else if (G.sale) rendre(G.c);              /* les mesures ont changé : on redessine sur place */
+      G.sale = false;
+      return;
+    }
+    var i = Math.min(Math.floor(u), N - 1), fr = u - i;
+    rendre(i + T.doux(T.entre(fr, PAUSE, 1 - PAUSE)));   /* on s'arrête un moment à chaque halte */
+  }
+
+  function rendre(c) {
     G.c = c;
     var P = porte(c);
 

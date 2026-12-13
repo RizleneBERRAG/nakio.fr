@@ -4,14 +4,15 @@
 
   var doc = document.documentElement;
 
+  /* Les sondes suivent --ecran-court (100svh) et --ecran (100lvh) de base.css : un essai peut les imposer. */
   /* ── mesures : la hauteur visible (barres de Safari comprises) et la grande.
      On ne re-mesure que si la largeur ou la sonde 100svh change vraiment :
      la barre de Safari qui se replie déclenche « resize » pendant le
      défilement, et tout recalculer à ce moment-là fait sauter la scène. ── */
   var sonde = document.createElement('div');
-  sonde.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  sonde.style.cssText = 'position:fixed;left:0;top:0;width:0;height:var(--ecran-court);visibility:hidden;pointer-events:none';
   var sondeG = document.createElement('div');
-  sondeG.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  sondeG.style.cssText = 'position:fixed;left:0;top:0;width:0;height:var(--ecran);visibility:hidden;pointer-events:none';
   document.body.appendChild(sonde);
   document.body.appendChild(sondeG);
 
