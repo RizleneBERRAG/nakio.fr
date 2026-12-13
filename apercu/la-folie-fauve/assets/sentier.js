@@ -55,17 +55,9 @@
   });
   invite.addEventListener('click', function () { T.allerA(scene, 1 / N); });
 
-  /* Un cran par halte : sur téléphone, le défilement s'y arrête (voir base.css). */
-  var crans = document.createElement('div');
-  crans.className = 'crans';
-  crans.setAttribute('aria-hidden', 'true');
-  for (var n = 0; n <= N; n++) {
-    var cran = document.createElement('i');
-    cran.className = 'cran';
-    cran.style.top = 'calc(var(--ecran) * ' + (n * 6.2 / N).toFixed(3) + ')';
-    crans.appendChild(cran);
-  }
-  scene.appendChild(crans);
+  /* Au doigt, pas d'aimant (voir base.css) : chaque halte dure plus longtemps, pour qu'un glissé s'y pose. */
+  var doigt = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var PAUSE = doigt ? 0.32 : 0.2;
 
   /* ── mise en place ── */
   function lire(im, rp, rl) {
@@ -205,7 +197,7 @@
     if (!G.pret) return;
     var p = T.avancee(scene);
     var u = p * N, i = Math.min(Math.floor(u), N - 1), fr = u - i;
-    var c = i + T.doux(T.entre(fr, 0.2, 0.8));   /* on s'arrête un moment à chaque halte */
+    var c = i + T.doux(T.entre(fr, PAUSE, 1 - PAUSE));   /* on s'arrête un moment à chaque halte */
     G.c = c;
     var P = porte(c);
 

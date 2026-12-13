@@ -132,13 +132,8 @@ ul, ol { list-style: none; }
 
 :focus-visible { outline: 2px solid var(--or-clair); outline-offset: 3px; }
 
-/* Sur téléphone, le doigt s'arrête à chaque halte : on ne reste jamais entre deux. */
-@media (hover: none) and (pointer: coarse) {
-  html { scroll-snap-type: y mandatory; }
-  .cran { scroll-snap-align: start; scroll-snap-stop: always; }
-}
-.crans { position: absolute; inset: 0; pointer-events: none; }
-.cran { position: absolute; left: 0; width: 1px; height: var(--ecran); }
+/* Aucun aimant de défilement, au doigt comme à la souris : sur iPhone, l'aimant obligatoire
+   fait sauter la page quand la barre de Safari se replie et empêche d'aller tout en bas. */
 
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }

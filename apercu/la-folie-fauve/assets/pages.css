@@ -9,7 +9,7 @@ body.autour { background: #050a16; color: #f6efe2; }
 
 .scene {
   position: relative; height: var(--ecran); overflow: hidden;
-  scroll-snap-align: start; scroll-snap-stop: always;
+  
 }
 .dedans {
   position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: var(--ecran-court);
