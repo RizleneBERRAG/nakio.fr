@@ -26,9 +26,10 @@
     --trait: rgba(16, 41, 30, .16);
     --pad: 20px;
     --tete: 66px;
-    /* Sur téléphone, la barre du navigateur se replie quand on défile : l'écran grandit. La scène prend la grande
-       hauteur (--ecran), pour qu'aucune bande vide n'apparaisse en bas ; le texte et les boutons tiennent dans la
-       petite (--vu), celle qu'on voit toujours. À l'ordinateur les deux sont égales. */
+    /* Sur téléphone, le navigateur pose ses barres sur la page : on ne voit qu'une partie de l'écran. La scène prend
+       la grande hauteur (--ecran) : elle descend sous la barre du bas, pour qu'aucune bande vide n'y apparaisse ; le
+       texte et les boutons tiennent dans la petite (--vu), celle qu'on voit toujours. Rien d'utile ne doit se trouver
+       entre les deux : le script cadre les images dans la petite. À l'ordinateur les deux sont égales. */
     --ecran: 100vh;
     --vu: 100vh;
     --dessous: calc(var(--ecran) - var(--vu));
@@ -377,13 +378,40 @@ body[data-nuit] .tete .marque { color: var(--clair); }
     .sommaire__pages { grid-template-columns: repeat(4, 1fr); min-height: 150px; }
     .sommaire__bas { flex-direction: row; align-items: center; justify-content: center; margin-top: 10px; }
 }
-/* ------------------------------------------------ au doigt : un geste = une étape */
+/* ------------------------------------------------ au doigt : un geste = une étape
+   Le script pose .doigt sur <html> et la page ne défile plus : ses écrans (chaque scène, puis le pied de page) sont
+   posés les uns sur les autres, et un geste fait glisser le suivant à sa place. Sur iPhone (Safari d'iOS 26), une scène
+   collée (sticky) ou fixe n'est pas dessinée dans la bande que la barre du navigateur libère en se repliant : ici plus
+   rien n'est collé ni fixe, la barre ne se replie plus, et la scène, posée normalement dans la page, se prolonge sous
+   elle. Sans script, la page garde son défilement ordinaire, avec l'aimant ci-dessous. */
 @media (hover: none) and (pointer: coarse) {
     html { scroll-snap-type: y mandatory; }
     .cran { scroll-snap-stop: always; }
 }
+html.doigt { overflow: hidden; scroll-snap-type: none; touch-action: pinch-zoom; }
+.doigt body { position: relative; height: var(--ecran); min-height: 480px; overflow: hidden; touch-action: pinch-zoom; transition: background-color .7s; }
+.doigt .tete { position: absolute; }
+.doigt .sommaire { position: absolute; padding-bottom: calc(16px + var(--dessous) + var(--encoche)); touch-action: pan-y pinch-zoom; }
+.doigt .tour, .doigt .bas { position: absolute; inset: 0 0 auto 0; }
+.doigt-pret .tour, .doigt-pret .bas { transition: transform .85s var(--ease); }
+.doigt .est-a-venir { transform: translate3d(0, 100%, 0); }
+.doigt .est-passe { transform: translate3d(0, -100%, 0); }
+.doigt .scene { position: relative; touch-action: pinch-zoom; }
+.doigt .crans { display: none; }
+/* le pied de page est un écran comme les autres : il remplit la hauteur, son contenu tient dans ce qu'on voit */
+.doigt .bas { height: var(--ecran); min-height: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding-top: 30px; padding-bottom: calc(26px + var(--dessous) + var(--encoche)); overflow-y: auto; overscroll-behavior: none; touch-action: pan-y pinch-zoom; }
+.doigt .bas__haut { margin-block: auto; }
+.doigt .bas__note { margin-top: 0; }
+@media (max-height: 499px) and (orientation: landscape) {
+    .doigt body, .doigt .bas { min-height: 300px; }
+    .doigt .bas { padding-top: 18px; padding-bottom: calc(14px + var(--dessous) + var(--encoche)); gap: 12px; }
+}
+/* ce que le navigateur montre autour de la page (derrière ses barres) prend la couleur de ce qu'on regarde */
+.doigt body[data-nuit] { background: #0E1326; }
+.doigt.au-pied body { background: var(--encre); }
+.doigt.menu-ouvert body { background: var(--papier); }
 @media (prefers-reduced-motion: reduce) {
-    .cam img, .feuille, .reperes > *, .txt, .mur .voile, .sommaire, .carreau { transition-duration: .01s !important; transition-delay: 0s !important; }
+    .cam img, .feuille, .reperes > *, .txt, .mur .voile, .sommaire, .carreau, .doigt-pret .tour, .doigt-pret .bas { transition-duration: .01s !important; transition-delay: 0s !important; }
     .jour > *, .feuille li, .bureau .voile::before, .bureau .voile::after { transition-duration: .01s !important; transition-delay: 0s !important; }
     .pt i::after, .cam, .pt i, .pt span { animation: none; }
 }
