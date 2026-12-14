@@ -1,0 +1,51 @@
+/* « La tournée » · la page des tarifs, posée sur le tapis de l'ébauche E (base.css + e.css, repris tels quels).
+   Ici : la typographie et l'accent de l'accueil, et rien de collé ni de fixe (Safari d'iOS 26 ne dessine pas un
+   élément fixe sous sa barre du bas : la scène est posée dans une page qui ne défile pas, de toute la grande hauteur). */
+
+:root { --titre: "Archivo", "Segoe UI", Arial, sans-serif; --accent: #ffd38a; }
+html, body { height: 100%; }
+@supports (height: 100lvh) { html, body { height: 100lvh; } }
+body { position: relative; }
+.scene { position: absolute; }
+.tete { position: absolute; }
+
+.titre { font-weight: 600; letter-spacing: -.025em; }
+.titre--2 { font-weight: 600; }
+.sur { letter-spacing: .17em; }
+.sombre .sur { color: var(--accent); }
+.sombre .prix li b { color: var(--accent); }
+.sombre :focus-visible { outline-color: var(--accent); }
+
+.marque img { width: 46px; filter: drop-shadow(0 1px 10px rgba(0, 0, 0, .3)); }
+@media (min-width: 900px) { .marque img { width: 56px; } }
+.tel svg.plein { fill: currentColor; stroke: none; }
+.btn--blanc:hover { background: var(--accent); }
+
+/* « Sa journée » : le retour vers l'accueil, au téléphone aussi */
+.pages__jour { display: inline-flex; align-items: center; gap: 7px; }
+.pages__jour svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pages a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+@media (max-width: 899px) {
+  .pages { display: flex; }
+  .pages a:not(.pages__jour) { display: none; }
+  .pages a { padding: 10px 8px; font-weight: 600; }
+}
+@media (max-width: 459px) {
+  .tel { width: 44px; min-height: 44px; padding: 0; }
+  .tel span { display: none; }
+}
+
+.liens { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-bottom: 10px; }
+.liens .lien { padding: 0; min-height: 40px; color: #fff; }
+.scene[data-choix="autres"] .noir { background: rgba(8, 10, 14, .72); }
+.scene[data-choix="autres"] .pas__fl { visibility: hidden; }
+.devis { margin-top: 14px; }
+.devis a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+.devis a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.devis svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scene[data-choix="secteur"] .devis { display: none; }
+.vu-620:not(.cote) .devis { margin-top: 6px; }
+.vu-620:not(.cote) .devis a { min-height: 34px; font-size: 14px; }
+.court .devis { display: none; }
+.court .liens { margin-bottom: 4px; }
+.court .liens .lien { min-height: 32px; }

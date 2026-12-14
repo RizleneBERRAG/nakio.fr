@@ -1,0 +1,141 @@
+/* Ébauches D, E, F · KRIS Auto Service · ce qui est commun aux trois.
+   Le texte est posé directement sur la scène : pas de fiche blanche. */
+
+@font-face { font-family: "Archivo"; font-weight: 400; font-display: swap; src: url("../fonts/archivo-400.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 500; font-display: swap; src: url("../fonts/archivo-500.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 600; font-display: swap; src: url("../fonts/archivo-600.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Large"; font-weight: 600; font-display: swap; src: url("../fonts/archivo-large-600.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Large"; font-weight: 700; font-display: swap; src: url("../fonts/archivo-large-700.woff2") format("woff2"); }
+
+:root {
+  --bleu: #1a4b97;            /* le bleu de son logo */
+  --bleu-fonce: #123a78;
+  --bleu-clair: #8db6ff;
+  --encre: #0c1018;
+  --encre-2: #47505e;
+  --trait: rgba(12, 16, 24, .14);
+  --texte: "Archivo", "Segoe UI", Arial, sans-serif;
+  --titre: "Archivo Large", "Archivo", "Segoe UI", Arial, sans-serif;
+  --bord: 20px;
+  --tete: 68px;
+  --ecran: 100vh;             /* la grande hauteur : celle que prend la scène */
+  --vu: 100vh;                /* la petite : ce qu'on voit toujours, barre du navigateur dépliée */
+  --dur: 1.05s;
+  --doux: cubic-bezier(.62, .02, .18, 1);
+}
+@supports (height: 100lvh) { :root { --ecran: 100lvh; --vu: 100svh; } }
+@media (min-width: 900px) { :root { --bord: 44px; --tete: 92px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+body { margin: 0; font-family: var(--texte); font-size: 16px; line-height: 1.5; color: var(--encre); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; -webkit-tap-highlight-color: transparent; }
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--bleu); outline-offset: 3px; border-radius: 6px; }
+.sombre :focus-visible { outline-color: #fff; }
+.nb { white-space: nowrap; }
+
+/* La scène prend la grande hauteur de l'écran ; le texte et les boutons tiennent dans la petite,
+   celle qu'on voit toujours sur un téléphone, barre du navigateur dépliée. */
+.vu { position: absolute; z-index: 5; left: 0; top: 0; width: 100%; height: var(--vu); pointer-events: none; }
+
+/* Les mots */
+.sur { display: flex; align-items: center; gap: 10px; font-family: var(--titre); font-weight: 600; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: var(--bleu); }
+.sur::before { content: ""; flex: none; width: 18px; height: 2px; background: currentColor; }
+.titre { font-family: var(--titre); font-weight: 700; font-size: 30px; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+.titre em { font-style: normal; color: var(--bleu); }
+.titre--2 { font-weight: 600; font-size: 23px; line-height: 1.14; }
+.sur + .titre { margin-top: 12px; }
+.chapo { margin-top: 12px; font-size: 16px; color: var(--encre-2); text-wrap: pretty; max-width: 30rem; }
+.petit { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--encre-2); text-wrap: pretty; max-width: 30rem; }
+.sombre { color: #fff; }
+.sombre .sur { color: var(--bleu-clair); }
+.sombre .titre em { color: var(--bleu-clair); }
+.sombre .chapo, .sombre .petit { color: rgba(255, 255, 255, .78); }
+@media (min-width: 900px) {
+  .titre { font-size: 44px; }
+  .titre--2 { font-size: 30px; }
+  .chapo { font-size: 17px; margin-top: 16px; }
+  .sur { font-size: 12px; }
+}
+
+/* Une ligne de son dépliant : un libellé, des points de conduite, un tarif */
+.prix { margin-top: 14px; max-width: 30rem; border-top: 1px solid var(--trait); }
+.prix li { display: flex; align-items: baseline; gap: 8px; padding: 8px 0 7px; border-bottom: 1px solid var(--trait); font-size: 14.5px; line-height: 1.3; }
+.prix li i { flex: 1 1 10px; min-width: 10px; height: 0; border-bottom: 1.5px dotted rgba(12, 16, 24, .32); transform: translateY(-3px); }
+.prix li b { flex: none; font-weight: 600; color: var(--bleu); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sombre .prix, .sombre .prix li { border-color: rgba(255, 255, 255, .2); }
+.sombre .prix li i { border-color: rgba(255, 255, 255, .4); }
+.sombre .prix li b { color: #fff; }
+@media (min-width: 900px) { .prix li { font-size: 15.5px; padding: 10px 0 9px; } .prix { margin-top: 18px; } }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; padding: 0 20px; border-radius: 999px;
+  font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn--bleu { background: var(--bleu); color: #fff; }
+.btn--bleu:hover { background: var(--bleu-fonce); }
+.btn--encre { background: var(--encre); color: #fff; }
+.btn--encre:hover { background: #232a36; }
+.btn--blanc { background: #fff; color: var(--encre); }
+.btn--blanc:hover { background: #e9eef6; }
+.btn--trait { box-shadow: inset 0 0 0 1.5px rgba(12, 16, 24, .22); }
+.btn--trait:hover { box-shadow: inset 0 0 0 1.5px var(--encre); }
+.sombre .btn--trait { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); color: #fff; }
+.sombre .btn--trait:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.avis { margin-top: 12px; font-size: 13.5px; color: var(--encre-2); }
+.avis span { color: #d99a00; letter-spacing: .08em; margin-right: 4px; }
+.sombre .avis { color: rgba(255, 255, 255, .8); }
+.sombre .avis span { color: #ffc64a; }
+
+/* En-tête : son logo, les pages, son téléphone */
+.tete { position: fixed; z-index: 40; left: 0; right: 0; top: 0; height: var(--tete); padding: env(safe-area-inset-top, 0px) var(--bord) 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none; }
+.tete > * { pointer-events: auto; }
+.marque { display: block; }
+.marque img { width: 52px; height: auto; }
+.tete__d { display: flex; align-items: center; gap: 6px; }
+.pages { display: none; }
+.pages a { padding: 10px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 500; text-decoration: none; transition: background-color .2s; }
+.pages a:hover { background: rgba(26, 75, 151, .1); }
+.sombre .pages a:hover, .pages.sombre a:hover { background: rgba(255, 255, 255, .14); }
+.tel { min-height: 42px; padding: 0 16px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .marque img { width: 70px; }
+  .pages { display: flex; margin-right: 8px; }
+}
+
+/* « Illustration » : les décors sont des images de synthèse, c'est écrit */
+.illus { position: absolute; z-index: 4; padding: 4px 7px; border-radius: 5px; font-size: 10.5px; line-height: 1; letter-spacing: .04em; color: rgba(12, 16, 24, .55); background: rgba(255, 255, 255, .8); pointer-events: none; }
+.sombre .illus, .illus.sombre { color: rgba(255, 255, 255, .7); background: rgba(12, 16, 24, .45); }
+
+/* Sélecteur des ébauches : à retirer du site final */
+.essais { position: fixed; z-index: 50; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 999px; background: rgba(12, 16, 24, .82); color: #fff; font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.essais span { padding: 0 8px 0 10px; opacity: .7; font-weight: 500; }
+.essais a { display: grid; place-items: center; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 999px; text-decoration: none; }
+.essais a[aria-current] { background: #fff; color: var(--encre); }
+@media (max-width: 899px) { .essais { left: 84px; right: auto; bottom: auto; top: calc(20px + env(safe-area-inset-top, 0px)); transform: none; font-size: 11px; } .essais span { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Téléphone couché (écran très bas, texte à côté de l'image) : tout se resserre */
+.court { --tete: 56px; }
+.court .marque img { width: 40px; }
+.court .titre { font-size: 22px; }
+.court .titre--2 { font-size: 17px; }
+.court .sur { font-size: 10px; letter-spacing: .09em; white-space: nowrap; }
+.court .sur + .titre { margin-top: 6px; }
+.court .chapo { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+.court .prix { margin-top: 8px; }
+.court .prix li { padding: 3px 0 2px; font-size: 12.5px; }
+.court .petit, .court .avis, .court .plus { display: none; }
+.court .actions { margin-top: 10px; }
+.court .btn { min-height: 38px; padding: 0 14px; font-size: 13.5px; }

@@ -3,202 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KRIS Auto Service · Mécanique à domicile en Haute-Savoie</title>
-<meta name="description" content="KRIS Auto Service, mécanique à domicile autour d'Ayse et de Bonneville (Haute-Savoie) : entretien, réparation et diagnostic, chez vous ou sur votre lieu de travail. Appel ou WhatsApp : 06 64 62 30 04.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Nakio">
 <meta property="og:title" content="KRIS Auto Service · Mécanique à domicile en Haute-Savoie">
-<meta property="og:description" content="Aperçu du site, préparé par Nakio. À regarder sur ordinateur ou sur téléphone.">
+<meta property="og:description" content="Aperçu du site, préparé par Nakio. À regarder sur téléphone ou sur ordinateur.">
 <meta property="og:url" content="https://nakio.fr/apercu/kris-auto-service/">
-<meta property="og:image" content="https://nakio.fr/apercu/kris-auto-service/assets/img/partage.jpg">
+<meta property="og:image" content="https://nakio.fr/apercu/kris-auto-service/assets/tournee/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aperçu du site de KRIS Auto Service : une voiture capot ouvert, et le titre « Le garage vient à vous ! »">
-<meta name="theme-color" content="#ffffff">
+<meta property="og:image:alt" content="Aperçu du site de KRIS Auto Service : une route de Haute-Savoie au matin, le logo de KRIS et le titre « Le garage vient à vous ! »">
+<title>KRIS Auto Service · Mécanique à domicile en Haute-Savoie</title>
+<meta name="description" content="Kris, mécanicien à domicile depuis plus de 14 ans : entretien, réparation et diagnostic chez vous ou sur votre lieu de travail, jusqu'à 50 km autour d'Ayse (74130).">
+<meta name="theme-color" content="#5b6f8c">
 <link rel="icon" type="image/png" href="assets/img/icone.png">
-<link rel="preload" href="assets/fonts/archivo-large-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/decors/voiture.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="assets/site/site.css">
+<link rel="preload" href="assets/fonts/archivo-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-etroit-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tournee/tournee.css">
 </head>
-<body>
+<body class="tournee">
 
-<header class="tete">
-  <a class="marque" href="index.html" aria-label="KRIS Auto Service, accueil"><img src="assets/img/logo-sombre.png" width="679" height="720" alt="KRIS Auto Service"></a>
-  <div class="tete__d">
-    <nav class="pages" aria-label="Pages du site"><a href="prestations.html">Prestations</a><a href="tarifs.html">Tarifs</a><a href="secteur.html">Secteur</a><a href="contact.html">Contact</a></nav>
-    <a class="btn btn--bleu tel" href="tel:+33664623004" aria-label="Appeler Kris au 06 64 62 30 04">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.200l1.600 4.200-2 1.400a12 12 0 0 0 6.600 6.600l1.400-2L20 15.800V19a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>
-      <span>06&nbsp;64&nbsp;62&nbsp;30&nbsp;04</span>
-    </a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i></button>
-  </div>
-</header>
+<!-- Ce qui reste à l'écran d'un moment à l'autre : l'en-tête et la journée (l'horloge et ses arrêts). -->
+<div class="cadre">
+  <header class="tete">
+    <a class="marque" href="./" aria-label="KRIS Auto Service, accueil"><img src="assets/img/logo-clair.png" width="679" height="720" alt="KRIS Auto Service"></a>
+    <nav class="tete__d" aria-label="Pages du site">
+      <a class="tete__lien" href="tarifs.html">Tarifs</a>
+      <a class="tete__lien" href="#contact" data-aller="4">Contact</a>
+      <a class="btn btn--blanc tete__tel" href="tel:+33664623004" aria-label="Appeler Kris au 06 64 62 30 04">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.2l1.6 4.2-2 1.4a12 12 0 0 0 6.6 6.6l1.4-2L20 15.8V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>
+        <span>06&nbsp;64&nbsp;62&nbsp;30&nbsp;04</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sommaire"><span>Menu</span><i aria-hidden="true"></i></button>
+    </nav>
+  </header>
 
-<div class="menu" id="menu" aria-hidden="true">
-  <div class="menu__tete">
-    <a class="marque" href="index.html" aria-label="KRIS Auto Service, accueil"><img src="assets/img/logo-sombre.png" width="679" height="720" alt="KRIS Auto Service"></a>
-    <button class="menu__fermer" id="menu-fermer" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <nav class="menu__pages" aria-label="Pages du site"><a href="index.html" aria-current="page">Accueil<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="prestations.html">Prestations<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="tarifs.html">Tarifs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="secteur.html">Secteur<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="contact.html">Contact<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
-  <div class="actions">
-    <a class="btn btn--bleu" href="tel:+33664623004"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.200l1.600 4.200-2 1.400a12 12 0 0 0 6.600 6.600l1.400-2L20 15.800V19a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg>06&nbsp;64&nbsp;62&nbsp;30&nbsp;04</a>
-    <a class="btn btn--trait" href="https://wa.me/33664623004">WhatsApp</a>
-  </div>
-  <div class="menu__pied">
-    <p class="petit">KRIS Auto Service&nbsp;· Mécanique à domicile&nbsp;· Ayse (74130). <a href="mentions-legales.html">Mentions légales</a>.</p>
-    <p class="petit">Aperçu réalisé par <a href="https://nakio.fr/" target="_blank" rel="noopener">Nakio</a>&nbsp;: une page privée, hors moteurs de recherche. La voiture est une illustration&nbsp;; la fourgonnette, le logo, les textes et les tarifs sont ceux de Kris.</p>
-  </div>
+  <nav class="jour" aria-label="La journée de Kris">
+    <p class="horloge" aria-hidden="true"><span class="horloge__h">08</span><span class="horloge__s">:</span><span class="horloge__m">00</span></p>
+    <div class="jour__piste">
+    <ol class="jour__ligne">
+      <li style="--t: 0"><a href="#route" data-aller="0" aria-current="step"><b>8 h</b><span>La route</span></a></li>
+      <li style="--t: .1429"><a href="#chez-vous" data-aller="1"><b>9 h 30</b><span>Chez vous</span></a></li>
+      <li style="--t: .2857"><a href="#travail" data-aller="2"><b>11 h</b><span>Au travail</span></a></li>
+      <li style="--t: .5714"><a href="#diagnostic" data-aller="3"><b>14 h</b><span>Le diagnostic</span></a></li>
+      <li style="--t: 1"><a href="#contact" data-aller="4"><b>18 h 30</b><span>Contact</span></a></li>
+    </ol>
+    <span class="jour__soleil" aria-hidden="true"></span>
+    </div>
+    <button class="jour__suite" type="button" aria-label="Moment suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </nav>
 </div>
 
-<main>
-<section class="tour" id="tour">
+<p class="sr" id="annonce" aria-live="polite"></p>
 
-  <div class="scene scene--tour" id="scene" data-etape="0" data-pose="intro" data-fg="0" data-carte="0" data-auto="1" data-rail="0" data-illus="a">
+<main class="ecrans">
 
-    <img class="cam" id="voiture" src="assets/decors/voiture.webp" width="3200" height="1800" decoding="async"
-         alt="Illustration : une voiture bleue, capot ouvert, la roue avant démontée et posée au sol, l'avant sur chandelle. Devant elle, un filtre à huile, un bidon d'huile, une caisse de clés et une valise de diagnostic.">
-    <img class="cam fg" id="fg-ombre" src="assets/decors/fourgonnette-ombre.webp" width="850" height="508" alt="" decoding="async">
-    <img class="cam fg" id="fg" src="assets/decors/fourgonnette.webp" width="1700" height="1016" decoding="async"
-         alt="La fourgonnette blanche de Kris, lettrée « Mécanique à domicile, KRIS Auto Service, entretien, diagnostic, vidange, frein, distribution, amortisseur, 06 64 62 30 04 ».">
-
-    <div class="voile" aria-hidden="true"><i class="v-b"></i><i class="v-g"></i><i class="v-d"></i><i class="v-h"></i></div>
-
-    <!-- Sur la voiture entière : cinq points, un par famille de prestations -->
-    <div class="reperes" id="reperes">
-      <button class="pt" type="button" data-x="590" data-y="440" data-vers="1"><i></i><span>Diagnostic</span></button>
-      <button class="pt" type="button" data-x="815" data-y="462" data-vers="2"><i></i><span>Batterie, bougies</span></button>
-      <button class="pt pt--droite" type="button" data-x="968" data-y="716" data-vers="3"><i></i><span>Freins</span></button>
-      <button class="pt pt--bas" type="button" data-x="469" data-y="946" data-vers="4"><i></i><span>Amortisseurs, pneus</span></button>
-      <button class="pt pt--bas" type="button" data-x="922" data-y="905" data-vers="5"><i></i><span>Révision</span></button>
-    </div>
-
+  <!-- 8 h : la route du matin -->
+  <section class="ecran ecran--route est-ici" id="route" data-heure="08:00" data-avance="0" data-haut="#adc9f0" data-bas="#5b5c65" aria-label="8 h, la route">
+    <picture class="decor">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/tournee/img/route-p.webp" width="1000" height="2000">
+      <img src="assets/tournee/img/route-l.webp" width="2048" height="1229" fetchpriority="high"
+           alt="Illustration : tôt le matin en Haute-Savoie, une route de campagne file vers un village et son clocher, dans la brume, au pied des montagnes.">
+    </picture>
     <div class="vu">
-      <p class="illus"><span class="illus__a">Illustration</span><span class="illus__b">Photo&nbsp;: sa fourgonnette</span><span class="illus__c">© OpenStreetMap</span></p>
-
-      <!-- 0&nbsp;· la voiture entière -->
-      <section class="txt txt--intro is-on" data-pose="intro" data-vue="200,8,1470,1060">
-        <div class="haut">
-          <p class="sur">Mécanique à domicile&nbsp;· Haute-Savoie</p>
-          <h1 class="titre">Le garage vient <em class="nb">à vous&#8239;!</em></h1>
-          <p class="chapo">Entretien, réparation et diagnostic, chez vous ou sur votre lieu de travail. <span class="plus">Kris est mécanicien depuis plus de 14&nbsp;ans.</span></p>
+      <div class="texte texte--bg">
+        <img class="texte__logo" src="assets/img/logo-clair.png" width="679" height="720" alt="">
+        <p class="sur">Mécanique à domicile · Haute-Savoie</p>
+        <h1 class="titre">Le garage vient à&nbsp;vous&nbsp;!</h1>
+        <p class="chapo">Kris est mécanicien depuis plus de 14&nbsp;ans. Il se déplace chez vous, jusqu'à 50&nbsp;km autour d'Ayse.</p>
+        <div class="actions">
+          <a class="btn btn--blanc" href="tel:+33664623004">Appeler Kris</a>
+          <a class="btn btn--verre" href="https://wa.me/33664623004">WhatsApp</a>
         </div>
-        <div class="bas">
-          <div class="actions">
-            <button class="btn btn--encre" type="button" data-suite>Faire le tour
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </button>
-            <a class="btn btn--trait" href="https://wa.me/33664623004">WhatsApp</a>
-          </div>
-          <p class="avis"><span aria-hidden="true">★★★★★</span> 5,0 sur 39 avis Google</p>
-        </div>
-      </section>
-
-      <!-- 1&nbsp;· sous le capot levé -->
-      <section class="txt txt--arret" data-pose="g" data-vue="206,14,790,650">
-        <div class="bloc">
-          <p class="sur">Diagnostic</p>
-          <h2 class="titre titre--2">Voyant allumé&nbsp;? Perte de puissance&nbsp;? Défaut moteur&nbsp;?</h2>
-          <p class="chapo">Lecture et analyse des codes défauts, contrôle des valeurs réelles, recherche de panne, avec du matériel professionnel.</p>
-          <ul class="prix">
-            <li><span>Diagnostic et recherche de panne</span><i></i><b>70&nbsp;€<small> / heure</small></b></li>
-            <li><span>Temps supplémentaire</span><i></i><b>70&nbsp;€<small> / heure</small></b></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 2&nbsp;· la batterie, dans le moteur -->
-      <section class="txt txt--arret" data-pose="d" data-vue="440,312,540,265">
-        <div class="bloc">
-          <p class="sur">Mécanique courante</p>
-          <h2 class="titre titre--2">Batterie, bougies, démarreur.</h2>
-          <ul class="prix">
-            <li><span>Batterie</span><i></i><b><small>à partir de</small> 60&nbsp;€</b></li>
-            <li><span>Bougies d'allumage (essence)</span><i></i><b><small>à partir de</small> 50&nbsp;€</b></li>
-            <li><span>Bougies de préchauffage (diesel)</span><i></i><b><small>à partir de</small> 70&nbsp;€</b></li>
-            <li><span>Démarreur ou alternateur</span><i></i><b><small>à partir de</small> 160&nbsp;€</b></li>
-          </ul>
-          <p class="petit">Main-d'œuvre, hors pièces.</p>
-        </div>
-      </section>
-
-      <!-- 3&nbsp;· le disque et l'étrier -->
-      <section class="txt txt--arret" data-pose="g" data-vue="790,480,330,370">
-        <div class="bloc">
-          <p class="sur">Freinage</p>
-          <h2 class="titre titre--2">Plaquettes, disques, purge.</h2>
-          <ul class="prix">
-            <li><span>Plaquettes avant</span><i></i><b><small>à partir de</small> 80&nbsp;€</b></li>
-            <li><span>Plaquettes arrière</span><i></i><b><small>à partir de</small> 90&nbsp;€</b></li>
-            <li><span>Disques + plaquettes avant</span><i></i><b><small>à partir de</small> 140&nbsp;€</b></li>
-            <li><span>Disques + plaquettes arrière</span><i></i><b><small>à partir de</small> 150&nbsp;€</b></li>
-            <li><span>Purge de freins</span><i></i><b>80&nbsp;€</b></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 4&nbsp;· le ressort, et la roue posée au sol -->
-      <section class="txt txt--arret" data-pose="d" data-vue="285,500,815,565">
-        <div class="bloc">
-          <p class="sur">Amortisseurs, pneus</p>
-          <h2 class="titre titre--2">Amortisseurs, montage des pneus.</h2>
-          <ul class="prix">
-            <li><span>Amortisseurs avant</span><i></i><b><small>à partir de</small> 270&nbsp;€</b></li>
-            <li><span>Amortisseurs arrière</span><i></i><b><small>à partir de</small> 130&nbsp;€</b></li>
-            <li><span>Pneumatiques</span><i></i><b><small>à partir de</small> 40&nbsp;€</b></li>
-          </ul>
-          <p class="petit">Pneumatiques&nbsp;: montage, équilibrage, permutation des 4&nbsp;roues, remplacement de valves. Amortisseurs&nbsp;: main-d'œuvre, hors pièces.</p>
-        </div>
-      </section>
-
-      <!-- 5&nbsp;· le filtre et le bidon d'huile -->
-      <section class="txt txt--arret" data-pose="g" data-vue="700,785,640,285">
-        <div class="bloc">
-          <p class="sur">Forfaits révision</p>
-          <h2 class="titre titre--2">La révision, sans bouger de chez vous.</h2>
-          <ul class="prix">
-            <li><span>Petite révision</span><i></i><b><small>à partir de</small> 130&nbsp;€</b></li>
-            <li><span>Révision intermédiaire</span><i></i><b><small>à partir de</small> 170&nbsp;€</b></li>
-            <li><span>Grande révision</span><i></i><b><small>à partir de</small> 220&nbsp;€</b></li>
-          </ul>
-          <p class="petit">Forfaits pièces (filtres, huile…) hors main-d'œuvre. Main-d'œuvre mécanique&nbsp;: 90&nbsp;€ TTC / heure. <a href="tarifs.html#revision">Ce que comprend chaque forfait</a></p>
-        </div>
-      </section>
-
-      <!-- 6&nbsp;· sa fourgonnette : le secteur, et comment le joindre -->
-      <section class="txt txt--fin" data-pose="g" data-fg data-vue="2185,395,1080,610">
-        <div class="bloc">
-          <p class="sur">Secteur</p>
-          <h2 class="titre titre--2">Kris se déplace <em class="nb">chez vous.</em></h2>
-          <p class="chapo">Dans un rayon de 50&nbsp;km autour d'Ayse (74130). <a class="nb" href="secteur.html">Voir la carte</a></p>
-          <ul class="prix">
-            <li><span>Déplacement, à partir de 20&nbsp;km</span><i></i><b>20&nbsp;€</b></li>
-            <li><span>À partir de 33&nbsp;km</span><i></i><b>25&nbsp;€</b></li>
-            <li><span>À partir de 45&nbsp;km</span><i></i><b>30&nbsp;€</b></li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn--bleu" href="tel:+33664623004">Appeler le 06&nbsp;64&nbsp;62&nbsp;30&nbsp;04</a>
-            <a class="btn btn--trait" href="https://wa.me/33664623004">WhatsApp</a>
-          </div>
-          <p class="petit gages">Assurance RC Pro&nbsp;· Devis gratuit et personnalisé&nbsp;· Facture et garantie pro. Tarifs TTC.</p>
-          <p class="petit pied">KRIS Auto Service&nbsp;· Mécanique à domicile&nbsp;· Ayse (74130). <a href="mentions-legales.html">Mentions légales</a>. Aperçu réalisé par <a href="https://nakio.fr/" target="_blank" rel="noopener">Nakio</a>&nbsp;: la voiture est une illustration, la fourgonnette, le logo, les textes et les tarifs sont ceux de Kris.</p>
-        </div>
-      </section>
-
-      <div class="rail" id="rail">
-        <div class="rail__traits" role="group" aria-label="Les arrêts du tour"></div>
-        <button class="rail__suite" type="button" data-suite aria-label="Arrêt suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
       </div>
+      <p class="illus">Illustration</p>
     </div>
-  </div>
+  </section>
 
-  <div class="crans" aria-hidden="true"><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div></div>
+  <!-- 9 h 30 : chez vous -->
+  <section class="ecran ecran--chez" id="chez-vous" data-heure="09:30" data-avance=".1429" data-haut="#e5e1e4" data-bas="#525157" aria-label="9 h 30, chez vous">
+    <picture class="decor">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/tournee/img/chez-vous-p.webp" width="1000" height="2000">
+      <img src="assets/tournee/img/chez-vous-l.webp" width="2048" height="1229" loading="lazy"
+           alt="Illustration : devant un chalet savoyard au soleil du matin, une voiture grise capot levé, une caisse à outils rouge posée à côté.">
+    </picture>
+    <div class="vu">
+      <div class="texte texte--bd">
+        <p class="sur">Chez vous</p>
+        <h2 class="titre">Il arrive avec ses outils et ses pièces.</h2>
+        <blockquote class="dit"><p>«&nbsp;Restez tranquillement au chaud chez vous pendant que je m'occupe de votre véhicule&nbsp;!&nbsp;»</p></blockquote>
+        <p class="petit">Des pièces de ses fournisseurs professionnels, pour la qualité et la traçabilité.</p>
+      </div>
+      <p class="illus">Illustration</p>
+    </div>
+  </section>
 
-</section>
+  <!-- 11 h : au travail -->
+  <section class="ecran ecran--travail" id="travail" data-heure="11:00" data-avance=".2857" data-haut="#8cb6f5" data-bas="#989597" aria-label="11 h, au travail">
+    <picture class="decor">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/tournee/img/travail-p.webp" width="1000" height="2000">
+      <img src="assets/tournee/img/travail-l.webp" width="2048" height="1229" loading="lazy"
+           alt="Illustration : sur le parking d'une entreprise, au pied des montagnes, une voiture sur chandelle, roue déposée, avec un cric et une caisse à outils sur un tapis.">
+    </picture>
+    <div class="vu">
+      <div class="texte texte--hg">
+        <p class="sur">Au travail</p>
+        <h2 class="titre">Ou sur votre lieu de travail.</h2>
+        <p class="chapo">«&nbsp;Gagnez du temps, on s'occupe de votre véhicule&nbsp;!&nbsp;»</p>
+        <p class="petit">Dans une cour, un garage, un parking privé&nbsp;: jamais sur la voie publique.</p>
+      </div>
+      <p class="illus">Illustration</p>
+    </div>
+  </section>
+
+  <!-- 14 h : le diagnostic -->
+  <section class="ecran ecran--diag" id="diagnostic" data-heure="14:00" data-avance=".5714" data-haut="#534037" data-bas="#9a807c" aria-label="14 h, le diagnostic">
+    <picture class="decor">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/tournee/img/diagnostic-p.webp" width="1000" height="2000">
+      <img src="assets/tournee/img/diagnostic-l.webp" width="2048" height="1229" loading="lazy"
+           alt="Illustration : capot ouvert dans une cour de ferme, une valise de diagnostic posée sur l'aile, une caisse à outils rouge devant la voiture.">
+    </picture>
+    <div class="vu">
+      <div class="texte texte--hc">
+        <p class="sur">Le diagnostic</p>
+        <h2 class="titre">Pas de boule de cristal.</h2>
+        <blockquote class="dit"><p>«&nbsp;Mon travail, ce n'est pas de changer des pièces au hasard. C'est de contrôler, diagnostiquer, tester et vous expliquer ce que je constate.&nbsp;»</p></blockquote>
+        <p class="petit">Un devis avant d'intervenir. Vous restez libre de décider.</p>
+        <p class="prix-lien"><span>Diagnostic&nbsp;: 70&nbsp;€ / heure</span><a href="tarifs.html">Tous les tarifs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <p class="illus">Illustration</p>
+    </div>
+  </section>
+
+  <!-- 18 h 30 : fin de journée, le contact -->
+  <section class="ecran ecran--soir" id="contact" data-heure="18:30" data-avance="1" data-haut="#376dc3" data-bas="#3f4454" aria-label="18 h 30, contact">
+    <picture class="decor">
+      <source media="(max-aspect-ratio: 9/10)" srcset="assets/tournee/img/soir-p.webp" width="1000" height="2000">
+      <img src="assets/tournee/img/soir-l.webp" width="2048" height="1229" loading="lazy"
+           alt="Illustration : à la tombée de la nuit, devant un chalet aux fenêtres éclairées, la voiture est réparée, capot fermé, la caisse à outils rangée.">
+    </picture>
+    <div class="vu">
+      <div class="texte texte--contact">
+        <p class="sur">Fin de journée</p>
+        <h2 class="titre">Et demain, chez&nbsp;vous&nbsp;?</h2>
+        <p class="appel"><span>Appel ou WhatsApp</span><a href="tel:+33664623004">06&nbsp;64&nbsp;62&nbsp;30&nbsp;04</a></p>
+        <div class="actions">
+          <a class="btn btn--blanc" href="contact.html">Demander un passage</a>
+          <a class="btn btn--verre" href="https://wa.me/33664623004">WhatsApp</a>
+        </div>
+        <ul class="infos">
+          <li>Du lundi au vendredi, 8&nbsp;h – 18&nbsp;h&nbsp;30</li>
+          <li>Ayse (74130), jusqu'à 50&nbsp;km</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=KRIS+Auto+Service+Ayse" target="_blank" rel="noopener"><span class="etoiles" aria-hidden="true">★★★★★</span> 5,0 sur 39 avis Google</a></li>
+        </ul>
+        <p class="pied">
+          <a href="mailto:krisautoservice74@gmail.com">E-mail</a>
+          <a href="https://www.facebook.com/profile.php?id=61578444204015" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/krisautoservice74/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/kris-auto-service-1bb448407" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+        </p>
+        <p class="credit">Aperçu réalisé par <a href="https://nakio.fr/" target="_blank" rel="noopener">Nakio</a>. Les scènes sont des illustrations&nbsp;; le logo, les textes et les tarifs sont ceux de Kris.</p>
+      </div>
+      <p class="illus">Illustration</p>
+    </div>
+  </section>
 </main>
 
-<script src="assets/site/commun.js"></script>
-<script src="assets/site/tour.js"></script>
+<!-- Le menu (téléphone) : la journée, puis le reste -->
+<div class="sommaire" id="sommaire" hidden>
+  <div class="sommaire__tete">
+    <img src="assets/img/logo-clair.png" width="679" height="720" alt="KRIS Auto Service">
+    <button class="sommaire__fermer" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <ol class="sommaire__jour">
+    <li><a href="#route" data-aller="0"><b>8 h</b>La route</a></li>
+    <li><a href="#chez-vous" data-aller="1"><b>9 h 30</b>Chez vous</a></li>
+    <li><a href="#travail" data-aller="2"><b>11 h</b>Au travail</a></li>
+    <li><a href="#diagnostic" data-aller="3"><b>14 h</b>Le diagnostic</a></li>
+    <li><a href="#contact" data-aller="4"><b>18 h 30</b>Contact</a></li>
+  </ol>
+  <p class="sommaire__pages"><a href="contact.html">Demander un passage<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  <p class="sommaire__pages"><a href="tarifs.html">Tarifs et prestations<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  <div class="actions">
+    <a class="btn btn--blanc" href="tel:+33664623004">06&nbsp;64&nbsp;62&nbsp;30&nbsp;04</a>
+    <a class="btn btn--verre" href="https://wa.me/33664623004">WhatsApp</a>
+  </div>
+  <p class="credit"><a href="mentions-legales.html">Mentions légales</a> · Aperçu réalisé par <a href="https://nakio.fr/" target="_blank" rel="noopener">Nakio</a></p>
+</div>
+
+<script src="assets/tournee/tournee.js"></script>
 </body>
 </html>
