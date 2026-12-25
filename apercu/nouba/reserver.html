@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Réserver une table · Nouba, Villeurbanne</title>
+<meta name="description" content="Réservez une table chez Nouba, restaurant tunisien à Villeurbanne : par téléphone au 07 45 41 20 22 ou en ligne.">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/polices/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css?v=251930">
+<link rel="stylesheet" href="assets/css/site.css?v=251930">
+</head>
+<body class="page-reserver">
+<header class="barre" id="barre">
+  <div class="barre__in">
+    <a class="barre__logo" href="index.html" aria-label="Nouba, accueil"><img src="assets/img/logo-rond.png" alt="" width="42" height="42"></a>
+    <nav class="barre__liens" aria-label="Pages"><a href="carte.html">La carte</a><a href="index.html#lablabi">Le lablabi</a><a href="maison.html">La maison</a><a href="index.html#avis">Avis</a><a href="index.html#infos">Horaires et accès</a></nav>
+    <div class="barre__actions">
+      <a class="bouton bouton--bleu bouton--petit" href="reserver.html">Réserver</a>
+      <a class="bouton bouton--rouge bouton--petit" href="https://nouba-restaurant.com/order?type=pickup" data-commande>Commander</a>
+      <button class="bouton-menu" type="button" data-menu-ouvrir aria-label="Ouvrir le menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" class="reserver mur">
+  <div class="cadre">
+    <div>
+      <p class="surtitre">Réserver</p>
+      <h1 class="titre-1">Une table chez Nouba</h1>
+      <p>Le plus simple est d'appeler le restaurant pendant les heures d'ouverture.</p>
+      <a class="appel" href="tel:+33745412022"><span class="appel__icone"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h3.2l1.8 4.6-2.3 1.4a11 11 0 0 0 5.8 5.8l1.4-2.3 4.6 1.8V18a2.5 2.5 0 0 1-2.5 2.5A15 15 0 0 1 3.5 6 2.5 2.5 0 0 1 6 3.5z"/></svg></span><span><strong>07 45 41 20 22</strong><span>Appeler Nouba</span></span></a>
+      <p class="statut" data-statut>Horaires</p>
+      <p class="petit-gris" style="margin-top:18px">Du mardi au jeudi de 11 h 30 à 15 h et de 18 h à minuit. Le vendredi et le samedi de 11 h 30 à 1 h du matin. Le dimanche de 15 h à minuit. Fermé le lundi.</p>
+      <p class="petit-gris">162 cours Tolstoï, 69100 Villeurbanne · <a href="index.html#infos">Plan et itinéraire</a></p>
+    </div>
+
+    <form class="formulaire" id="formulaire" novalidate>
+      <div id="corps">
+        <h2>Demande en ligne</h2>
+        <p>Choisissez le jour, l'heure et le nombre de couverts.</p>
+        <div class="champs-2">
+          <div class="champ"><label for="jour">Jour</label><input type="date" id="jour" name="jour" required></div>
+          <div class="champ"><label for="heure">Heure</label><select id="heure" name="heure" required></select></div>
+        </div>
+        <p class="aide-champ" id="aide-jour" aria-live="polite"></p>
+        <fieldset class="champ">
+          <legend>Couverts</legend>
+          <div class="couverts"><button type="button" id="moins" aria-label="Une personne de moins">−</button><output id="nb" aria-live="polite">2</output><button type="button" id="plus" aria-label="Une personne de plus">+</button></div>
+        </fieldset>
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="champ"><label for="msg">Un mot pour le restaurant (facultatif)</label><textarea id="msg" name="msg" rows="3"></textarea></div>
+        <p class="aide-champ" id="aide-envoi" aria-live="polite"></p>
+        <button class="bouton bouton--rouge" type="submit">Envoyer la demande</button>
+        <p class="note-apercu" style="margin-top:12px">Aperçu : ce formulaire ne transmet rien pour l'instant. Sur le site en ligne, la demande arrivera directement chez Nouba.</p>
+      </div>
+      <div class="confirmation" id="confirmation" aria-live="polite">
+        <div class="confirmation__rond"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Demande prête</h2>
+        <p id="recap"></p>
+        <p class="note-apercu">Aperçu : rien n'a été envoyé. Sur le site en ligne, Nouba recevrait cette demande et vous rappellerait pour confirmer.</p>
+        <button class="bouton bouton--ligne" type="button" id="modifier">Modifier</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="clous"></div>
+  <div class="pied__in">
+    <div class="pied__marque">
+      <img src="assets/img/logo-560.png" alt="Nouba" width="150" height="108" loading="lazy">
+      <p>Restaurant tunisien<br>162 cours Tolstoï, 69100 Villeurbanne</p>
+      <p><a class="pied__tel" href="tel:+33745412022">07 45 41 20 22</a></p>
+    </div>
+    <div>
+      <h3>Commander</h3>
+      <ul><li><a href="https://nouba-restaurant.com/order?type=delivery">En livraison</a></li><li><a href="https://nouba-restaurant.com/order?type=pickup">À emporter</a></li><li><a href="reserver.html">Réserver une table</a></li></ul>
+    </div>
+    <div>
+      <h3>Le site</h3>
+      <ul><li><a href="carte.html">La carte</a></li><li><a href="maison.html">La maison</a></li><li><a href="index.html#avis">Les avis</a></li><li><a href="index.html#infos">Horaires et accès</a></li></ul>
+    </div>
+    <div>
+      <h3>Suivre Nouba</h3>
+      <ul><li><a href="https://www.instagram.com/nouba_restaurant/">Instagram</a></li><li><a href="https://www.tiktok.com/@resto.nouba.lyon">TikTok</a></li></ul>
+    </div>
+  </div>
+  <div class="pied__bas"><span>Nouba, restaurant tunisien à Villeurbanne</span><span>Aperçu réalisé par Nakio</span></div>
+</footer>
+<div class="fenetre menu-plein" aria-hidden="true" data-defile role="dialog" aria-label="Menu">
+  <div class="menu-plein__haut"><img src="assets/img/logo-560.png" alt="Nouba" width="112" height="80"><button class="bouton bouton--chaux bouton--petit" type="button" data-fermer>Fermer</button></div>
+  <ul class="menu-plein__liste">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="carte.html">La carte</a></li>
+    <li><a href="index.html#lablabi">Le lablabi</a></li>
+    <li><a href="maison.html">La maison</a></li>
+    <li><a href="index.html#avis">Les avis</a></li>
+    <li><a href="reserver.html">Réserver une table</a></li>
+    <li><a href="index.html#infos">Horaires et accès</a></li>
+  </ul>
+  <div class="menu-plein__bas">
+    <a class="bouton bouton--rouge" href="https://nouba-restaurant.com/order?type=pickup" data-commande>Commander</a>
+    <p class="menu-plein__tel">Téléphone : <a href="tel:+33745412022">07 45 41 20 22</a></p>
+  </div>
+</div>
+<div class="fenetre commande" aria-hidden="true" role="dialog" aria-label="Commander">
+  <div class="commande__carte">
+    <p class="commande__titre">Commander</p>
+    <p class="commande__note">Vous passez sur la page de commande en ligne de Nouba.</p>
+    <button class="bouton bouton--ligne bouton--petit commande__fermer" type="button" data-fermer>Fermer</button>
+    <a class="choix" href="https://nouba-restaurant.com/order?type=delivery">
+      <span class="choix__icone"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M8.6 17h6.8M15 7h3l2.4 7.4M4 13.5h7.5l2-6.5H9.5"/></svg></span>
+      <span class="choix__txt"><strong>En livraison</strong><span>Livré chez vous</span></span>
+    </a>
+    <a class="choix choix--rouge" href="https://nouba-restaurant.com/order?type=pickup">
+      <span class="choix__icone"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1.2 11.5H6.7z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
+      <span class="choix__txt"><strong>À emporter</strong><span>Click &amp; collect, à retirer au 162 cours Tolstoï</span></span>
+    </a>
+    <p class="commande__sur-place">Pour manger sur place, <a href="reserver.html">réservez une table</a> ou passez directement.</p>
+  </div>
+</div>
+<script src="assets/js/site.js?v=251930"></script>
+<script>
+(function () {
+  var jour = document.getElementById("jour"), heure = document.getElementById("heure"), aide = document.getElementById("aide-jour");
+  var nb = document.getElementById("nb"), n = 2, H = window.Horaires;
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function creneaux(date) {
+    var j = date.getDay(), liste = [], maintenant = new Date();
+    var aujourdhui = iso(date) === iso(maintenant), mn = maintenant.getHours() * 60 + maintenant.getMinutes();
+    H.PLAGES[j].forEach(function (p) {
+      for (var m = p[0]; m <= p[1] - 60; m += 30) if (!aujourdhui || m > mn + 30) liste.push(m);
+    });
+    return liste;
+  }
+  function remplir() {
+    heure.innerHTML = ""; aide.textContent = "";
+    if (!jour.value) return;
+    var d = new Date(jour.value + "T12:00:00"), liste = creneaux(d);
+    if (!H.PLAGES[d.getDay()].length) { aide.textContent = "Nouba est fermé le lundi. Choisissez un autre jour."; heure.disabled = true; return; }
+    if (!liste.length) { aide.textContent = "Plus de créneau ce jour-là. Choisissez un autre jour."; heure.disabled = true; return; }
+    heure.disabled = false;
+    liste.forEach(function (m) {
+      var o = document.createElement("option"); o.value = m; o.textContent = H.heure(m) === "minuit" ? "minuit" : H.heure(m); heure.appendChild(o);
+    });
+    var soir = liste.filter(function (m) { return m >= 1170; })[0];
+    if (soir != null) heure.value = soir;
+  }
+  // premier jour avec un créneau
+  var d = new Date(); jour.min = iso(d);
+  for (var i = 0; i < 8 && !creneaux(d).length; i++) d.setDate(d.getDate() + 1);
+  jour.value = iso(d);
+  remplir();
+  jour.addEventListener("change", remplir);
+  function maj() { nb.textContent = n + (n > 1 ? " personnes" : " personne"); }
+  document.getElementById("moins").addEventListener("click", function () { if (n > 1) { n--; maj(); } });
+  document.getElementById("plus").addEventListener("click", function () { if (n < 20) { n++; maj(); } });
+  maj();
+
+  var form = document.getElementById("formulaire"), corps = document.getElementById("corps"), conf = document.getElementById("confirmation");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nom = form.nom.value.trim(), tel = form.tel.value.trim(), manque = [];
+    if (!jour.value || heure.disabled || !heure.value) manque.push("un jour et une heure");
+    if (!nom) manque.push("votre nom");
+    if (tel.replace(/\D/g, "").length < 9) manque.push("un numéro de téléphone");
+    var aideEnvoi = document.getElementById("aide-envoi");
+    if (manque.length) { aideEnvoi.textContent = "Il manque " + manque.join(", ") + "."; return; }
+    aideEnvoi.textContent = "";
+    var date = new Date(jour.value + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    document.getElementById("recap").textContent = "Une table pour " + nb.textContent + ", " + date + " à " + H.heure(+heure.value) + ", au nom de " + nom + ".";
+    corps.style.display = "none"; conf.classList.add("visible");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("modifier").addEventListener("click", function () { conf.classList.remove("visible"); corps.style.display = ""; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Nouba · l'ouverture de l'accueil : la porte s'ouvre, la caméra fait le tour de la table, puis le lablabi.
+   Trois dispositions posées en JS sur .intro : mode-portrait (téléphone), mode-paysage, mode-large (ordinateur). */
+.intro { position: relative; height: var(--h); min-height: 520px; overflow: hidden; background: #f3eee3 url(../img/chaux.jpg); }
+.intro.mode-paysage { min-height: 0; }
+
+/* La rue : le mur, l'enseigne, la porte. Elle grossit et s'efface quand on entre. */
+.rue { position: absolute; inset: 0; transform-origin: 50% 60%; transition: transform 1.25s cubic-bezier(.7,.02,.25,1), opacity .6s ease .7s; }
+.enseigne { position: absolute; left: 50%; transform: translateX(-50%); width: var(--ew); }
+.porte { position: absolute; left: 50%; transform: translateX(-50%); width: calc(var(--pw) + 2 * var(--cadre)); }
+.encadrement { position: relative; padding: var(--cadre) var(--cadre) 0; background: #e3d3b8;
+  border-radius: calc(var(--pw) / 2 + var(--cadre)) calc(var(--pw) / 2 + var(--cadre)) 0 0;
+  box-shadow: inset 0 0 0 2px #cdb995, inset 0 0 0 6px #e3d3b8, inset 0 0 0 7.5px #cdb995, 0 18px 40px -18px rgba(60,40,20,.35); }
+.baie { position: relative; width: var(--pw); height: var(--ph); perspective: 1100px; perspective-origin: 50% 55%;
+  border-radius: calc(var(--pw) / 2) calc(var(--pw) / 2) 0 0; overflow: hidden; background: #2a1a10; }
+.baie__dedans { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.12); transition: transform 1.6s ease; }
+.baie__lueur { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 60%, rgba(255,196,120,0), rgba(40,20,8,.55)); }
+.battant { position: absolute; top: 0; width: 50%; height: 100%; transition: transform 1.35s cubic-bezier(.6,.04,.2,1); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.battant svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.battant--g { left: 0; transform-origin: 0 50%; border-top-left-radius: calc(var(--pw) / 2) calc(var(--pw) / 2); overflow: hidden; }
+.battant--d { right: 0; transform-origin: 100% 50%; border-top-right-radius: calc(var(--pw) / 2) calc(var(--pw) / 2); overflow: hidden; }
+.ouverte .battant--g { transform: rotateY(78deg); }
+.ouverte .battant--d { transform: rotateY(-78deg); }
+.ouverte .baie__dedans { transform: scale(1); }
+.seuil { height: 12px; margin: 0 calc(-1 * var(--cadre) - 10px); background: linear-gradient(#d9c7a8, #c8b28c); border-radius: 3px; box-shadow: 0 8px 18px -8px rgba(60,40,20,.5); }
+.lumiere-sol { position: absolute; left: 50%; width: calc(var(--pw) * 2.2); height: calc(var(--pw) * .9); transform: translateX(-50%) scaleY(.35);
+  background: radial-gradient(closest-side, rgba(255,190,110,.55), rgba(255,190,110,0)); opacity: 0; transition: opacity 1.2s ease .3s; pointer-events: none; }
+.ouverte .lumiere-sol { opacity: 1; }
+.plaque { position: absolute; width: 38px; height: 38px; border-radius: 4px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  display: grid; place-items: center; font-family: var(--titre); font-weight: 600; font-size: 15px; color: var(--bleu); border: 1.5px solid var(--bleu);
+  background-image: radial-gradient(circle at 0 0, var(--bleu) 6px, transparent 6.5px), radial-gradient(circle at 100% 0, var(--bleu) 6px, transparent 6.5px),
+    radial-gradient(circle at 0 100%, var(--bleu) 6px, transparent 6.5px), radial-gradient(circle at 100% 100%, var(--bleu) 6px, transparent 6.5px); }
+.dedans .rue { transform: scale(4.2); opacity: 0; }
+
+/* Dedans : la photo de la table, cadrée par la caméra */
+.intro__photo { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .9s ease .35s; background: #e9dfcf; }
+.intro__photo img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; will-change: transform; transition: transform 1.15s cubic-bezier(.65,.02,.2,1); }
+.dedans .intro__photo { opacity: 1; }
+.plein--lablabi { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; background: #3b2a1f; pointer-events: none; }
+.plein--lablabi img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.lablabi-visible .plein--lablabi { opacity: 1; }
+.mode-large .plein--lablabi img { position: absolute; right: 0; top: 0; width: 62%; object-fit: cover; object-position: 50% 40%; }
+.mode-paysage .plein--lablabi img { object-fit: contain; object-position: 18% 50%; }
+.intro__voile { position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  background: linear-gradient(rgba(13,33,53,.45), rgba(13,33,53,0)); }
+.dedans .intro__voile { opacity: 1; }
+
+/* En-tête : foncé sur le mur, clair dedans */
+.intro .entete__liens { color: var(--encre); transition: color .4s; }
+.intro.dedans .entete__liens { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.intro:not(.dedans) .bouton-menu { box-shadow: inset 0 0 0 1.5px rgba(28,26,23,.35); }
+
+/* Textes de la porte, posés sur le mur */
+.porte-texte { position: absolute; z-index: 12; left: 0; right: 0; bottom: 16px; padding: 0 24px; text-align: center; color: var(--encre);
+  opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+.porte-texte.actif { opacity: 1; transform: none; transition-delay: .45s; pointer-events: auto; }
+.porte-texte__lieu { font-size: 14px; font-weight: 700; letter-spacing: .03em; color: var(--bleu-fonce); margin: 0 0 6px; }
+.porte-texte__aide { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 0; color: var(--gris); }
+.porte-texte__phrase { font-family: var(--titre); font-size: 17px; line-height: 1.35; margin: 0 auto; max-width: 30ch; }
+.passer { background: none; border: 0; padding: 8px 2px; font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: inherit; }
+
+/* La bande bleue : un bord d'assiette émaillée */
+.bande { position: absolute; z-index: 10; left: 10px; right: 10px; bottom: 10px; color: #fff; background: var(--bleu); border-radius: 26px;
+  padding: 22px 22px 20px; min-height: 282px; box-shadow: 0 12px 40px rgba(13,33,53,.28);
+  opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+.bande::before { content: ""; position: absolute; inset: 6px; border-radius: 21px; border: 1.5px solid rgba(255,255,255,.55); pointer-events: none; }
+.dedans .bande { opacity: 1; transform: none; transition-delay: .55s; pointer-events: auto; }
+.bloc { position: absolute; left: 22px; right: 22px; top: 22px; bottom: 20px; display: flex; flex-direction: column;
+  opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+.bloc.actif { opacity: 1; transform: none; transition-delay: .35s; pointer-events: auto; }
+.bloc__compte { padding-right: 82px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin: 0 0 10px; }
+.bloc__nom { font-family: var(--titre); font-weight: 600; font-size: 29px; line-height: 1.1; margin: 0 0 8px; }
+.bloc__desc { margin: 0 0 auto; font-size: 15px; opacity: .92; max-width: 32ch; }
+.bloc__phrase { font-family: var(--titre); font-size: 19px; line-height: 1.32; margin: 0 0 8px; max-width: 28ch; }
+.bloc__petit { font-size: 13px; opacity: .86; margin: 0 0 auto; }
+.bloc__prix { align-self: flex-start; margin-top: 14px; background: var(--chaux); color: var(--bleu-fonce); border-radius: 999px;
+  padding: 7px 14px; font-family: var(--titre); font-weight: 600; font-size: 19px; }
+.bloc__citation { font-family: var(--titre); font-style: italic; font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
+.bloc__auteur { font-size: 13px; opacity: .86; margin: 0 0 auto; }
+.bloc__boutons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.bloc .passer { position: absolute; right: 0; bottom: 4px; color: #fff; opacity: .85; }
+.points { position: absolute; z-index: 11; right: 24px; top: 25px; display: flex; gap: 6px; }
+.points span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.4); transition: background-color .3s, transform .3s; }
+.points span.actif { background: #fff; transform: scale(1.25); }
+
+/* Paysage (téléphone couché) : la bande à droite, la porte au milieu */
+.mode-paysage .bande { left: auto; right: 10px; top: 62px; bottom: 10px; width: min(48%, 420px); min-height: 0; }
+.mode-paysage .porte-texte { left: 4vw; right: auto; width: 26vw; bottom: auto; top: 50%; transform: translateY(-40%); text-align: left; padding: 0; }
+.mode-paysage .porte-texte.actif { transform: translateY(-50%); }
+.mode-paysage .porte-texte__aide { justify-content: flex-start; flex-wrap: wrap; gap: 4px 14px; }
+.mode-paysage .porte-texte__phrase { font-size: 16px; }
+
+/* Ordinateur */
+.mode-large .bande { left: 36px; right: auto; top: auto; bottom: 36px; width: 420px; height: 410px; min-height: 0; padding: 34px;
+  transition: opacity .5s ease, left .9s cubic-bezier(.65,.02,.2,1), transform .9s cubic-bezier(.65,.02,.2,1); }
+.mode-large.dedans .bande.droite { left: calc(100% - 36px); transform: translateX(-100%); }
+.mode-large .bloc { left: 34px; right: 34px; top: 34px; bottom: 34px; }
+.mode-large .bloc__phrase { font-size: 24px; }
+.mode-large .bloc__nom { font-size: 38px; }
+.mode-large .bloc__desc { font-size: 16px; }
+.mode-large .bloc__citation { font-size: 22px; }
+.mode-large .points { right: 34px; top: 38px; }
+.mode-large .porte-texte { left: 6vw; right: auto; width: 330px; bottom: auto; top: 50%; transform: translateY(-40%); text-align: left; padding: 0; }
+.mode-large .porte-texte.actif { transform: translateY(-50%); }
+.mode-large .porte-texte__lieu { font-family: var(--titre); font-weight: 600; font-size: 22px; letter-spacing: 0; line-height: 1.25; margin-bottom: 14px; }
+.mode-large .porte-texte__aide { justify-content: flex-start; }
+.mode-large .porte-texte__phrase { font-size: 27px; max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rue, .battant, .intro__photo, .intro__photo img, .bande, .bloc, .porte-texte, .plein--lablabi { transition-duration: .01s !important; transition-delay: 0s !important; }
+}

@@ -1,0 +1,104 @@
+/* Nouba · aperçu Nakio · base commune */
+@font-face { font-family: "Fraunces"; src: url("../polices/fraunces-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../polices/fraunces-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../polices/fraunces-400-italique.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../polices/manrope-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../polices/manrope-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../polices/manrope-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bleu: #1e70b4;
+  --bleu-fonce: #134f83;
+  --nuit: #0d2135;
+  --chaux: #f5f0e6;
+  --chaux-2: #ece4d5;
+  --encre: #1c1a17;
+  --gris: #6a645b;
+  --fez: #8e1430;
+  --piment: #c3332a;
+  --vert: #6f9a33;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Manrope", system-ui, sans-serif;
+  /* hauteur visible (Safari, barres sorties) : mesurée en JS, forcée en test */
+  --ecran-court: 100svh;
+  --h: var(--ecran-court);
+  --vh: calc(var(--h) / 100);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; overscroll-behavior: none; }
+body {
+  background: var(--chaux);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+@media (hover: none) and (pointer: coarse) {
+  html.intro-en-cours, html.intro-en-cours body, html.menu-actif, html.menu-actif body { overflow: hidden; }
+}
+
+.sonde { position: absolute; top: 0; left: -9999px; width: 1px; height: var(--ecran-court); pointer-events: none; visibility: hidden; }
+
+/* Boutons */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0;
+  font-family: var(--texte); font-weight: 700; font-size: 15px; letter-spacing: .01em;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.bouton:active { transform: scale(.97); }
+.bouton--rouge { background: var(--piment); color: #fff; }
+.bouton--rouge:hover { background: #a92820; }
+.bouton--bleu { background: var(--bleu); color: #fff; }
+.bouton--bleu:hover { background: var(--bleu-fonce); }
+.bouton--chaux { background: var(--chaux); color: var(--encre); }
+.bouton--ligne { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+.bouton--petit { min-height: 38px; padding: 0 15px; font-size: 14px; }
+
+/* En-tête posé sur la scène */
+.entete {
+  position: absolute; z-index: 30; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+}
+.entete__rond { width: 46px; height: 46px; flex: none; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.entete__liens { display: none; gap: 26px; font-weight: 600; font-size: 15px; }
+.entete__liens a { text-decoration: none; }
+.entete__liens a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.entete__actions { display: flex; gap: 8px; align-items: center; }
+.bouton-menu { min-height: 38px; padding: 0 15px; border-radius: 999px; border: 0; background: rgba(245,240,230,.94); color: var(--encre); font-weight: 700; font-size: 14px; cursor: pointer; }
+
+@media (min-width: 980px) and (min-height: 560px) {
+  .entete { padding: 22px 36px; }
+  .entete__liens { display: flex; }
+  .bouton-menu { display: none; }
+  .entete__rond { width: 56px; height: 56px; }
+}
+
+/* Indication de défilement */
+.indice { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .02em; opacity: .85; }
+.indice__trait { width: 1.5px; height: 22px; background: currentColor; transform-origin: top; animation: indice 1.8s ease-in-out infinite; }
+@keyframes indice { 0% { transform: scaleY(.2); opacity: .2 } 50% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(.2) translateY(22px); opacity: 0 } }
+
+/* Suite de page (aperçu de ce qui vient après l'ouverture) */
+.suite { padding: 56px 20px 80px; }
+.suite__inner { max-width: 1080px; margin: 0 auto; }
+.surtitre { font-family: var(--titre); font-style: italic; font-size: 18px; color: var(--piment); margin: 0 0 6px; }
+.titre-2 { font-family: var(--titre); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+@media (min-width: 760px) { .titre-2 { font-size: 40px; } }
+
+.badge-ebauche {
+  position: fixed; z-index: 90; left: 50%; transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px 12px; border-radius: 999px;
+  background: rgba(13,33,53,.82); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  pointer-events: none;
+}
+@media (hover: none) and (pointer: coarse) { .badge-ebauche { display: none; } }
