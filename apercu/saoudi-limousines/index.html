@@ -30,7 +30,20 @@
 <link rel="apple-touch-icon" href="assets/img/icone-180.png">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/ecrans.css">
+<link rel="stylesheet" href="assets/css/communs.css">
+<link rel="stylesheet" href="assets/css/ouverture.css">
+<link rel="stylesheet" href="assets/css/accueil.css">
+<link rel="stylesheet" href="assets/css/trajet.css">
+<link rel="stylesheet" href="assets/css/vehicule.css">
+<link rel="stylesheet" href="assets/css/prix.css">
+<link rel="stylesheet" href="assets/css/confirmation.css">
+<link rel="stylesheet" href="assets/css/suivi.css">
+<link rel="stylesheet" href="assets/css/recu.css">
+<link rel="stylesheet" href="assets/css/chauffeur.css">
+<link rel="stylesheet" href="assets/css/feuilles.css">
+<link rel="stylesheet" href="assets/css/adaptations.css">
 </head>
 <body>
 
@@ -448,8 +461,40 @@
   </div>
 </div>
 
-<script src="assets/js/plan.js"></script>
-<script src="assets/js/vehicules.js"></script>
+<!-- Les outils partagés et l'espace de noms « SL » -->
+<script src="assets/js/outils.js"></script>
+<!-- Le modèle : les données, l'état, les calculs -->
+<script src="assets/js/modele/catalogue.js"></script>
+<script src="assets/js/modele/plan-donnees.js"></script>
+<script src="assets/js/modele/plan.js"></script>
+<script src="assets/js/modele/reservation.js"></script>
+<script src="assets/js/modele/adresses.js"></script>
+<script src="assets/js/modele/chauffeur.js"></script>
+<!-- Les vues : ce que chaque écran montre -->
+<script src="assets/js/vue/dom.js"></script>
+<script src="assets/js/vue/format.js"></script>
+<script src="assets/js/vue/carte.js"></script>
+<script src="assets/js/vue/silhouettes.js"></script>
+<script src="assets/js/vue/ecrans.js"></script>
+<script src="assets/js/vue/ouverture.js"></script>
+<script src="assets/js/vue/accueil.js"></script>
+<script src="assets/js/vue/trajet.js"></script>
+<script src="assets/js/vue/choix.js"></script>
+<script src="assets/js/vue/vehicule.js"></script>
+<script src="assets/js/vue/prix.js"></script>
+<script src="assets/js/vue/confirmation.js"></script>
+<script src="assets/js/vue/suivi.js"></script>
+<script src="assets/js/vue/recu.js"></script>
+<script src="assets/js/vue/chauffeur.js"></script>
+<script src="assets/js/vue/menu.js"></script>
+<!-- Les contrôleurs : les gestes, la navigation -->
+<script src="assets/js/controleur/navigation.js"></script>
+<script src="assets/js/controleur/reservation.js"></script>
+<script src="assets/js/controleur/recherche.js"></script>
+<script src="assets/js/controleur/suivi.js"></script>
+<script src="assets/js/controleur/chauffeur.js"></script>
+<script src="assets/js/controleur/menu.js"></script>
+<!-- La mise en route -->
 <script src="assets/js/app.js"></script>
 </body>
 </html>

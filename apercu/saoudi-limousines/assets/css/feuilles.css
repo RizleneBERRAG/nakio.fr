@@ -1,0 +1,73 @@
+/* ───────── Les feuilles ───────── */
+.voile { position: absolute; inset: 0; z-index: 20; background: rgba(8, 10, 14, .55); opacity: 0; transition: opacity .3s ease; }
+.voile.est-ouvert { opacity: 1; }
+.feuille { position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--ivoire); color: var(--encre); transform: translate3d(0, 104%, 0); transition: transform .46s var(--doux); }
+.feuille.est-ouverte { transform: none; }
+.feuille--pleine { top: 0; display: flex; flex-direction: column; }
+.feuille--basse { border-radius: 26px 26px 0 0; padding: 10px 20px calc(var(--bas) + 12px); max-height: 86%; overflow-y: auto; }
+.feuille__poignee { width: 36px; height: 4px; margin: 0 auto 10px; border-radius: 2px; background: var(--ligne-forte); }
+.feuille__tete { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--haut) + 10px) 10px 4px 20px; }
+.feuille__titre { font-family: var(--serif); font-weight: 400; font-size: 25px; }
+.recherche { flex: none; position: relative; margin: 8px 20px 4px; }
+.recherche svg { position: absolute; left: 14px; top: 50%; width: 22px; height: 22px; margin-top: -11px; fill: none; stroke: var(--gris); stroke-width: 1.4; stroke-linecap: round; }
+.recherche input { display: block; width: 100%; height: 52px; padding: 0 14px 0 46px; background: var(--papier); border: 1px solid var(--ligne-forte); border-radius: 13px; font-size: 17px; outline: none; -webkit-appearance: none; appearance: none; }
+.recherche input:focus { border-color: var(--encre); }
+.recherche input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.feuille__corps { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 10px; }
+.feuille__note { flex: none; padding: 10px 24px calc(var(--bas) + 8px); font-size: 12.5px; line-height: 1.4; color: var(--gris); text-align: center; border-top: 1px solid var(--ligne); text-wrap: balance; }
+.groupe { margin-top: 18px; font-size: 13px; font-weight: 500; color: var(--laiton); letter-spacing: .01em; }
+.adresse { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 9px 2px; border-bottom: 1px solid var(--ligne); }
+.adresse:active { opacity: .5; }
+.adresse__point { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid var(--encre); opacity: .7; }
+.adresse__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.adresse__texte strong { font-weight: 400; font-size: 17px; line-height: 1.3; }
+.adresse__texte span { font-size: 13.5px; color: var(--gris); }
+.adresse__texte strong, .adresse__texte span { overflow-wrap: anywhere; }
+/* Les résultats de la recherche : une liste nue, qui pâlit si la réponse tarde */
+.feuille__corps > .adresse:first-child { margin-top: 8px; }
+.feuille__corps.attend { opacity: .45; transition: opacity .2s .35s; }
+.avis { margin: 14px 0 2px; padding: 12px 14px; border-radius: 12px; background: var(--papier); border: 1px solid var(--ligne); font-size: 14px; line-height: 1.4; color: #3d3b37; text-wrap: pretty; }
+.feuille__titre--bas { margin: 6px 0 12px; text-wrap: balance; }
+.feuille__texte { margin-bottom: 18px; font-size: 15.5px; line-height: 1.45; color: #3d3b37; }
+.feuille__corps--options { padding-top: 6px; }
+.option { position: relative; display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 12px 2px; border-bottom: 1px solid var(--ligne); cursor: pointer; }
+.option__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.option__texte strong { font-family: var(--serif); font-weight: 500; font-size: 18.5px; line-height: 1.25; }
+.option__texte span { font-size: 13.5px; line-height: 1.35; color: var(--gris); }
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+.interrupteur { flex: none; position: relative; width: 50px; height: 30px; border-radius: 15px; background: rgba(21, 23, 27, .09); border: 1px solid var(--ligne-forte); transition: background .3s, border-color .3s; }
+.interrupteur::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--papier); box-shadow: 0 1px 3px rgba(21, 23, 27, .28); transition: transform .35s var(--doux), background .3s; }
+.option input:checked + .interrupteur { background: var(--encre); border-color: var(--encre); }
+.option input:checked + .interrupteur::after { transform: translateX(20px); background: var(--champagne); box-shadow: none; }
+.option input:focus-visible + .interrupteur { outline: 2px solid var(--laiton); outline-offset: 3px; }
+.etiquette--bloc { display: block; margin-top: 24px; }
+.saisie--texte { height: auto; min-height: 84px; padding: 13px 16px; line-height: 1.4; letter-spacing: 0; resize: none; }
+.saisie--texte::placeholder { letter-spacing: 0; }
+.gamme--feuille { margin-top: 2px; }
+.feuille--basse > .pied__mention { margin-top: 14px; text-wrap: balance; }
+.feuille--basse > .lien { margin-top: 4px; }
+.vide { padding: 34px 10px; font-size: 15px; color: var(--gris); text-align: center; text-wrap: balance; }
+
+.menu__course { padding: 6px 0 14px; border-bottom: 1px solid var(--ligne); }
+.menu__course > span { display: block; font-size: 13px; color: var(--gris); }
+.menu__course strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.3; }
+.menu__course button { margin-top: 10px; min-height: 44px; }
+.menu__ligne, .menu__apropos summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 66px; padding: 10px 0; border-bottom: 1px solid var(--ligne); cursor: pointer; list-style: none; }
+.menu__apropos summary::-webkit-details-marker { display: none; }
+.menu__ligne > span, .menu__apropos summary > span { display: flex; flex-direction: column; }
+.menu__ligne strong, .menu__apropos strong { font-family: var(--serif); font-weight: 500; font-size: 18.5px; line-height: 1.25; }
+.menu__ligne span span, .menu__apropos summary span span { font-size: 13.5px; color: var(--gris); }
+.menu__apropos[open] summary { border-bottom-color: transparent; }
+.menu__apropos[open] summary .chevron { transform: rotate(90deg); }
+.menu__apropos .chevron { transition: transform .3s var(--doux); }
+.menu__apropos p { font-size: 14.5px; line-height: 1.5; color: #3d3b37; }
+.menu__apropos p + p { margin-top: 8px; }
+.menu__apropos[open] { padding-bottom: 14px; border-bottom: 1px solid var(--ligne); }
+.menu__ligne--simple { min-height: 56px; border-bottom: 0; font-size: 15.5px; color: var(--gris); justify-content: center; text-decoration: underline; text-decoration-color: var(--ligne-forte); text-underline-offset: 4px; }
+
+.bulle { position: absolute; z-index: 30; left: 20px; right: 20px; bottom: calc(var(--bas) + 20px); padding: 13px 16px; border-radius: 13px; background: var(--encre); color: var(--ivoire); font-size: 14.5px; line-height: 1.4; text-align: center; box-shadow: 0 10px 34px rgba(0, 0, 0, .4), 0 0 0 1px var(--ligne-nuit); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .4s var(--doux); }
+.bulle.est-visible { opacity: 1; transform: none; }
+/* Sur le suivi, la bulle se pose en haut : elle ne couvre ni la feuille ni ses boutons. */
+.app[data-ecran="suivi"] .bulle { bottom: auto; top: calc(var(--haut) + 72px); transform: translateY(-12px); }
+.app[data-ecran="suivi"] .bulle.est-visible { transform: none; }
+

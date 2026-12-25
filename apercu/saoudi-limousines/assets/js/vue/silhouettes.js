@@ -1,8 +1,8 @@
 /* Saoudi Limousines · aperçu de l'application
-   Les trois silhouettes, dessinées en code à la même échelle (1 m = 69,4 unités) :
+   VUE · Les trois silhouettes, dessinées en code à la même échelle (1 m = 69,4 unités) :
    une caisse en laque noire, une arête de lumière sur le pavillon, un reflet qui passe.
    Ce sont des catégories d'exemple, pas la flotte de l'entreprise. */
-(function () {
+(function (SL) {
   'use strict';
 
   var FORMES = {
@@ -111,5 +111,5 @@
       '</svg>';
   }
 
-  window.Vehicules = { svg: svg };
-})();
+  SL.vue.silhouettes = { svg: svg };
+})(window.SL);

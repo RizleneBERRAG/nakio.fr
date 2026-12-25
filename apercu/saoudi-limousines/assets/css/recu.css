@@ -1,0 +1,18 @@
+/* ───────── Reçu ───────── */
+.mention-plan--encre { color: var(--gris); }
+.ticket { margin-top: 18px; padding: 18px 18px 16px; border-radius: 18px; background: var(--papier); border: 1px solid var(--ligne); }
+/* le fil du trajet, en souvenir */
+.ticket__fil { width: 100%; height: auto; margin-bottom: 6px; overflow: visible; }
+.ticket__fil path { fill: none; stroke: var(--laiton); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.recu.est-actif .ticket__fil path { animation: tracer 1.7s .35s var(--doux) forwards; }
+.ticket__fil .d { fill: var(--papier); stroke: var(--encre); stroke-width: 1.5; }
+.ticket__fil .a { fill: var(--laiton); }
+.ticket .fil { margin-top: 8px; }
+.ticket__lignes { margin-top: 16px; border-top: 1px dashed var(--ligne-forte); }
+.ticket__lignes > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--ligne); }
+.ticket__lignes > div:last-child { border-bottom: 0; }
+.ticket__lignes dt { font-size: 13.5px; color: var(--gris); }
+.ticket__lignes dd { font-size: 15px; text-align: right; }
+.prix--ticket { margin-bottom: 0; }
+.recu .pied .lien { margin-top: 4px; }
+

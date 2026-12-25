@@ -1,0 +1,25 @@
+/* ───────── Prix ───────── */
+.apercu { position: relative; height: clamp(140px, 20vh, 168px); margin-top: 16px; border-radius: 18px; overflow: hidden; background: var(--nuit); }
+.apercu::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 44px rgba(13, 17, 23, .9); pointer-events: none; }
+.apercu__mesure { position: absolute; z-index: 1; left: 14px; bottom: 11px; font-size: 13.5px; color: var(--ivoire); text-shadow: 0 0 8px var(--nuit), 0 0 3px var(--nuit); }
+.recap { margin-top: 8px; }
+.recap > div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--ligne); }
+.recap dt { font-size: 13.5px; color: var(--gris); padding-top: 2px; }
+.recap dd { font-size: 16.5px; line-height: 1.35; }
+.recap dd small { display: block; font-size: 13.5px; color: var(--gris); }
+/* Deux lignes qu'on peut encore régler avant de confirmer : même grille que le récapitulatif */
+.reglage { display: grid; grid-template-columns: 104px 1fr 20px; gap: 10px; align-items: start; width: 100%; padding: 13px 0; border-bottom: 1px solid var(--ligne); transition: opacity .2s; }
+.reglage:active { opacity: .55; }
+.reglage__nom { font-size: 13.5px; color: var(--gris); padding-top: 2px; }
+.reglage__valeur { min-width: 0; font-size: 16.5px; line-height: 1.35; }
+.reglage__valeur small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 13.5px; color: var(--gris); overflow-wrap: anywhere; }
+.reglage__valeur small:empty { display: none; }
+.reglage .chevron { margin-top: 1px; }
+.pied--prix { padding-top: 0; }
+.prix { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; padding-top: 13px; border-top: 1.5px solid var(--encre); }
+.prix__nom { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.2; }
+.prix__note { margin-top: 2px; font-size: 13.5px; color: var(--gris); }
+.prix__montant { font-family: var(--serif); font-size: 46px; line-height: .95; letter-spacing: -.015em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.prix__montant small { font-size: 28px; margin-left: 4px; color: var(--laiton); }
+.prix__montant--devis { font-size: 30px; font-style: italic; letter-spacing: 0; line-height: 1.1; }
+

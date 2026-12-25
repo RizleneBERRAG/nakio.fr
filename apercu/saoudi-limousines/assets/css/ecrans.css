@@ -1,0 +1,39 @@
+/* ───────── La scène ───────── */
+.scene { height: 100%; }
+.notice, .appareil__encoche { display: none; }
+.appareil, .appareil__chassis { height: 100%; }
+
+.app {
+  position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+  background: var(--nuit); isolation: isolate;
+}
+
+/* ───────── Les écrans ───────── */
+.ecran {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  visibility: hidden; opacity: 0; transform: translate3d(26px, 0, 0);
+  transition: opacity .26s ease, transform .42s var(--doux), visibility 0s linear .42s;
+}
+.app[data-sens="retour"] .ecran { transform: translate3d(-26px, 0, 0); }
+.app .ecran.est-actif { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.ecran.est-sortant { transform: translate3d(-26px, 0, 0); }
+.app[data-sens="retour"] .ecran.est-sortant { transform: translate3d(26px, 0, 0); }
+.ecran--nuit { background: var(--nuit); color: var(--ivoire); }
+.ecran--papier { background: var(--ivoire); color: var(--encre); }
+
+.plan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.barre {
+  position: relative; z-index: 3; flex: none; display: flex; align-items: center; justify-content: space-between;
+  min-height: 54px; padding: calc(var(--haut) + 6px) 10px 0;
+}
+.contenu { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 6px 20px 28px; scrollbar-width: none; }
+.contenu::-webkit-scrollbar, .feuille__corps::-webkit-scrollbar, .feuille--basse::-webkit-scrollbar { display: none; }
+.feuille__corps, .feuille--basse { scrollbar-width: none; }
+.pied { position: relative; z-index: 2; flex: none; padding: 10px 20px calc(var(--bas) + 10px); background: var(--ivoire); }
+.pied::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 22px; background: linear-gradient(to top, var(--ivoire), rgba(244, 239, 230, 0)); pointer-events: none; }
+.pied--nuit { background: var(--nuit); text-align: center; }
+.pied--nuit::before { background: linear-gradient(to top, var(--nuit), rgba(13, 17, 23, 0)); }
+.pied__mention { margin-top: 9px; font-size: 13px; line-height: 1.35; color: var(--gris); text-align: center; }
+.pied--nuit .pied__mention { color: var(--clair-doux); }
+

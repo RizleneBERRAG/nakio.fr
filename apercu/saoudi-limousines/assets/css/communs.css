@@ -1,0 +1,38 @@
+/* ───────── Les éléments communs ───────── */
+.titre { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.14; letter-spacing: -.008em; text-wrap: balance; }
+.titre--clair { color: var(--ivoire); }
+.titre--discret { font-size: 22px; }
+.etiquette { font-family: var(--sans); font-weight: 500; font-size: 14px; letter-spacing: .01em; color: var(--encre); }
+.etiquette span { font-weight: 400; color: var(--gris); }
+.etiquette--clair { color: var(--ivoire); margin: 26px 0 10px; }
+.note { margin-top: 14px; font-size: 13px; color: var(--gris); }
+
+.bouton {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 20px;
+  border-radius: 14px; background: var(--encre); color: var(--ivoire);
+  font-weight: 500; font-size: 16.5px; letter-spacing: .012em; text-align: center;
+  transition: transform .16s ease, opacity .25s ease, background .25s ease;
+}
+.bouton:active { transform: scale(.985); }
+.bouton[disabled] { opacity: .3; cursor: default; }
+.bouton--clair { background: var(--ivoire); color: var(--encre); }
+.bouton--contour { background: none; border: 1px solid var(--ligne-nuit); color: var(--ivoire); }
+.lien { display: block; margin: 6px auto 0; padding: 10px 14px; font-size: 15px; color: var(--clair-doux); text-decoration: underline; text-decoration-color: rgba(244, 239, 230, .3); text-underline-offset: 4px; }
+.lien--encre { color: var(--gris); text-decoration-color: var(--ligne-forte); }
+
+.retour, .rond { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.retour svg, .rond svg, .chevron { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.retour--clair { color: var(--ivoire); }
+.rond { color: var(--ivoire); }
+.rond--plein { background: rgba(13, 17, 23, .82); border: 1px solid var(--ligne-nuit); }
+.rond--encre { color: var(--encre); }
+.rond--papier { color: var(--encre); border: 1px solid var(--ligne-forte); }
+.rond--papier svg { width: 22px; height: 22px; stroke-width: 1.4; }
+.chevron { width: 20px; height: 20px; flex: none; color: var(--gris); opacity: .8; }
+
+/* Les trois traits d'étape : un rappel des graduations */
+.pas { display: flex; gap: 6px; padding-right: 12px; }
+.pas i { width: 2px; height: 14px; border-radius: 1px; background: currentColor; opacity: .2; }
+.pas i.on { opacity: .9; }
+.vitrine .pas { color: var(--ivoire); }
+

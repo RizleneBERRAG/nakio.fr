@@ -1,0 +1,19 @@
+/* ───────── Ouverture ───────── */
+.intro { padding: calc(var(--haut) + 24px) 28px calc(var(--bas) + 14px); }
+.intro__haut { flex: 1.1; min-height: 90px; display: flex; align-items: flex-end; justify-content: center; }
+.intro__seine { width: min(100%, 340px); height: auto; max-height: 100%; overflow: visible; }
+.intro__seine path { fill: none; stroke: var(--champagne); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracer 2.6s .3s var(--doux) forwards; }
+.intro__seine circle { fill: #FFF3D6; opacity: 0; }
+.intro__seine.est-trace circle { opacity: 1; transition: opacity .6s; }
+@keyframes tracer { to { stroke-dashoffset: 0; } }
+.intro__corps { flex: none; padding: 30px 0 8px; text-align: center; }
+.intro__corps > * { opacity: 0; transform: translateY(8px); animation: paraitre .9s var(--doux) forwards; }
+.intro__marque { font-family: var(--serif); font-size: 31px; font-weight: 400; letter-spacing: .012em; line-height: 1.1; animation-delay: .5s; }
+.intro__ligne { margin-top: 10px; font-size: 14.5px; color: var(--clair-doux); letter-spacing: .02em; animation-delay: .7s; }
+.intro__filet { width: 36px; height: 1px; margin: 26px auto; background: var(--champagne); animation-delay: .9s; }
+.intro__titre { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 20px; line-height: 1.25; color: var(--champagne); animation-delay: 1.05s; }
+.intro__texte { max-width: 290px; margin: 12px auto 0; font-size: 15.5px; color: var(--clair-doux); animation-delay: 1.2s; text-wrap: balance; }
+.intro__pied { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; animation: paraitre .9s 1.5s var(--doux) forwards; }
+.intro__mention { margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: rgba(244, 239, 230, .5); text-align: center; text-wrap: balance; }
+@keyframes paraitre { to { opacity: 1; transform: none; } }
+

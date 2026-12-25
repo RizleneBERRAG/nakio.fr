@@ -1,0 +1,33 @@
+/* ───────── Accueil ───────── */
+.accueil { justify-content: space-between; }
+.accueil__voile {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(13, 17, 23, .94) 0, rgba(13, 17, 23, .5) 13%, rgba(13, 17, 23, 0) 26%),
+    radial-gradient(130% 70% at 50% 34%, rgba(13, 17, 23, 0) 52%, rgba(13, 17, 23, .6) 100%);
+}
+.accueil .barre { padding-left: 20px; }
+.marque { font-family: var(--serif); font-size: 19px; letter-spacing: .012em; color: var(--ivoire); }
+.accueil__feuille {
+  position: relative; z-index: 2; flex: none; background: var(--ivoire); color: var(--encre);
+  border-radius: 26px 26px 0 0; padding: 24px 20px calc(var(--bas) + 14px);
+  box-shadow: 0 -22px 60px rgba(0, 0, 0, .45);
+}
+.salut { font-size: 15px; color: var(--gris); margin-bottom: 2px; }
+.services { margin-top: 14px; border-top: 1px solid var(--ligne); }
+.services li { border-bottom: 1px solid var(--ligne); }
+.service { display: flex; align-items: center; gap: 16px; width: 100%; padding: 15px 2px 15px 4px; min-height: 76px; transition: opacity .2s; }
+.service:active { opacity: .55; }
+.service__glyphe { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--laiton); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.service__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.service__texte strong { font-family: var(--serif); font-weight: 500; font-size: 19.5px; line-height: 1.2; letter-spacing: -.004em; }
+.service__texte span { font-size: 14.5px; line-height: 1.35; color: var(--gris); }
+.gages { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-top: 16px; font-size: 13px; color: var(--gris); text-align: center; }
+.gages span { position: relative; }
+.gages span + span::before { content: ""; position: absolute; left: -10px; top: 50%; width: 2px; height: 2px; border-radius: 50%; background: var(--laiton); }
+.prochaine { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 16px; padding: 13px 16px; border-radius: 14px; background: var(--encre); color: var(--ivoire); }
+.prochaine__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.prochaine__texte span { font-size: 12.5px; color: var(--clair-doux); }
+.prochaine__texte strong { font-family: var(--serif); font-weight: 400; font-size: 17.5px; line-height: 1.3; }
+.prochaine__action { font-size: 14.5px; font-weight: 500; color: var(--champagne); }
+

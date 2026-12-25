@@ -1,0 +1,35 @@
+/* ───────── Sur ordinateur : le prototype dans un téléphone ───────── */
+@media (min-width: 880px) and (min-height: 540px) {
+  :root { --haut: 44px; --bas: 16px; }
+  body { background: #E8E3D9; overflow: auto; }
+  .scene { display: flex; align-items: center; justify-content: center; gap: clamp(44px, 7vw, 120px); min-height: 100%; padding: 28px 40px; }
+  .notice { display: block; width: min(380px, 34vw); color: var(--encre); }
+  .notice__marque { font-family: var(--serif); font-size: 21px; letter-spacing: .012em; }
+  .notice__marque::after { content: ""; display: block; width: 36px; height: 1px; margin: 22px 0; background: var(--laiton); }
+  .notice__titre { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.1; letter-spacing: -.012em; text-wrap: balance; }
+  .notice__texte { margin-top: 16px; font-size: 17px; line-height: 1.5; color: #45423d; }
+  .notice__etapes { margin-top: 24px; border-top: 1px solid var(--ligne-forte); }
+  .notice__etapes li { padding: 11px 0; border-bottom: 1px solid var(--ligne); font-size: 16px; }
+  .notice__note { margin-top: 22px; font-size: 14px; line-height: 1.5; color: var(--gris); }
+  .notice__signature { margin-top: 26px; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--laiton); }
+
+  .appareil { flex: none; width: calc(414px * var(--k)); height: calc(868px * var(--k)); }
+  .appareil__chassis { position: relative; width: 414px; height: 868px; padding: 12px; border-radius: 60px; background: #08090B; transform: scale(var(--k)); transform-origin: 0 0;
+    box-shadow: 0 0 0 1px #2a2c31, 0 0 0 2.5px #0c0d10, 0 50px 90px -30px rgba(21, 23, 27, .55), 0 24px 40px -22px rgba(21, 23, 27, .4); }
+  .appareil__encoche { display: block; position: absolute; z-index: 40; top: 23px; left: 50%; width: 112px; height: 31px; margin-left: -56px; border-radius: 16px; background: #08090B; pointer-events: none; }
+  .app { width: 390px; height: 844px; border-radius: 48px; }
+  .apercu { height: 168px; }
+}
+
+@media (max-height: 700px) {
+  .contenu--confirmation { padding-top: calc(var(--haut) + 18px); }
+  .coche { width: 38px; height: 38px; margin-bottom: 12px; }
+  .carton { margin-top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecran, .feuille, .voile, .vitrine__scene > div, .demande { transition-duration: .01s !important; }
+  .intro__corps > *, .intro__pied, .carton, .gestes { animation-duration: .01s !important; animation-delay: 0s !important; }
+  .intro__seine path, .coche circle, .coche path, .ticket__fil path { animation-duration: .01s !important; animation-delay: 0s !important; }
+  .vitrine__scene > div.on .auto__reflet { animation: none; }
+}

@@ -1,0 +1,27 @@
+/* ───────── Suivi ───────── */
+.suivi { justify-content: space-between; }
+.suivi__voile { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(13, 17, 23, .8) 0, rgba(13, 17, 23, 0) 20%); }
+.suivi .barre { padding-left: 14px; padding-right: 14px; }
+.mention-plan { padding: 6px 12px; border-radius: 9px; background: rgba(13, 17, 23, .82); border: 1px solid var(--ligne-nuit); font-size: 13px; color: var(--clair-doux); }
+.mention-plan--nue { background: none; border: 0; padding-right: 10px; }
+.suivi__feuille { position: relative; z-index: 2; flex: none; background: var(--ivoire); color: var(--encre); border-radius: 26px 26px 0 0; padding: 22px 20px calc(var(--bas) + 14px); box-shadow: 0 -22px 60px rgba(0, 0, 0, .45); }
+.suivi__etat { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; min-height: 64px; }
+.suivi__statut { font-family: var(--serif); font-size: 23px; line-height: 1.16; letter-spacing: -.006em; text-wrap: balance; }
+.suivi__lieu { margin-top: 4px; font-size: 14px; color: var(--gris); }
+.suivi__minutes { flex: none; display: flex; align-items: baseline; gap: 5px; font-family: var(--serif); font-size: 58px; line-height: .9; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.suivi__minutes small { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--laiton); letter-spacing: 0; }
+/* Un long trajet se compte en heures : le chiffre se fait plus petit, l'unité s'efface */
+.suivi__minutes--long { font-size: 38px; letter-spacing: 0; }
+.suivi__minutes--long small { display: none; }
+.graduation { display: flex; gap: 5px; margin-top: 16px; height: 16px; align-items: flex-end; }
+.graduation i { flex: 1; height: 100%; position: relative; }
+.graduation i::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--encre); opacity: .16; transition: opacity .5s, background .5s; }
+.graduation i.on::before { background: var(--laiton); opacity: 1; }
+.conducteur { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ligne); }
+.conducteur__initiale { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--encre); color: var(--champagne); font-family: var(--serif); font-size: 21px; }
+.conducteur__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.conducteur__texte strong { font-weight: 500; font-size: 16.5px; }
+.conducteur__texte span { font-size: 13.5px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suivi__fin { margin-top: 16px; }
+.suivi[data-phase="surplace"] .suivi__minutes, .suivi[data-phase="disposition"] .suivi__minutes, .suivi[data-phase="arrivee"] .suivi__minutes { display: none; }
+
