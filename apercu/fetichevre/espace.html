@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#26361f">
+<title>Espace éleveur · Élevage FétiChèvre</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Nakio">
+<meta property="og:title" content="Espace éleveur · Élevage FétiChèvre (aperçu)">
+<meta property="og:description" content="Premier aperçu, à ouvrir sur votre téléphone. Démonstration préparée par Nakio : aucune demande n’est envoyée.">
+<meta property="og:url" content="https://nakio.fr/apercu/fetichevre/espace.html">
+<meta property="og:image" content="https://nakio.fr/apercu/fetichevre/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deux chèvres du troupeau FétiChèvre dans une prairie du Perche (décor illustré)">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/img/rond.jpg">
+<link rel="stylesheet" href="assets/site.css?v=2612b">
+<link rel="stylesheet" href="assets/espace.css?v=2612b">
+</head>
+<body class="page-espace">
+
+<header class="ee-haut">
+  <a class="ee-marque" href="index.html"><img src="assets/img/rond.jpg" alt="" width="40" height="40"><span><span class="nom">Féti<b>Chèvre</b></span><small>Espace éleveur</small></span></a>
+  <a class="bouton bouton--ligne bouton--petit" href="index.html">Voir le site</a>
+</header>
+
+<main class="ee">
+  <p class="ee-demo"><b>Démonstration.</b> Les changements restent sur cet appareil. Dans le vrai site, ils sont enregistrés en ligne et l'espace est protégé par votre mot de passe.</p>
+
+  <section class="ee-bloc">
+    <div class="ee-titre">
+      <div>
+        <h1 class="titre-2">Vos chevreaux</h1>
+        <p class="ee-resume" data-resume></p>
+      </div>
+      <button class="bouton bouton--vert" type="button" data-ajouter>+ Ajouter un chevreau</button>
+    </div>
+    <ul class="ee-liste" data-liste></ul>
+    <p class="ee-aide">Un chevreau « Vendu » disparaît du site. « Réservé » reste visible, avec la mention. Le site s'adapte tout seul au nombre de chevreaux : l'accueil, la liste, les tailles et la page L'élevage.</p>
+  </section>
+
+  <p class="ee-bas"><button class="ee-lien" type="button" data-zero>Remettre la démonstration à zéro</button></p>
+</main>
+
+<!-- La fiche : ajouter ou modifier un chevreau -->
+<dialog class="ee-fiche" data-fiche aria-labelledby="ee-fiche-titre">
+  <form method="dialog" class="ee-form" data-form novalidate>
+    <div class="ee-form__haut">
+      <h2 class="ee-form__titre" id="ee-fiche-titre" data-fiche-titre>Nouveau chevreau</h2>
+      <button class="ee-fermer" type="button" data-fermer aria-label="Fermer">Fermer</button>
+    </div>
+
+    <div class="ee-champ ee-champ--photo">
+      <span class="ee-etiquette">Photo</span>
+      <label class="ee-photo" data-photo-zone>
+        <img alt="" data-photo-apercu hidden>
+        <span class="ee-photo__vide" data-photo-vide><b>Prendre ou choisir une photo</b><small>Une photo du téléphone suffit, en hauteur de préférence.</small></span>
+        <input type="file" accept="image/*" data-photo>
+      </label>
+    </div>
+
+    <label class="ee-champ">
+      <span class="ee-etiquette">Nom</span>
+      <input class="ee-saisie" type="text" name="nom" autocomplete="off" autocapitalize="characters" maxlength="24" required placeholder="Par exemple : LALLY F">
+    </label>
+
+    <fieldset class="ee-champ">
+      <legend class="ee-etiquette">Sexe</legend>
+      <div class="ee-pastilles" data-sexes></div>
+    </fieldset>
+
+    <label class="ee-champ">
+      <span class="ee-etiquette" data-ne-etiquette>Né le</span>
+      <input class="ee-saisie" type="date" name="ne" required>
+    </label>
+
+    <fieldset class="ee-champ">
+      <legend class="ee-etiquette">Gabarit estimé <small>adulte, au garrot à 3 ans</small></legend>
+      <div class="ee-pastilles ee-pastilles--tailles" data-tailles></div>
+    </fieldset>
+
+    <fieldset class="ee-champ">
+      <legend class="ee-etiquette">Statut</legend>
+      <div class="ee-pastilles" data-statuts></div>
+    </fieldset>
+
+    <p class="ee-erreur" data-erreur role="alert" hidden></p>
+    <div class="ee-form__bas">
+      <button class="bouton bouton--vert" type="submit" data-enregistrer>Enregistrer</button>
+      <button class="ee-lien ee-lien--rouge" type="button" data-supprimer hidden>Retirer ce chevreau</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/chevreaux.js?v=2612b"></script>
+<script src="assets/espace.js?v=2612b"></script>
+</body>
+</html>

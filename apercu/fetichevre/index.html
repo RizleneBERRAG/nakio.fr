@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#efe9dc">
+<title>Élevage FétiChèvre · chèvres naines et toys dans le Perche</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Nakio">
+<meta property="og:title" content="Élevage FétiChèvre · Aperçu du site">
+<meta property="og:description" content="Premier aperçu, à ouvrir sur votre téléphone. Démonstration préparée par Nakio : aucune demande n’est envoyée.">
+<meta property="og:url" content="https://nakio.fr/apercu/fetichevre/">
+<meta property="og:image" content="https://nakio.fr/apercu/fetichevre/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deux chèvres du troupeau FétiChèvre dans une prairie du Perche (décor illustré)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Élevage de chèvres naines et toys sur 18 hectares de prairie naturelle, dans le Parc naturel régional du Perche, à 1 h 30 de Paris.">
+<link rel="icon" type="image/jpeg" href="assets/img/rond.jpg">
+<link rel="preload" href="assets/polices/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/prairie.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=2612b">
+<link rel="stylesheet" href="assets/accueil.css?v=2612b">
+</head>
+<body class="page-accueil">
+
+<section class="intro" id="ouverture" aria-label="La traversée de la prairie">
+  <header class="entete">
+    <a class="entete__marque" href="index.html"><img class="entete__rond" src="assets/img/rond.jpg" alt="" width="60" height="60"><span class="nom">Féti<b>Chèvre</b></span></a>
+    <nav class="entete__liens" aria-label="Pages">
+      <a href="#chevreaux">Chevreaux</a><a href="?etape=5" data-etape="5">Tailles</a><a href="elevage.html">L'élevage</a><a href="conseils.html">Conseils</a><a href="reserver.html">Réserver</a><a href="reserver.html#contact">Contact</a>
+    </nav>
+    <button class="bouton-menu" type="button" data-menu><i></i>Menu</button>
+  </header>
+
+  <!-- Le monde : un seul panorama du Perche (décor généré) que la caméra longe. Dans la prairie, des chèvres de leur troupeau
+       (leurs photos, détourées et éclairées comme le décor), qui ne changent pas d'une portée à l'autre.
+       Les chevreaux à vendre, eux, viennent de l'espace éleveur (assets/chevreaux.js). -->
+  <div class="scene" aria-hidden="true">
+    <div class="monde">
+      <img class="monde__decor" data-decor fetchpriority="high" src="assets/img/prairie.webp" width="5600" height="1400" alt="">
+      <div class="brume"><i></i></div>
+      <figure class="kid kid--bord" style="--x:.0476; --y:.825; --t:.3; --r:1.269">
+        <span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-080.webp" width="1269" height="1000" alt="">
+        <img class="kid__touffe tard" data-tard="assets/img/touffe-t080.webp" width="900" height="350" alt="">
+      </figure>
+      <figure class="kid" style="--x:.27; --y:.815; --t:.31; --r:1.287">
+        <span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-084.webp" width="1287" height="1000" alt="">
+        <img class="kid__touffe tard" data-tard="assets/img/touffe-t084.webp" width="900" height="350" alt="">
+      </figure>
+      <figure class="kid" style="--x:.43; --y:.82; --t:.3; --r:1.157">
+        <span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-070.webp" width="1157" height="1000" alt="">
+        <img class="kid__touffe tard" data-tard="assets/img/touffe-t070.webp" width="900" height="350" alt="">
+      </figure>
+      <figure class="kid" style="--x:.6; --y:.8; --t:.25; --r:1.529">
+        <span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-064.webp" width="1529" height="1000" alt="">
+        <img class="kid__touffe tard" data-tard="assets/img/touffe-t064.webp" width="900" height="350" alt="">
+      </figure>
+      <figure class="kid" style="--x:.775; --y:.82; --t:.31; --r:1.192">
+        <span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-083.webp" width="1192" height="1000" alt="">
+        <img class="kid__touffe tard" data-tard="assets/img/touffe-t083.webp" width="900" height="350" alt="">
+      </figure>
+    </div>
+    <div class="lumiere"></div>
+    <div class="avant"></div>
+  </div>
+  <div class="voile" aria-hidden="true"></div>
+
+  <div class="textes">
+    <!-- 0 · l'arrivée -->
+    <div class="bloc bloc--titre" data-i="0">
+      <p class="lieu">Normandie · Parc naturel régional du Perche</p>
+      <h1 class="titre"><span class="titre__petit">Élevage</span> <span class="nom">Féti<b>Chèvre</b></span></h1>
+      <p class="sous">Chèvres naines &amp; toys d'exception</p>
+      <dl class="chiffres">
+        <div><dt>18 ha</dt><dd>de prairie naturelle</dd></div>
+        <div><dt>1 h 30</dt><dd>de Paris</dd></div>
+        <div><dt data-compte>5</dt><dd data-compte-texte>chevreaux disponibles</dd></div>
+      </dl>
+      <p class="aide"><span class="indice"><span class="indice__trait"></span>Glissez : on traverse la prairie</span><button class="passer" type="button" data-passer>Passer</button></p>
+    </div>
+
+    <!-- 1 · le pays -->
+    <div class="bloc bloc--pays" data-i="1">
+      <p class="surtitre-scene">L'élevage</p>
+      <p class="grand-chiffre"><span>18</span><em>hectares<br>de prairie naturelle</em></p>
+      <p class="petit">Nos chèvres vivent en liberté sur une prairie naturelle, au cœur du Parc naturel régional du Perche. Élevées avec soin, pour leur bien-être, leur santé et leur bon caractère.</p>
+      <p class="mini-chiffres"><span><b>15 ans</b> d'espérance de vie</span><span><b>100&nbsp;%</b> familiarisés dès la naissance</span></p>
+      <p class="lien-scene"><a href="elevage.html">L'élevage au fil des saisons</a></p>
+    </div>
+
+    <!-- 2 · le troupeau -->
+    <div class="bloc bloc--scene" data-i="2">
+      <p class="surtitre-scene">Le troupeau</p>
+      <p class="phrase">Avec sa mère, jusqu'au sevrage naturel.</p>
+      <p class="petit">Vaccins, vermifuge et anti-parasitaire dès la naissance. Les naissances au printemps leur assurent beau temps et lait nutritif.</p>
+      <p class="bon">Une attention individuelle à chaque chevreau, pour qu'il soit câlin et confiant dès son arrivée chez vous.</p>
+    </div>
+
+    <!-- 3 · les robes -->
+    <div class="bloc bloc--scene bloc--droite" data-i="3">
+      <p class="surtitre-scene">Robes exceptionnelles</p>
+      <p class="phrase">Chaque naissance est une surprise.</p>
+      <p class="petit">Pie, bicolore, motte, yeux bleus… grâce à nos boucs reproducteurs sélectionnés. Certains naissent même sans cornes : les fameuses chèvres mottes.</p>
+      <p class="bon">Les mâles sont castrés très jeunes : aucune odeur, aussi câlins que les femelles.</p>
+    </div>
+
+    <!-- 4 · les chevreaux de l'année : la liste de l'espace éleveur, quel que soit leur nombre -->
+    <div class="bloc bloc--portee" data-i="4">
+      <p class="surtitre-scene" data-portee-sur>Les chevreaux de l'année</p>
+      <p class="phrase" data-portee-titre>5 chevreaux disponibles</p>
+      <ul class="portee" data-portee-photos></ul>
+      <p class="petit portee__note">La chèvre a besoin d'un congénère : adoptez-en toujours deux, idéalement du même élevage.</p>
+      <p class="boutons"><a class="bouton bouton--vert" href="#chevreaux" data-passer>Voir les chevreaux</a></p>
+    </div>
+
+    <!-- 5 · les tailles : les gabarits des chevreaux de la liste -->
+    <div class="bloc bloc--tailles" data-i="5">
+      <p class="surtitre-scene">Question de taille</p>
+      <p class="phrase" data-tailles-titre>Deux gabarits cette année.</p>
+      <ol class="echelle" aria-label="Les tailles adultes, au garrot à 3 ans">
+        <li data-t="extra-toy" style="--taille:.76"><i></i><b>Extra Toy</b><span>&lt; 38</span></li>
+        <li data-t="toy" style="--taille:.81"><i></i><b>Toy</b><span>39–42</span></li>
+        <li data-t="extra-naine" style="--taille:.88"><i></i><b>Extra Naine</b><span>43–45</span></li>
+        <li data-t="naine" style="--taille:.96"><i></i><b>Naine</b><span>46–50</span></li>
+        <li data-t="demi-naine" style="--taille:1"><i></i><b>Demi-naine</b><span>~ 50</span></li>
+      </ol>
+      <p class="legende-tailles" data-tailles-legende></p>
+      <p class="petit">En cm, au garrot à 3 ans. La taille se dessine en cours de croissance.</p>
+    </div>
+
+    <!-- 6 · la barrière -->
+    <div class="bloc bloc--fin" data-i="6">
+      <p class="surtitre-scene">Au bout de la prairie</p>
+      <p class="phrase">Réserver un chevreau</p>
+      <ol class="etapes">
+        <li><b>Choisissez votre chevreau</b></li>
+        <li><b>Contactez-nous par écrit</b></li>
+        <li><b>Versez un acompte de 20&nbsp;%</b><span>par virement ou chèque</span></li>
+        <li><b>Préparez son arrivée</b><span>avec notre guide pratique</span></li>
+      </ol>
+      <p class="boutons"><a class="bouton bouton--vert" href="reserver.html">Faire une demande</a><a class="bouton bouton--ligne" href="tel:+33678227389">06 78 22 73 89</a></p>
+    </div>
+  </div>
+
+  <!-- Le repère : la bande du panorama, où l'on est dans les 18 hectares -->
+  <nav class="repere" aria-label="Les étapes de la prairie">
+    <p class="repere__legende"><span class="repere__ici">L'arrivée</span><span>Décor : illustration</span></p>
+    <div class="repere__cadre">
+      <img src="assets/img/prairie-bande.jpg" width="960" height="240" alt="" loading="lazy">
+      <span class="repere__vue"></span>
+      <button class="repere__point repere__point--lieu" type="button" data-aller="1" style="--x:.1" aria-label="L'élevage"></button>
+      <button class="repere__point" type="button" data-aller="2" style="--x:.27" aria-label="Le troupeau"></button>
+      <button class="repere__point" type="button" data-aller="3" style="--x:.43" aria-label="Les robes"></button>
+      <button class="repere__point repere__point--kids" type="button" data-aller="4" style="--x:.6" aria-label="Les chevreaux de l'année"></button>
+      <button class="repere__point repere__point--lieu" type="button" data-aller="5" style="--x:.82" aria-label="Les tailles"></button>
+      <button class="repere__point repere__point--fin" type="button" data-aller="6" style="--x:.905" aria-label="Réserver"></button>
+    </div>
+  </nav>
+</section>
+
+<main id="suite">
+  <!-- Les chevreaux disponibles : leurs vraies photos -->
+  <section class="section" id="chevreaux">
+    <div class="section__inner">
+      <p class="surtitre" data-liste-sur>Chevreaux nés en 2026</p>
+      <h2 class="titre-2">Les chevreaux disponibles</h2>
+      <p class="chapo">Les mâles sont castrés très jeunes : aucune odeur, aussi câlins que les femelles.</p>
+      <ul class="cartes" data-liste></ul>
+      <p class="maj" data-maj></p>
+    </div>
+  </section>
+
+  <section class="section section--pages">
+    <div class="section__inner">
+      <p class="surtitre">Avant d'adopter</p>
+      <h2 class="titre-2">Tout l'élevage, page par page</h2>
+      <ul class="pages-a-venir">
+        <li><b><a href="elevage.html">L'élevage</a></b><span>Une année au pré, saison par saison</span></li>
+        <li><b><a href="conseils.html">Conseils</a></b><span>Le tour de l'enclos : douze conseils pour préparer l'arrivée</span></li>
+        <li><b><a href="reserver.html">Réserver</a></b><span>Quatre étapes, acompte de 20&nbsp;%</span></li>
+        <li><b><a href="espace.html">Espace éleveur</a></b><span>Ajouter les chevreaux d'une portée depuis son téléphone (démo)</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pied" id="contact">
+  <div class="pied__inner">
+    <p class="pied__nom"><span class="nom">Féti<b>Chèvre</b></span></p>
+    <p>Élevage de chèvres naines &amp; toys · Neuilly-sur-Eure, Parc naturel régional du Perche</p>
+    <p><a href="tel:+33678227389">06 78 22 73 89</a> · <a href="mailto:fetichevre@orange.fr">fetichevre@orange.fr</a></p>
+    <p class="pied__petit"><a href="espace.html">Espace éleveur</a> · Aperçu proposé par Nakio · décors : illustrations · chèvres et chevreaux : photos de l'élevage</p>
+  </div>
+</footer>
+
+<div class="menu" role="dialog" aria-label="Menu">
+  <div class="menu__haut"><span class="nom">Féti<b>Chèvre</b></span><button class="menu__fermer" type="button" data-fermer>Fermer</button></div>
+  <ul class="menu__liens">
+    <li><a href="#chevreaux">Les chevreaux <small data-compte-menu>5 disponibles</small></a></li>
+    <li><a href="?etape=5" data-etape="5">Les tailles</a></li>
+    <li><a href="elevage.html">L'élevage</a></li>
+    <li><a href="conseils.html">Conseils</a></li>
+    <li><a href="reserver.html">Réserver</a></li>
+    <li><a href="reserver.html#contact">Contact</a></li>
+  </ul>
+  <p class="menu__bas">Neuilly-sur-Eure · Parc naturel régional du Perche<br><a href="tel:+33678227389">06 78 22 73 89</a></p>
+</div>
+
+<script src="assets/chevreaux.js?v=2612b"></script>
+<script src="assets/intro.js?v=2612b"></script>
+<script src="assets/accueil.js?v=2612b"></script>
+</body>
+</html>

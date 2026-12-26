@@ -1,0 +1,246 @@
+/* Accueil · « La traversée » : un panorama du Perche au matin (décor généré), que la caméra longe de gauche à droite.
+   Profondeur : l'herbe du premier plan passe plus vite que le décor, la brume dérive, la lumière monte au fil des arrêts.
+   Leurs 5 chevreaux (vraies photos, éclairées comme le décor) attendent dans l'herbe ; au bout, la barrière = réserver. */
+body { background: #efe9dc; }
+
+.intro { position: relative; height: var(--h); min-height: 500px; overflow: hidden; background: #dfe3d2; color: var(--vert);
+  --brume: .8; --soleil: .3; }
+.intro.mode-paysage { min-height: 0; }
+.intro .entete__liens { color: var(--vert); }
+.entete .nom b { color: var(--or-fonce); }
+
+.scene { position: absolute; inset: 0; }
+
+/* Le monde : largeur = 4 × hauteur (le panorama). La caméra le déplace et le zoome (origine en haut à gauche). */
+.monde { position: absolute; left: 0; top: 0; width: calc(var(--Hm) * 4); height: var(--Hm); --Hm: 641px; transform-origin: 0 0; will-change: transform;
+  transition: transform 1.9s cubic-bezier(.45,.04,.2,1); }
+.monde__decor { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+
+/* Les chevreaux, posés par leurs pieds */
+.kid { position: absolute; margin: 0; left: calc(var(--x) * var(--Hm) * 4); top: calc(var(--y) * var(--Hm));
+  height: calc(var(--t) * var(--Hm)); width: calc(var(--t) * var(--Hm) * var(--r)); transform: translate(-50%, -100%); }
+.kid__img { position: relative; z-index: 1; width: 100%; height: 100%; max-width: none; }
+/* ombre portée : le soleil bas vient de la gauche, l'ombre part vers la droite */
+.kid__ombre { position: absolute; z-index: 0; left: 14%; width: 112%; bottom: -3%; height: 9%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30,36,16,.5), rgba(30,36,16,.18) 60%, rgba(30,36,16,0)); }
+/* l'herbe devant les pattes */
+.kid__touffe { position: absolute; z-index: 2; left: -25%; width: 150%; height: auto; max-width: none;
+  bottom: calc(var(--t) * var(--Hm) * var(--r) * -.21); pointer-events: none; }
+/* l'épingle : nom et gabarit au-dessus de la tête, un fil jusqu'au chevreau */
+.kid__epingle { position: absolute; z-index: 3; left: 50%; bottom: calc(100% + 26px); transform: translate(-50%, 8px); display: flex; flex-direction: column; align-items: center;
+  padding: 6px 12px 7px; border-radius: 10px; background: rgba(246,241,231,.95); box-shadow: 0 4px 16px rgba(20,28,14,.16); white-space: nowrap;
+  opacity: 0; transition: opacity .45s ease, transform .45s ease; }
+.kid__epingle::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 22px; background: rgba(246,241,231,.9); transform-origin: top; transform: scaleY(0); transition: transform .5s ease; }
+.kid__epingle b { font: 700 11.5px/1.2 var(--texte); letter-spacing: .06em; color: var(--vert); }
+.kid__epingle small { font: 500 10.5px/1.2 var(--texte); color: var(--or-fonce); }
+.kid.actif .kid__epingle { opacity: 1; transform: translate(-50%, 0); transition-delay: 1.5s; }
+.kid.actif .kid__epingle::after { transform: scaleY(1); transition-delay: 1.8s; }
+
+/* La brume : un voile qui dérive lentement sur l'horizon, derrière les chevreaux ; épais à l'arrivée, il se lève au fil des arrêts */
+.brume { position: absolute; left: 0; right: 0; top: 34%; height: 27%; overflow: hidden; pointer-events: none; opacity: var(--brume); transition: opacity 2.4s ease;
+  --tuile: calc(var(--Hm) * 1.08); }
+.brume i { position: absolute; top: 0; left: 0; bottom: 0; width: calc(100% + var(--tuile)); background: url("img/brume.webp") repeat-x 0 0 / auto 100%;
+  animation: derive 150s linear infinite; will-change: transform; }
+@keyframes derive { from { transform: translateX(0); } to { transform: translateX(calc(var(--tuile) * -1)); } }
+
+/* La lumière du matin, de la gauche ; elle monte au fil des arrêts */
+.lumiere { position: absolute; inset: 0; pointer-events: none; opacity: var(--soleil); transition: opacity 2.4s ease;
+  background: radial-gradient(120% 80% at 0% 18%, rgba(255,222,160,.75) 0%, rgba(255,222,160,.28) 38%, rgba(255,222,160,0) 70%); }
+
+/* Le premier plan : l'herbe toute proche, floue, qui passe plus vite que le décor */
+.avant { position: absolute; left: 0; bottom: -2%; height: 21%; width: var(--avant-l, 6000px); transform-origin: 0 100%; will-change: transform;
+  background: url("img/herbe-avant.webp") repeat-x 0 100% / auto 100%; transition: transform 1.9s cubic-bezier(.45,.04,.2,1); pointer-events: none; }
+
+/* Le voile clair du haut : le ciel devient une page pour le texte */
+.voile { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 68%; pointer-events: none; transition: opacity .8s ease;
+  background: linear-gradient(180deg, rgba(243,238,226,.95) 0%, rgba(243,238,226,.9) 44%, rgba(243,238,226,.62) 74%, rgba(243,238,226,0) 100%); }
+
+/* Les textes */
+.textes { position: absolute; z-index: 5; left: 20px; right: 20px; top: calc(max(12px, env(safe-area-inset-top)) + 62px); }
+.bloc { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.bloc.actif { opacity: 1; transition: opacity .5s ease .55s; }
+.bloc > * { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+.bloc.actif { pointer-events: auto; }
+.bloc.actif > * { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.bloc.actif > :nth-child(1) { transition-delay: .7s; }
+.bloc.actif > :nth-child(2) { transition-delay: .8s; }
+.bloc.actif > :nth-child(3) { transition-delay: .92s; }
+.bloc.actif > :nth-child(4) { transition-delay: 1.04s; }
+.bloc.actif > :nth-child(5) { transition-delay: 1.16s; }
+.bloc.actif > :nth-child(6) { transition-delay: 1.28s; }
+
+.lieu, .surtitre-scene { margin: 0 0 7px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--or-fonce); }
+.titre { margin: 0; font-family: var(--titre); font-weight: 400; line-height: 1; color: var(--vert); }
+.titre__petit { display: block; font-style: italic; font-size: 24px; }
+.titre .nom { display: block; font-size: 58px; margin-top: 0; letter-spacing: -.01em; }
+.nom b { color: var(--or-fonce); }
+.sous { margin: 8px 0 0; font-size: 16px; font-weight: 500; color: #2f3a26; }
+.chiffres { display: flex; gap: 0; margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(38,54,31,.22); max-width: 380px; }
+.chiffres div { flex: 1; padding-right: 10px; }
+.chiffres div + div { padding-left: 12px; border-left: 1px solid rgba(38,54,31,.16); }
+.chiffres dt { font-family: var(--titre); font-size: 25px; line-height: 1; color: var(--vert); white-space: nowrap; }
+.chiffres dd { margin: 3px 0 0; font-size: 11.5px; line-height: 1.3; color: #4a5440; }
+.aide { display: flex; align-items: center; gap: 18px; margin: 12px 0 0; color: #4a5440; }
+
+/* Le pays */
+.grand-chiffre { display: flex; align-items: flex-end; gap: 12px; margin: 0; color: var(--vert); }
+.grand-chiffre span { font-family: var(--titre); font-size: 104px; line-height: .8; letter-spacing: -.03em; }
+.grand-chiffre em { font-style: normal; font-family: var(--titre); font-size: 23px; line-height: 1.05; padding-bottom: 4px; }
+.petit { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #34402c; max-width: 36ch; }
+.mini-chiffres { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 13px; color: #4a5440; }
+.mini-chiffres b { font-family: var(--titre); font-weight: 400; font-size: 19px; color: var(--vert); margin-right: 3px; }
+.lien-scene { margin: 10px 0 0; }
+.lien-scene a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--vert); text-decoration: none; border-bottom: 1.5px solid var(--or); }
+.lien-scene a::after { content: "→"; }
+
+/* Les fiches des chevreaux */
+.numero { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.numero__n { font-family: var(--titre); font-size: 30px; line-height: 1; color: var(--or-fonce); }
+.numero__sur { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mousse); }
+.kid-nom { margin: 2px 0 0; font-family: var(--titre); font-size: 50px; line-height: 1; color: var(--vert); letter-spacing: -.005em; }
+.fiche { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 10px 0 0; max-width: 360px; border-top: 1px solid rgba(38,54,31,.2); }
+.fiche div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(38,54,31,.12); }
+.fiche dt { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6a705c; }
+.fiche dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--vert); text-align: right; }
+.bon { margin: 9px 0 0; font-size: 13.5px; line-height: 1.45; color: #3e4934; max-width: 34ch; padding-left: 11px; border-left: 2px solid var(--or); }
+.bloc--droite { text-align: right; }
+.bloc--droite .numero { justify-content: flex-end; }
+.bloc--droite .fiche { margin-left: auto; }
+.bloc--droite .bon { margin-left: auto; padding-left: 0; padding-right: 11px; border-left: 0; border-right: 2px solid var(--or); }
+.intro.court .bon { display: none; }
+.mode-portrait .kid__epingle { display: none; }
+/* les tailles et la réservation, plus denses, sur une carte claire (téléphone debout et ordinateur) */
+.mode-portrait .bloc--tailles, .mode-portrait .bloc--fin, .mode-portrait .bloc--portee, .mode-large .bloc--tailles, .mode-large .bloc--fin, .mode-large .bloc--portee { margin: -6px -8px 0; padding: 12px 14px 14px; border-radius: 16px; background: rgba(246,241,231,.92); box-shadow: 0 8px 30px rgba(20,28,14,.14); }
+
+/* Les tailles */
+.phrase { margin: 0; font-family: var(--titre); font-weight: 400; font-size: 40px; line-height: 1.02; color: var(--vert); }
+.echelle { display: flex; align-items: flex-end; gap: 6px; height: 96px; margin: 14px 0 0; padding: 0; list-style: none; max-width: 380px; }
+.echelle li { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+.echelle i { display: block; height: calc(var(--taille) * 54px); border-radius: 6px 6px 0 0; background: rgba(38,54,31,.14); }
+.echelle .oui i { background: var(--or); }
+.echelle b { display: block; margin-top: 5px; font-size: 10.5px; line-height: 1.15; font-weight: 700; color: var(--vert); }
+.echelle span { display: block; font-size: 10.5px; color: #5d6450; }
+.legende-tailles { display: flex; flex-direction: column; gap: 3px; margin: 10px 0 0; font-size: 13px; color: #34402c; }
+.legende-tailles b { color: var(--or-fonce); font-weight: 700; margin-right: 6px; }
+
+/* La barrière */
+.etapes { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: e; max-width: 360px; }
+.etapes li { counter-increment: e; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 6px 0 6px 30px; position: relative; border-bottom: 1px solid rgba(38,54,31,.14); font-size: 14.5px; }
+.etapes li::before { content: counter(e); position: absolute; left: 0; top: 4px; font-family: var(--titre); font-size: 22px; line-height: 1; color: var(--or-fonce); }
+.etapes b { font-weight: 600; color: var(--vert); }
+.etapes span { font-size: 13px; color: #5d6450; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.bloc--fin .bouton--ligne { color: var(--vert); background: rgba(246,241,231,.6); }
+
+/* Le repère : la bande du panorama */
+.repere { position: absolute; z-index: 6; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(80vw, 330px); transform: translateX(-50%); }
+.repere__legende { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 2px 5px; font-size: 10.5px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.repere__ici { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
+.repere__ici::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--or); vertical-align: 1px; }
+.repere__cadre { position: relative; aspect-ratio: 4 / 1; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 22px rgba(0,0,0,.3), 0 0 0 1.5px rgba(255,255,255,.8); }
+.repere__cadre img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.92); }
+.repere__vue { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; border-radius: 8px; box-shadow: inset 0 0 0 2px #fff, 0 0 0 999px rgba(20,28,14,.36);
+  transition: left 1.9s cubic-bezier(.45,.04,.2,1), width 1.9s cubic-bezier(.45,.04,.2,1); }
+.repere__point { position: absolute; left: calc(var(--x) * 100%); top: 64%; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; cursor: pointer; }
+.repere__point::after { content: ""; position: absolute; left: 8px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--creme); box-shadow: 0 0 0 1.5px rgba(0,0,0,.25); transition: transform .3s, background-color .3s; }
+.repere__point--lieu { top: 40%; }
+.repere__point--lieu::after { border-radius: 1px; transform: rotate(45deg) scale(.85); }
+.repere__point--fin::after { border-radius: 2px; }
+.repere__point.actif::after { background: var(--or); transform: scale(1.45); }
+.repere__point--lieu.actif::after { transform: rotate(45deg) scale(1.3); }
+
+/* Téléphone couché : texte à gauche, repère à droite */
+.mode-paysage .textes { right: auto; width: min(420px, 46%); top: 56px; left: 24px; }
+.mode-paysage .bloc--droite { text-align: left; }
+.mode-paysage .bloc--droite .numero { justify-content: flex-start; }
+.mode-paysage .bloc--droite .fiche, .mode-paysage .bloc--droite .bon { margin-left: 0; }
+.mode-paysage .titre .nom { font-size: 40px; }
+.mode-paysage .kid-nom { font-size: 36px; }
+.mode-paysage .phrase { font-size: 30px; }
+.mode-paysage .grand-chiffre span { font-size: 64px; }
+.mode-paysage .bon, .mode-paysage .chiffres, .mode-paysage .mini-chiffres, .mode-paysage .legende-tailles, .mode-paysage .etapes span { display: none; }
+.mode-paysage .repere { left: auto; right: 16px; transform: none; width: 230px; bottom: 10px; }
+.mode-paysage .voile { height: 100%; background: linear-gradient(90deg, rgba(243,238,226,.93) 0%, rgba(243,238,226,.74) 36%, rgba(243,238,226,0) 60%); }
+.mode-paysage .avant { height: 16%; }
+
+/* Ordinateur : le texte d'un côté, la caméra garde le chevreau de l'autre ; le côté change d'un chevreau à l'autre */
+.mode-large .textes { left: 56px; right: auto; top: 130px; width: min(470px, 40%); }
+.mode-large .bloc--droite { text-align: left; }
+.mode-large .bloc--droite .numero { justify-content: flex-start; }
+.mode-large .bloc--droite .fiche, .mode-large .bloc--droite .bon { margin-left: 0; }
+.mode-large .bloc--droite .bon { padding-right: 0; padding-left: 11px; border-right: 0; border-left: 2px solid var(--or); }
+.mode-large.cote-droit .textes { left: auto; right: 56px; }
+.mode-large .voile { height: 100%; background: radial-gradient(80% 74% at 0% 0%, rgba(243,238,226,.96) 0%, rgba(243,238,226,.92) 46%, rgba(243,238,226,.62) 72%, rgba(243,238,226,0) 100%); }
+.mode-large.cote-droit .voile { background: radial-gradient(80% 74% at 100% 0%, rgba(243,238,226,.96) 0%, rgba(243,238,226,.92) 46%, rgba(243,238,226,.62) 72%, rgba(243,238,226,0) 100%); }
+.mode-large .lieu, .mode-large .surtitre-scene { font-size: 13px; }
+.mode-large .titre__petit { font-size: 32px; }
+.mode-large .titre .nom { font-size: 92px; }
+.mode-large .sous { font-size: 19px; }
+.mode-large .chiffres { max-width: 440px; margin-top: 22px; }
+.mode-large .chiffres dt { font-size: 34px; }
+.mode-large .chiffres dd { font-size: 13px; }
+.mode-large .grand-chiffre span { font-size: 168px; }
+.mode-large .grand-chiffre em { font-size: 34px; }
+.mode-large .petit { font-size: 17px; }
+.mode-large .numero__n { font-size: 40px; }
+.mode-large .numero__sur { font-size: 12.5px; }
+.mode-large .kid-nom { font-size: 84px; }
+.mode-large .fiche { max-width: 430px; }
+.mode-large .fiche dd { font-size: 16px; }
+.mode-large .bon { font-size: 15px; }
+.mode-large .phrase { font-size: 62px; }
+.mode-large .echelle { height: 130px; max-width: 440px; }
+.mode-large .echelle i { height: calc(var(--taille) * 84px); }
+.mode-large .echelle b, .mode-large .echelle span { font-size: 12px; }
+.mode-large .legende-tailles { font-size: 15px; }
+.mode-large .etapes li { font-size: 16px; }
+.mode-large .kid__epingle b { font-size: 13px; }
+.mode-large .kid__epingle small { font-size: 12px; }
+.mode-large .repere { width: 400px; bottom: 26px; }
+.mode-large .avant { height: 24%; }
+
+/* petit écran : la réservation tient sans déborder sur le repère */
+.intro.court .etapes span { display: none; }
+.intro.court .etapes li { padding: 4px 0 4px 28px; }
+.intro.court .bloc--fin .bouton { min-height: 42px; padding: 0 16px; font-size: 14px; }
+
+.mode-large .bloc--tailles, .mode-large .bloc--fin, .mode-large .bloc--portee { margin: -18px -24px 0; padding: 22px 26px 24px; border-radius: 20px; }
+
+/* Les chevreaux de l'année : leurs photos telles quelles (celles de l'espace éleveur), autant qu'il y en a */
+.portee { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; max-width: calc(var(--n, 4) * 110px); margin: 12px 0 0; padding: 0; list-style: none; }
+.portee[hidden] { display: none; }
+.portee li { min-width: 0; }
+.portee__photo { position: relative; display: block; border-radius: 10px; overflow: hidden; background: #dfe3d3; box-shadow: 0 4px 14px rgba(30,40,20,.16); }
+.portee__photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; max-width: none; }
+.portee__photo em { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 3px 0; border-radius: 999px; background: rgba(246,241,231,.94); color: var(--or-fonce); font: 700 10px/1.2 var(--texte); font-style: normal; text-align: center; letter-spacing: .04em; text-transform: uppercase; }
+.portee .reserve img { opacity: .72; }
+.portee b { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--vert); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portee small { display: block; font-size: 10.5px; line-height: 1.25; color: #5d6450; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portee .plus a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; aspect-ratio: 3 / 4; border-radius: 10px; background: rgba(38,54,31,.08); border: 1px dashed rgba(38,54,31,.3); color: var(--vert); text-decoration: none; }
+.portee .plus span { font-family: var(--titre); font-size: 30px; line-height: 1; }
+.portee .plus small { font-weight: 700; color: var(--or-fonce); }
+.portee__note { font-size: 13.5px; }
+.intro.court .portee__note { display: none; }
+.mode-paysage .portee { max-width: calc(var(--n, 5) * 74px); gap: 6px; margin-top: 8px; }
+.mode-paysage .portee small, .mode-paysage .portee__note { display: none; }
+.mode-large .portee { gap: 12px; max-width: calc(var(--n, 6) * 118px); }
+.mode-large .portee b { font-size: 12.5px; }
+.mode-large .portee small { font-size: 12px; }
+.mode-large .bloc--portee { right: auto; width: min(600px, 44vw); }
+/* la chèvre qui entre par la gauche : seulement au téléphone debout, ailleurs le texte occupe ce coin */
+.mode-large .kid--bord, .mode-paysage .kid--bord { display: none; }
+.intro.court .kid--bord { display: none; }
+
+/* aperçu flou du panorama tant que la grande image charge */
+.monde__decor { background: #7f8a61 url(img/flou-prairie.webp) 0 0 / 100% 100% no-repeat; }
+
+/* tablette debout : une colonne de texte, pas toute la largeur de l'écran */
+@media (min-width: 700px) {
+  .mode-portrait .textes { left: 40px; right: auto; width: 560px; }
+  .mode-portrait.cote-droit .textes { left: auto; right: 40px; }
+}
+
+/* petit téléphone : le bas du texte tombe sur la brume, un halo clair le détache (pas de boîte) */
+.mode-portrait.court .chiffres dd, .mode-portrait.court .aide, .mode-portrait.court .mini-chiffres, .mode-portrait.court .lien-scene {
+  text-shadow: 0 0 6px rgba(243,238,226,.95), 0 0 16px rgba(243,238,226,.85); }
+.mode-portrait.court .indice { opacity: 1; color: var(--vert); }

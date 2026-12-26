@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#26361f">
+<title>Réserver · Élevage FétiChèvre</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Nakio">
+<meta property="og:title" content="Réserver · Élevage FétiChèvre (aperçu)">
+<meta property="og:description" content="Premier aperçu, à ouvrir sur votre téléphone. Démonstration préparée par Nakio : aucune demande n’est envoyée.">
+<meta property="og:url" content="https://nakio.fr/apercu/fetichevre/reserver.html">
+<meta property="og:image" content="https://nakio.fr/apercu/fetichevre/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deux chèvres du troupeau FétiChèvre dans une prairie du Perche (décor illustré)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Réserver un chevreau à l'Élevage FétiChèvre : choisissez-le, écrivez-nous pour confirmer disponibilité et prix, puis versez un acompte de 20&nbsp;%.">
+<link rel="icon" type="image/jpeg" href="assets/img/rond.jpg">
+<link rel="preload" href="assets/polices/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/r-barriere.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=2612b">
+<link rel="stylesheet" href="assets/reserver.css?v=2612b">
+</head>
+<body class="page-reserver">
+
+<!-- La barrière, au bout de la prairie (le même décor que l'accueil). À chaque étape, on s'en approche un peu. -->
+<section class="resa" id="reserver" data-pas-actif="1" aria-label="Réserver un chevreau">
+  <div class="resa__decor" aria-hidden="true"><img data-decor fetchpriority="high" src="assets/img/r-barriere.webp" width="1904" height="1400" alt=""></div>
+  <div class="resa__voile" aria-hidden="true"></div>
+
+  <header class="entete">
+    <a class="entete__marque" href="index.html"><img class="entete__rond" src="assets/img/rond.jpg" alt="" width="60" height="60"><span class="nom">Féti<b>Chèvre</b></span></a>
+    <nav class="entete__liens" aria-label="Pages">
+      <a href="index.html#chevreaux">Chevreaux</a><a href="index.html?etape=5">Tailles</a><a href="elevage.html">L'élevage</a><a href="conseils.html">Conseils</a><a href="reserver.html" aria-current="page">Réserver</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="bouton-menu" type="button" data-menu><i></i>Menu</button>
+  </header>
+
+  <div class="resa__inner">
+    <div class="resa__titre">
+      <p class="resa__lieu">Comment adopter</p>
+      <h1 class="resa__h1">Réserver un chevreau</h1>
+      <p class="resa__sous">Quatre étapes. L'éleveur vous confirme la disponibilité et le prix avant tout acompte.</p>
+    </div>
+
+    <div class="carte-resa">
+      <ol class="pas" aria-label="Les quatre étapes">
+        <li data-pas="1"><span>1</span>Choisir</li>
+        <li data-pas="2"><span>2</span>Écrire</li>
+        <li data-pas="3"><span>3</span>Acompte</li>
+        <li data-pas="4"><span>4</span>Arrivée</li>
+      </ol>
+
+      <form class="resa-form" data-form novalidate>
+        <!-- 1 · le choix, d'après la liste de l'espace éleveur -->
+        <fieldset class="volet" data-volet="1">
+          <legend class="volet__titre">Choisissez votre chevreau</legend>
+          <p class="volet__aide">Celui qui vous a conquis. Pensez-y : la chèvre a besoin d'un congénère, adoptez-en toujours deux.</p>
+          <div class="choix" data-choix></div>
+          <p class="erreur" data-erreur="1" role="alert" hidden></p>
+          <p class="volet__bas"><button class="bouton bouton--vert" type="button" data-suite>Continuer</button></p>
+        </fieldset>
+
+        <!-- 2 · la demande écrite -->
+        <fieldset class="volet" data-volet="2" hidden>
+          <legend class="volet__titre">Contactez-nous par écrit</legend>
+          <p class="volet__aide">Pour confirmer la disponibilité et le prix.</p>
+          <p class="recap" data-recap></p>
+          <label class="champ"><span>Prénom &amp; nom</span><input class="saisie" name="nom" type="text" autocomplete="name" required></label>
+          <label class="champ"><span>E-mail</span><input class="saisie" name="email" type="email" autocomplete="email" inputmode="email" required></label>
+          <label class="champ"><span>Téléphone</span><input class="saisie" name="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label class="champ"><span>Message</span><textarea class="saisie" name="message" rows="4" placeholder="Votre projet, votre terrain, vos questions…"></textarea></label>
+          <p class="erreur" data-erreur="2" role="alert" hidden></p>
+          <p class="volet__bas"><button class="bouton-retour" type="button" data-retour>Retour</button><button class="bouton bouton--vert" type="submit">Envoyer ma demande</button></p>
+        </fieldset>
+
+        <!-- 3 et 4 · la suite, une fois la demande partie -->
+        <div class="volet" data-volet="3" hidden>
+          <p class="volet__titre volet__titre--ok">Merci, votre demande est prête.</p>
+          <p class="demo-note"><b>Démonstration :</b> rien n'est envoyé. Dans le vrai site, votre demande arrive directement chez l'éleveur, qui vous répond pour confirmer la disponibilité et le prix.</p>
+          <ol class="suite" start="3">
+            <li><b>Versez un acompte de 20&nbsp;%</b><span>Par virement ou par chèque, à l'attention de l'Élevage FétiChèvre. Un reçu vous est envoyé.</span></li>
+            <li><b>Préparez l'arrivée</b><span>Vous recevez notre guide pratique pour préparer enclos, abri et nourriture.</span></li>
+          </ol>
+          <p class="volet__bas"><a class="bouton bouton--vert" href="conseils.html">Lire nos 12 conseils</a><button class="bouton-retour" type="button" data-nouvelle>Nouvelle demande</button></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<main id="suite">
+  <section class="section contact" id="contact">
+    <div class="section__inner contact__grille">
+      <div>
+        <p class="surtitre">Contact</p>
+        <h2 class="titre-2">Élevage FétiChèvre</h2>
+        <p class="chapo">Chèvres naines et toys, à Neuilly-sur-Eure, au cœur du Parc naturel régional du Perche, à environ 1 h 30 de Paris.</p>
+      </div>
+      <ul class="contact__liste">
+        <li><span>Téléphone</span><a href="tel:+33678227389">06 78 22 73 89</a></li>
+        <li><span>E-mail</span><a href="mailto:fetichevre@orange.fr">fetichevre@orange.fr</a></li>
+        <li><span>Adresse</span>5 Lieu-Dit La Galinière<br>61290 Neuilly-sur-Eure</li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/en.NORMANDIE.dans.Parc.Naturel.Regional.du.Perche/" rel="noopener" target="_blank">Suivez la vie de l'élevage</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="pied__inner">
+    <p class="pied__nom"><span class="nom">Féti<b>Chèvre</b></span></p>
+    <p>Élevage de chèvres naines &amp; toys · Neuilly-sur-Eure, Parc naturel régional du Perche</p>
+    <p><a href="tel:+33678227389">06 78 22 73 89</a> · <a href="mailto:fetichevre@orange.fr">fetichevre@orange.fr</a></p>
+    <p class="pied__petit"><a href="espace.html">Espace éleveur</a> · Aperçu proposé par Nakio · décors : illustrations · chèvres et chevreaux : photos de l'élevage</p>
+  </div>
+</footer>
+
+<div class="menu" role="dialog" aria-label="Menu">
+  <div class="menu__haut"><span class="nom">Féti<b>Chèvre</b></span><button class="menu__fermer" type="button" data-fermer>Fermer</button></div>
+  <ul class="menu__liens">
+    <li><a href="index.html#chevreaux">Les chevreaux <small data-compte-menu>5 disponibles</small></a></li>
+    <li><a href="index.html?etape=5">Les tailles</a></li>
+    <li><a href="elevage.html">L'élevage</a></li>
+    <li><a href="conseils.html">Conseils</a></li>
+    <li><a href="reserver.html">Réserver</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="menu__bas">Neuilly-sur-Eure · Parc naturel régional du Perche<br><a href="tel:+33678227389">06 78 22 73 89</a></p>
+</div>
+
+<script src="assets/chevreaux.js?v=2612b"></script>
+<script src="assets/intro.js?v=2612b"></script>
+<script src="assets/reserver.js?v=2612b"></script>
+</body>
+</html>

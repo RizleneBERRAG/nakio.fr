@@ -1,0 +1,53 @@
+/* Conseils · le tour de l'enclos. S'appuie sur elevage.css (le plan, la caméra, les textes, les voiles) ;
+   ici : les chèvres toujours là, les repères numérotés posés dans le décor, le repère à 5 arrêts, la liste à cocher. */
+
+.page-conseils .kid { opacity: 1; transform: translate(-50%, -100%); }
+
+/* Les repères dans le décor : gardent la même taille à l'écran (--inv) */
+.point { position: absolute; z-index: 4; width: 36px; height: 36px; margin: -18px 0 0 -18px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(246,241,231,.94); color: var(--vert); font: 700 15px/1 var(--texte); box-shadow: 0 4px 18px rgba(0,0,0,.22);
+  transform: scale(var(--inv, 1)); transform-origin: 50% 50%; opacity: .0; cursor: pointer;
+  transition: opacity .6s ease, background-color .5s ease, color .5s ease; }
+.point::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--or); opacity: 0; }
+.point.vu { opacity: .8; background: var(--vert-2); color: #fff; }
+.point.actif { opacity: 1; background: var(--or); color: var(--vert); }
+.point.actif::after { animation: onde 2.2s ease-out 1.2s infinite; }
+@keyframes onde { 0% { opacity: .9; transform: scale(.85); } 80%, 100% { opacity: 0; transform: scale(1.7); } }
+/* à la fin : tous les repères, mais seulement sur ordinateur (au téléphone, ils passeraient sous le texte) */
+.intro.fin .point.vu { opacity: 0; background: rgba(246,241,231,.94); color: var(--vert); }
+.mode-large.intro.fin .point.vu { opacity: .92; }
+
+/* Le repère : cinq arrêts */
+.saisons--5 button { font-size: 12.5px; }
+.intro.fin .saisons { opacity: 0; pointer-events: none; }
+.mode-large .saisons--5 { width: 640px; margin-left: -320px; }
+
+/* La liste des 12 conseils, à cocher */
+.liste-conseils { display: grid; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: c; }
+.liste-conseils li { counter-increment: c; }
+.liste-conseils label { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; padding: 14px 16px; border-radius: 16px; background: #fff;
+  box-shadow: 0 4px 18px rgba(38,54,31,.05); cursor: pointer; transition: background-color .3s ease; }
+.liste-conseils input { appearance: none; -webkit-appearance: none; width: 30px; height: 30px; margin: 0; border-radius: 50%; border: 1.5px solid rgba(38,54,31,.25);
+  display: grid; place-items: center; cursor: pointer; background: #fff; }
+.liste-conseils input::before { content: counter(c); font: 700 13px/1 var(--texte); color: var(--vert); }
+.liste-conseils input:checked { background: var(--vert-2); border-color: var(--vert-2); }
+.liste-conseils input:checked::before { content: ""; width: 12px; height: 7px; margin-top: -3px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg); }
+.liste-conseils input:focus-visible { outline: 3px solid rgba(200,169,110,.6); outline-offset: 2px; }
+.liste-conseils span { font-size: 14.5px; line-height: 1.5; color: var(--gris); }
+.liste-conseils b { display: block; margin: 3px 0 2px; font-family: var(--titre); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--vert); }
+.liste-conseils label:has(input:checked) { background: #eef1e6; }
+.liste-compte { min-height: 1.5em; margin: 14px 0 0; font-weight: 700; color: var(--vert-2); }
+@media (min-width: 760px) { .liste-conseils { grid-template-columns: 1fr 1fr; gap: 12px; } }
+@media (min-width: 1100px) { .liste-conseils { grid-template-columns: 1fr 1fr 1fr; } }
+
+.section--guide { background: var(--creme-2); }
+.guide { display: grid; gap: 18px; align-items: end; }
+.guide .boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.guide .bouton--ligne { color: var(--vert); }
+@media (min-width: 900px) { .guide { grid-template-columns: 1fr auto; } }
+
+/* aperçu flou du décor tant que la grande image charge */
+.page-conseils .saison { background: #8d9a6e url(img/flou-c-enclos.webp) 0 0 / 100% 100% no-repeat; }
+
+/* repère déjà vu masqué quand il tomberait sur l'en-tête, la barre du bas ou le texte (calculé par conseils.js) */
+.point.masque { opacity: 0 !important; pointer-events: none; }

@@ -1,0 +1,111 @@
+/* Réserver : la barrière au bout de la prairie, en plein écran ; la demande en quatre étapes dans une carte crème.
+   Section en flux normal (pas de fixe) : le clavier de l'iPhone peut pousser la page sans rien casser. */
+body.page-reserver { background: var(--creme); }
+
+.resa { position: relative; min-height: var(--h, 100svh); overflow: hidden; background: var(--creme); color: var(--vert);
+  padding: calc(max(12px, env(safe-area-inset-top)) + 74px) 14px calc(26px + env(safe-area-inset-bottom)); }
+/* Téléphone : la barrière occupe le haut de l'écran, entre le titre et la carte ; plus bas, le crème */
+.resa__decor { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--h, 100svh) * .8); overflow: hidden; }
+.resa__decor::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(180deg, rgba(246,241,231,0), var(--creme)); }
+.resa__decor img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 74% 50%;
+  background: #7f8a61 url(img/flou-r-barriere.webp) 74% 50% / cover no-repeat; transform-origin: 76% 62%;
+  transition: transform 2.6s cubic-bezier(.4,.02,.2,1); }
+.resa[data-pas-actif="2"] .resa__decor img { transform: scale(1.07); }
+.resa[data-pas-actif="3"] .resa__decor img { transform: scale(1.14); }
+.resa__voile { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--h, 100svh) * .8); pointer-events: none;
+  background: linear-gradient(180deg, rgba(240,236,236,.78) 0%, rgba(240,236,236,.6) 27%, rgba(240,236,236,0) 46%); }
+.page-reserver .entete__liens { color: var(--vert); }
+.page-reserver .entete__liens [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.page-reserver .entete .nom b { color: var(--or-fonce); }
+
+.resa__inner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+.resa__lieu { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--or-fonce); }
+.resa__h1 { margin: 0; font-family: var(--titre); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -.01em; }
+.resa__sous { margin: 8px 0 0; font-size: 15px; line-height: 1.45; font-weight: 500; color: #2f3b28; max-width: 34ch; }
+
+.carte-resa { margin-top: calc(var(--h, 100svh) * .25); background: rgba(246,241,231,.97); color: var(--encre); border-radius: 22px; padding: 16px 14px 18px; box-shadow: 0 22px 60px rgba(10,14,6,.28); }
+
+/* Les quatre étapes */
+.pas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 0 16px; padding: 0 0 14px; list-style: none; border-bottom: 1px solid rgba(38,54,31,.1); }
+.pas li { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--gris); text-align: center; }
+.pas span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(38,54,31,.22); color: var(--vert); font-size: 13px; background: #fff;
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease; }
+.pas li.actif { color: var(--vert); }
+.pas li.actif span { background: var(--or); border-color: var(--or); }
+.pas li.fait span { background: var(--vert-2); border-color: var(--vert-2); color: transparent; position: relative; }
+.pas li.fait span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 6px; margin: -5px 0 0 -6px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg); }
+
+/* Les volets */
+.resa-form { margin: 0; }
+.volet { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 12px; }
+.volet[hidden] { display: none; }
+.volet__titre { float: none; width: 100%; padding: 0; margin: 0; font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--vert); }
+.volet__titre--ok { color: var(--vert-2); }
+.volet__aide { margin: -4px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--gris); }
+.volet__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 0; }
+.volet__bas .bouton { flex: 1 1 auto; min-height: 50px; }
+.bouton-retour { border: 0; background: none; padding: 10px 4px; font: 700 14.5px var(--texte); color: var(--or-fonce); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Le choix des chevreaux */
+.choix { display: grid; gap: 8px; }
+.choix__k { position: relative; display: grid; grid-template-columns: 52px 1fr 26px; gap: 12px; align-items: center; padding: 7px 12px 7px 7px; border-radius: 14px; background: #fff;
+  border: 1.5px solid transparent; box-shadow: 0 3px 14px rgba(38,54,31,.05); cursor: pointer; transition: border-color .25s ease, background-color .25s ease; }
+.choix__k input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choix__k img, .choix__vide { width: 52px; height: 68px; border-radius: 9px; object-fit: cover; }
+.choix__vide { display: grid; place-items: center; border: 1.5px dashed rgba(38,54,31,.28); color: var(--mousse); }
+.choix__texte { min-width: 0; }
+.choix__texte b { display: block; font-family: var(--titre); font-weight: 400; font-size: 22px; line-height: 1.05; color: var(--vert); }
+.choix__texte small { display: block; margin-top: 2px; font-size: 13px; color: var(--gris); }
+.choix__texte em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--or-fonce); background: #f3e7cf; border-radius: 999px; padding: 2px 8px; }
+.choix__coche { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(38,54,31,.25); position: relative; transition: background-color .25s ease, border-color .25s ease; }
+.choix__k:has(input:checked) { border-color: var(--vert-2); background: #f3f6ee; }
+.choix__k:has(input:checked) .choix__coche { background: var(--vert-2); border-color: var(--vert-2); }
+.choix__k:has(input:checked) .choix__coche::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 5px; margin: -4px 0 0 -5px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg); }
+.choix__k:has(input:focus-visible) { outline: 3px solid rgba(200,169,110,.6); outline-offset: 2px; }
+.choix__k--pris { cursor: default; opacity: .62; box-shadow: none; }
+.choix__k--pris .choix__coche { visibility: hidden; }
+.choix__k--futur { background: rgba(255,255,255,.6); }
+
+/* La demande */
+.recap { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 14.5px; color: var(--gris); }
+.recap b { color: var(--vert); }
+.champ { display: grid; gap: 5px; }
+.champ span { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--or-fonce); }
+.saisie { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid rgba(38,54,31,.18); border-radius: 12px; background: #fff; color: var(--encre); font: 500 17px/1.35 var(--texte); }
+textarea.saisie { min-height: 110px; resize: vertical; }
+.saisie:focus { outline: none; border-color: var(--vert-2); box-shadow: 0 0 0 3px rgba(58,90,63,.15); }
+.erreur { margin: 0; padding: 10px 12px; border-radius: 10px; background: #f6dfd8; color: #8a2f22; font-weight: 600; font-size: 14px; }
+.erreur[hidden] { display: none; }
+
+/* La suite (3 et 4) */
+.demo-note { margin: 0; padding: 11px 13px; border-radius: 12px; background: #f3e7cf; color: #5a4520; font-size: 14px; line-height: 1.45; }
+.suite { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: s 2; }
+.suite li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 12px; border-radius: 14px; background: #fff; }
+.suite li::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--or); color: var(--vert); font-weight: 700; }
+.suite b { font-family: var(--titre); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--vert); }
+.suite span { font-size: 14px; line-height: 1.45; color: var(--gris); }
+
+/* Contact */
+.contact__grille { display: grid; gap: 22px; }
+.contact__liste { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(38,54,31,.15); }
+.contact__liste li { display: grid; gap: 3px; padding: 14px 0; border-bottom: 1px solid rgba(38,54,31,.15); font-size: 17px; color: var(--vert); }
+.contact__liste span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--or-fonce); }
+.contact__liste a { color: var(--vert-2); font-weight: 700; text-decoration: none; }
+@media (min-width: 900px) { .contact__grille { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; } }
+
+/* Ordinateur : le titre et la carte à gauche, la barrière bien visible à droite */
+@media (min-width: 980px) {
+  .resa { padding: 120px 48px 56px; background: #6d7a5a; }
+  .resa__decor, .resa__voile { bottom: 0; height: auto; }
+  .resa__decor::after { display: none; }
+  .resa__decor img { object-position: 62% 50%; background-position: 62% 50%; }
+  .carte-resa { margin-top: 0; }
+  .resa__voile { background: radial-gradient(68% 95% at 0% 28%, rgba(240,236,236,.82) 0%, rgba(240,236,236,.35) 60%, rgba(240,236,236,0) 100%),
+    linear-gradient(180deg, rgba(20,28,14,0) 55%, rgba(20,28,14,.35) 100%); }
+  .resa__inner { grid-template-columns: minmax(0, 560px); align-content: start; }
+  .resa__h1 { font-size: 76px; }
+  .resa__sous { font-size: 18px; max-width: 40ch; }
+  .carte-resa { padding: 22px 22px 24px; }
+  .choix { grid-template-columns: 1fr 1fr; }
+  .volet__titre { font-size: 34px; }
+}

@@ -1,0 +1,154 @@
+/* L'élevage · « Une année au pré » : un seul cadrage de la prairie (décor généré : la clôture, l'abri, le grand chêne).
+   À chaque arrêt la saison change et la caméra s'approche doucement ; le texte change de place d'une saison à l'autre.
+   Au printemps suivant, leurs 5 chevreaux (vraies photos, éclairées comme le décor) arrivent devant la clôture. */
+body { background: #f3eee2; }
+
+.intro { position: relative; height: var(--h); min-height: 500px; overflow: hidden; background: #2a3320; color: #fff; --brume: .4; --avant: 1; }
+.intro.mode-paysage { min-height: 0; }
+.intro .entete__liens { color: var(--vert); transition: color .8s ease; }
+/* hiver : les liens restent foncés, ils sont sur leur pastille claire */
+.entete .nom b { color: var(--or-fonce); }
+.entete__liens [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+
+/* Le plan : 2400 × 1800, posé et zoomé par la caméra */
+.plan { position: absolute; left: 0; top: 0; width: 2400px; height: 1800px; transform-origin: 0 0; will-change: transform;
+  transition: transform 2.4s cubic-bezier(.4,.02,.2,1); }
+.saison { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity 1.6s ease; }
+.saison.on { opacity: 1; }
+
+/* Les chevreaux, posés par leurs pieds dans le plan (positions et tailles en JS) */
+.troupe { position: absolute; inset: 0; }
+.kid { position: absolute; margin: 0; transform: translate(-50%, calc(-100% + 30px)); opacity: 0;
+  transition: opacity .7s ease, transform .9s cubic-bezier(.3,.6,.2,1); }
+.intro.fin .kid { opacity: 1; transform: translate(-50%, -100%); }
+.intro.fin .kid:nth-child(1) { transition-delay: .5s; }
+.intro.fin .kid:nth-child(2) { transition-delay: .62s; }
+.intro.fin .kid:nth-child(3) { transition-delay: .74s; }
+.intro.fin .kid:nth-child(4) { transition-delay: .86s; }
+.kid__img { position: relative; z-index: 1; width: 100%; height: 100%; max-width: none; }
+.kid__ombre { position: absolute; z-index: 0; left: 12%; width: 108%; bottom: -3%; height: 9%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(24,30,16,.5), rgba(24,30,16,.16) 60%, rgba(24,30,16,0)); }
+.kid__touffe { position: absolute; z-index: 2; left: -25%; width: 150%; height: auto; max-width: none; bottom: calc(var(--kw) * -.21); }
+.kid figcaption { position: absolute; z-index: 3; left: 50%; bottom: calc(100% + 14px); transform: translate(-50%, calc(-6px * var(--inv, 1))); white-space: nowrap;
+  padding: calc(6px * var(--inv, 1)) calc(12px * var(--inv, 1)); border-radius: 999px;
+  background: rgba(246,241,231,.95); color: var(--vert); font: 700 calc(12.5px * var(--inv, 1))/1 var(--texte); letter-spacing: .05em; box-shadow: 0 4px 16px rgba(0,0,0,.16);
+  opacity: 0; transition: opacity .5s ease 1.5s; }
+.intro.fin .kid figcaption { opacity: 1; }
+.plan.pano { transition: transform 7s cubic-bezier(.45,.05,.55,.95); }
+
+/* La brume du matin (printemps, automne), l'herbe du premier plan (printemps, été) */
+.brume { position: absolute; z-index: 1; left: 0; right: 0; top: 42%; height: 30%; overflow: hidden; pointer-events: none; opacity: var(--brume); transition: opacity 2s ease;
+  --tuile: calc(var(--h) * .3 * 4); }
+.brume i { position: absolute; top: 0; left: 0; bottom: 0; width: calc(100% + var(--tuile)); background: url("img/brume.webp") repeat-x 0 0 / auto 100%;
+  animation: derive 120s linear infinite; will-change: transform; }
+@keyframes derive { from { transform: translateX(0); } to { transform: translateX(calc(var(--tuile) * -1)); } }
+.avant { position: absolute; z-index: 1; left: -60px; right: -60px; bottom: -2%; height: 17%; pointer-events: none; opacity: var(--avant);
+  background: url("img/herbe-avant.webp") repeat-x 0 100% / auto 100%; transition: opacity 1.6s ease, transform 2.4s cubic-bezier(.4,.02,.2,1); }
+
+/* Les voiles : sombre en bas pour les textes du bas, clair en haut pour les textes du haut */
+.voile { position: absolute; z-index: 2; left: 0; right: 0; pointer-events: none; transition: opacity 1.2s ease; }
+.voile--bas { bottom: 0; height: 66%; background: linear-gradient(0deg, rgba(16,22,12,.9) 0%, rgba(16,22,12,.7) 36%, rgba(16,22,12,.3) 72%, rgba(16,22,12,0) 100%); }
+.voile--haut { top: 0; height: 72%; opacity: 0; background: linear-gradient(180deg, rgba(243,238,226,.95) 0%, rgba(243,238,226,.88) 50%, rgba(243,238,226,.5) 76%, rgba(243,238,226,0) 100%); }
+.intro.texte-haut .voile--bas { opacity: .35; }
+.intro.texte-haut .voile--haut { opacity: 1; }
+
+/* Les textes : la place change d'une saison à l'autre */
+.textes { position: absolute; z-index: 5; inset: 0; pointer-events: none; }
+.bloc { position: absolute; left: 20px; right: 20px; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.bloc.actif { opacity: 1; transition: opacity .5s ease .6s; pointer-events: auto; }
+.bloc > * { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+.bloc.actif > * { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.bloc.actif > :nth-child(1) { transition-delay: .8s; }
+.bloc.actif > :nth-child(2) { transition-delay: .9s; }
+.bloc.actif > :nth-child(3) { transition-delay: 1.02s; }
+.bloc.actif > :nth-child(4) { transition-delay: 1.14s; }
+.bloc--bas { bottom: calc(64px + env(safe-area-inset-bottom)); }
+.bloc--haut { top: calc(max(12px, env(safe-area-inset-top)) + 64px); color: var(--vert); }
+.bloc--droite { text-align: right; }
+.bloc--droite .phrase, .bloc--droite .petit, .bloc--droite .fait { margin-left: auto; }
+.bloc--centre { text-align: center; }
+.bloc--centre .phrase, .bloc--centre .petit, .bloc--centre .fait { margin-left: auto; margin-right: auto; }
+
+.lieu { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--or); }
+.titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: 54px; line-height: .98; letter-spacing: -.01em; }
+.sous { margin: 10px 0 0; font-size: 16px; font-weight: 500; color: rgba(255,255,255,.92); max-width: 32ch; }
+.aide { display: flex; align-items: center; gap: 18px; margin: 12px 0 0; color: rgba(255,255,255,.85); }
+.saison-nom { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--or); }
+.saison-nom::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.bloc--droite .saison-nom { flex-direction: row-reverse; }
+.bloc--centre .saison-nom::after { content: ""; width: 22px; height: 1px; background: currentColor; }
+.bloc--haut .saison-nom { color: var(--or-fonce); }
+.phrase { margin: 0; font-family: var(--titre); font-weight: 400; font-size: 40px; line-height: 1.03; max-width: 14ch; text-wrap: balance; }
+.petit { margin: 9px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.9); max-width: 34ch; }
+.fait { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.28); font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.78); max-width: 34ch; }
+.bloc--haut .petit { color: #34402c; }
+.bloc--haut .fait { color: #3a4430; border-top-color: rgba(38,54,31,.2); }
+.intro.court .fait { display: none; }
+.compte { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mousse); }
+.bloc--fin .phrase { max-width: 17ch; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.bloc--fin .bouton--ligne { color: var(--vert); background: rgba(246,241,231,.6); }
+
+/* Le repère : les quatre saisons */
+.saisons { position: absolute; z-index: 6; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; gap: 4px;
+  border-top: 1px solid rgba(255,255,255,.3); padding-top: 4px; transition: opacity .6s ease; }
+.saisons button { flex: 1; position: relative; min-height: 36px; padding: 0; border: 0; background: none; color: rgba(255,255,255,.7); font: 600 13px var(--texte); letter-spacing: .02em; cursor: pointer; transition: color .4s; }
+.saisons button::before { content: ""; position: absolute; left: 50%; top: -5px; width: 0; height: 2px; background: var(--or); transform: translateX(-50%); transition: width .6s ease; }
+.saisons button.actif { color: #fff; }
+.saisons button.actif::before { width: 70%; }
+.intro.fin .saisons { opacity: 0; pointer-events: none; }
+.mention { position: absolute; z-index: 6; right: 14px; top: calc(max(12px, env(safe-area-inset-top)) + 56px); margin: 0; font-size: 10.5px; color: rgba(255,255,255,.8); text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.intro.texte-haut .mention { top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); }
+/* repère encore visible (texte en haut avant la fin) : la mention passe au-dessus */
+.intro.texte-haut:not(.fin) .mention { bottom: calc(58px + env(safe-area-inset-bottom)); }
+
+/* Téléphone couché */
+.mode-paysage .bloc { left: 24px; right: auto; width: 48%; }
+.mode-paysage .bloc--droite, .mode-paysage .bloc--centre { left: auto; right: 24px; }
+.mode-paysage .bloc--centre { text-align: right; }
+.mode-paysage .bloc--centre .phrase, .mode-paysage .bloc--centre .petit { margin-right: 0; }
+.mode-paysage .bloc--bas { bottom: 52px; }
+.mode-paysage .bloc--haut { top: 54px; }
+.mode-paysage .titre { font-size: 38px; }
+.mode-paysage .phrase { font-size: 29px; }
+.mode-paysage .petit, .mode-paysage .sous { font-size: 13.5px; }
+.mode-paysage .fait { display: none; }
+.mode-paysage .saisons { left: auto; width: 360px; right: 16px; bottom: 6px; }
+.mode-paysage .kid figcaption { display: none; }
+
+/* Ordinateur */
+.mode-large .bloc { left: 56px; right: auto; width: min(600px, 46%); }
+.mode-large .bloc--droite { left: auto; right: 56px; }
+.mode-large .bloc--centre { left: 50%; width: 760px; margin-left: -380px; }
+.mode-large .bloc--bas { bottom: 92px; }
+.mode-large .bloc--haut { top: 118px; }
+.mode-large .lieu, .mode-large .compte, .mode-large .saison-nom { font-size: 13px; }
+.mode-large .titre { font-size: 96px; }
+.mode-large .sous { font-size: 19px; }
+.mode-large .phrase { font-size: 66px; }
+.mode-large .petit { font-size: 17px; }
+.mode-large .fait { font-size: 14.5px; }
+.mode-large .saisons { left: 50%; right: auto; width: 560px; margin-left: -280px; bottom: 26px; }
+.mode-large .saisons button { font-size: 14px; }
+.mode-large .mention, .mode-large.intro.texte-haut .mention { right: 40px; top: auto; bottom: 34px; }
+.mode-large .avant { height: 20%; }
+.mode-large .voile--haut { height: 100%; background: radial-gradient(70% 76% at 0% 0%, rgba(243,238,226,.95) 0%, rgba(243,238,226,.88) 44%, rgba(243,238,226,.45) 70%, rgba(243,238,226,0) 100%); }
+.mode-large.cote-droit .voile--haut { background: radial-gradient(70% 76% at 100% 0%, rgba(243,238,226,.95) 0%, rgba(243,238,226,.88) 44%, rgba(243,238,226,.45) 70%, rgba(243,238,226,0) 100%); }
+
+/* La suite de la page */
+.chiffres-page { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin: 32px 0 0; max-width: 900px; }
+.chiffres-page dt { font-family: var(--titre); font-size: 46px; line-height: 1; color: var(--vert); }
+.chiffres-page dd { margin: 4px 0 0; font-size: 14px; color: var(--gris); }
+@media (min-width: 760px) { .chiffres-page { grid-template-columns: repeat(4, 1fr); } .chiffres-page dt { font-size: 60px; } }
+.section--atouts { background: var(--creme-2); }
+.atouts { display: grid; gap: 0; margin: 26px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(38,54,31,.16); }
+.atouts li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid rgba(38,54,31,.16); }
+.atouts b { font-family: var(--titre); font-weight: 400; font-size: 25px; color: var(--vert); }
+.atouts span { font-size: 15px; color: var(--gris); max-width: 60ch; }
+@media (min-width: 900px) { .atouts { grid-template-columns: 1fr 1fr 1fr; gap: 0 36px; } .atouts li { align-content: start; } }
+
+/* aperçu flou du décor tant que la grande image charge */
+.page-elevage .saison[data-s="printemps"] { background: #8d9a6e url(img/flou-d-printemps.webp) 0 0 / 100% 100% no-repeat; }
+
+/* surtitre doré sur le décor (texte en bas) : un léger halo sombre le détache des toits et des feuillages */
+.bloc--bas .saison-nom, .bloc--bas .lieu { color: #efd8a6; text-shadow: 0 1px 3px rgba(20,24,14,.7), 0 0 16px rgba(20,24,14,.6); }

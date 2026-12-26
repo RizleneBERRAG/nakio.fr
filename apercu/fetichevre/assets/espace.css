@@ -1,0 +1,75 @@
+/* Espace éleveur : simple, gros boutons, fait pour le téléphone */
+.page-espace { background: var(--creme); }
+html.fiche-ouverte, html.fiche-ouverte body { overflow: hidden; }
+
+.ee-haut { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: rgba(246,241,231,.97); border-bottom: 1px solid rgba(38,54,31,.1); }
+.ee-marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--vert); }
+.ee-marque img { width: 40px; height: 40px; border-radius: 50%; }
+.ee-marque .nom { display: block; font-family: var(--titre); font-size: 22px; line-height: 1; }
+.ee-marque .nom b { font-weight: 400; color: var(--or-fonce); }
+.ee-marque small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mousse); }
+.ee-haut .bouton { color: var(--vert); }
+
+.ee { max-width: 880px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
+.ee-demo { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: #f3e7cf; color: #5a4520; font-size: 14px; line-height: 1.45; }
+.ee-titre { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ee-titre .titre-2 { margin: 0; color: var(--vert); }
+.ee-resume { margin: 2px 0 0; font-size: 13.5px; color: var(--gris); }
+.ee-titre .bouton { flex: 1 1 100%; }
+@media (min-width: 640px) { .ee-titre .bouton { flex: 0 0 auto; } }
+
+.ee-liste { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ee-ligne { display: grid; grid-template-columns: 64px 1fr auto; grid-template-areas: "photo texte modifier" "statut statut statut"; gap: 10px 12px; align-items: center;
+  padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 4px 18px rgba(38,54,31,.06); }
+.ee-ligne__photo { grid-area: photo; width: 64px; height: 85px; object-fit: cover; border-radius: 10px; }
+.ee-ligne__texte { grid-area: texte; min-width: 0; }
+.ee-ligne__nom { margin: 0; font-family: var(--titre); font-size: 24px; line-height: 1.05; color: var(--vert); }
+.ee-ligne__info { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--gris); }
+.ee-modifier { grid-area: modifier; align-self: start; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--creme-2); color: var(--vert); font-weight: 700; font-size: 13px; cursor: pointer; }
+.ee-statut { grid-area: statut; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--creme); }
+.ee-statut button { min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--gris); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.ee-statut [data-statut="disponible"][aria-pressed="true"] { background: var(--vert-2); color: #fff; }
+.ee-statut [data-statut="reserve"][aria-pressed="true"] { background: var(--or); color: var(--vert); }
+.ee-statut [data-statut="vendu"][aria-pressed="true"] { background: #6a6c60; color: #fff; }
+.ee-ligne--vendu .ee-ligne__photo { opacity: .5; }
+.ee-ligne--vendu .ee-ligne__nom { color: var(--gris); }
+@media (min-width: 720px) {
+  .ee-ligne { grid-template-columns: 64px 1fr 300px auto; grid-template-areas: "photo texte statut modifier"; }
+  .ee-modifier { align-self: center; }
+}
+.ee-vide { padding: 22px; border-radius: 16px; background: #fff; color: var(--gris); }
+.ee-aide { margin: 14px 0 0; font-size: 13.5px; color: var(--gris); max-width: 62ch; }
+.ee-bas { margin: 28px 0 0; text-align: center; }
+.ee-lien { border: 0; background: none; padding: 8px; font-size: 14px; font-weight: 700; color: var(--or-fonce); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ee-lien--rouge { color: #9a3b2c; }
+
+/* La fiche : plein écran au téléphone, fenêtre à l'ordinateur */
+.ee-fiche { width: 100%; max-width: 560px; max-height: 100%; height: 100%; margin: 0 auto; padding: 0; border: 0; background: var(--creme); color: var(--encre); }
+.ee-fiche::backdrop { background: rgba(20,28,14,.5); }
+@media (min-width: 640px) { .ee-fiche { height: auto; max-height: calc(100% - 48px); margin: auto; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.25); } }
+.ee-form { display: grid; gap: 16px; padding: calc(12px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); }
+.ee-form__haut { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -18px; padding: 6px 18px 10px; background: var(--creme); }
+.ee-form__titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--vert); }
+.ee-fermer { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--creme-2); color: var(--vert); font-weight: 700; font-size: 14px; cursor: pointer; }
+.ee-champ { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ee-etiquette { padding: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--or-fonce); }
+.ee-etiquette small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--gris); margin-left: 4px; }
+.ee-saisie { width: 100%; min-height: 50px; padding: 0 14px; border: 1.5px solid rgba(38,54,31,.18); border-radius: 12px; background: #fff; color: var(--encre); font: 600 17px var(--texte); }
+.ee-saisie:focus { outline: none; border-color: var(--vert-2); box-shadow: 0 0 0 3px rgba(58,90,63,.15); }
+.ee-photo { position: relative; display: block; width: 168px; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #fff; border: 1.5px dashed rgba(38,54,31,.3); cursor: pointer; }
+.ee-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ee-photo__vide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 14px; text-align: center; color: var(--vert); }
+.ee-photo__vide b { font-size: 14px; }
+.ee-photo__vide small { font-size: 12px; color: var(--gris); line-height: 1.35; }
+.ee-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ee-pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
+.ee-pastille { min-height: 44px; padding: 6px 14px; border: 1.5px solid rgba(38,54,31,.18); border-radius: 12px; background: #fff; color: var(--vert); font-weight: 700; font-size: 14.5px; cursor: pointer; text-align: left; }
+.ee-pastille[aria-pressed="true"] { border-color: var(--vert-2); background: var(--vert-2); color: #fff; }
+.ee-pastilles--tailles { display: grid; grid-template-columns: 1fr 1fr; }
+.ee-pastilles--tailles .ee-pastille b { display: block; font-size: 14px; }
+.ee-pastilles--tailles .ee-pastille small { display: block; font-size: 12px; font-weight: 500; opacity: .8; }
+.ee-erreur { margin: 0; padding: 10px 12px; border-radius: 10px; background: #f6dfd8; color: #8a2f22; font-weight: 600; font-size: 14px; }
+.ee-erreur[hidden] { display: none; }
+.ee-form__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.ee-form__bas .bouton { flex: 1 1 100%; min-height: 52px; font-size: 16px; }

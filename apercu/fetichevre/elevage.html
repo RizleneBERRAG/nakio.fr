@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d2617">
+<title>L'élevage · Élevage FétiChèvre</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Nakio">
+<meta property="og:title" content="L'élevage · Élevage FétiChèvre (aperçu)">
+<meta property="og:description" content="Premier aperçu, à ouvrir sur votre téléphone. Démonstration préparée par Nakio : aucune demande n’est envoyée.">
+<meta property="og:url" content="https://nakio.fr/apercu/fetichevre/elevage.html">
+<meta property="og:image" content="https://nakio.fr/apercu/fetichevre/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deux chèvres du troupeau FétiChèvre dans une prairie du Perche (décor illustré)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Une année au pré : 18 hectares de prairie naturelle dans le Parc naturel régional du Perche, des naissances au printemps, chaque chevreau avec sa mère jusqu'au sevrage naturel.">
+<link rel="icon" type="image/jpeg" href="assets/img/rond.jpg">
+<link rel="preload" href="assets/polices/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/d-printemps.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=2612b">
+<link rel="stylesheet" href="assets/elevage.css?v=2612b">
+</head>
+<body class="page-elevage">
+
+<section class="intro" id="ouverture" aria-label="Une année au pré">
+  <header class="entete">
+    <a class="entete__marque" href="index.html"><img class="entete__rond" src="assets/img/rond.jpg" alt="" width="60" height="60"><span class="nom">Féti<b>Chèvre</b></span></a>
+    <nav class="entete__liens" aria-label="Pages">
+      <a href="index.html#chevreaux">Chevreaux</a><a href="index.html?etape=5">Tailles</a><a href="elevage.html" aria-current="page">L'élevage</a><a href="conseils.html">Conseils</a><a href="reserver.html">Réserver</a><a href="reserver.html#contact">Contact</a>
+    </nav>
+    <button class="bouton-menu" type="button" data-menu><i></i>Menu</button>
+  </header>
+
+  <!-- Le plan : un seul cadrage (décor généré : la clôture, l'abri, le grand chêne), la saison change à chaque arrêt.
+       Au printemps suivant, le troupeau (leurs photos, éclairées comme le décor) arrive devant la clôture ; le texte dit
+       combien de chevreaux sont disponibles, d'après la liste de l'espace éleveur. -->
+  <div class="plan" aria-hidden="true">
+    <img class="saison" data-s="printemps" data-decor fetchpriority="high" src="assets/img/d-printemps.webp" width="2400" height="1800" alt="">
+    <img class="saison" data-s="ete" data-src="assets/img/d-ete.webp" width="2400" height="1800" alt="">
+    <img class="saison" data-s="automne" data-src="assets/img/d-automne.webp" width="2400" height="1800" alt="">
+    <img class="saison" data-s="hiver" data-src="assets/img/d-hiver.webp" width="2400" height="1800" alt="">
+    <div class="troupe">
+      <figure class="kid" data-k="084"><span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-084.webp" width="1287" height="1000" alt=""><img class="kid__touffe tard" data-tard="assets/img/touffe-t084.webp" width="900" height="350" alt=""></figure>
+      <figure class="kid" data-k="070"><span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-070.webp" width="1157" height="1000" alt=""><img class="kid__touffe tard" data-tard="assets/img/touffe-t070.webp" width="900" height="350" alt=""></figure>
+      <figure class="kid" data-k="064"><span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-064.webp" width="1529" height="1000" alt=""><img class="kid__touffe tard" data-tard="assets/img/touffe-t064.webp" width="900" height="350" alt=""></figure>
+      <figure class="kid" data-k="083"><span class="kid__ombre"></span><img class="kid__img tard" data-tard="assets/img/t-083.webp" width="1192" height="1000" alt=""><img class="kid__touffe tard" data-tard="assets/img/touffe-t083.webp" width="900" height="350" alt=""></figure>
+    </div>
+  </div>
+  <div class="brume" aria-hidden="true"><i></i></div>
+  <div class="avant" aria-hidden="true"></div>
+  <div class="voile voile--bas" aria-hidden="true"></div>
+  <div class="voile voile--haut" aria-hidden="true"></div>
+
+  <div class="textes">
+    <div class="bloc bloc--bas" data-i="0">
+      <p class="lieu">L'élevage · Parc naturel régional du Perche</p>
+      <h1 class="titre">Une année au pré</h1>
+      <p class="sous">18 hectares de prairie naturelle, à Neuilly-sur-Eure.</p>
+      <p class="aide"><span class="indice"><span class="indice__trait"></span>Glissez : les saisons passent</span><button class="passer" type="button" data-passer>Passer</button></p>
+    </div>
+    <div class="bloc bloc--bas" data-i="1">
+      <p class="saison-nom">Printemps</p>
+      <p class="phrase">Les naissances arrivent au printemps.</p>
+      <p class="petit">Pour le beau temps, et un lait nutritif.</p>
+      <p class="fait">Grâce à nos boucs reproducteurs sélectionnés, chaque naissance est une surprise : pie, bicolore, motte, yeux bleus…</p>
+    </div>
+    <div class="bloc bloc--haut bloc--droite" data-i="2">
+      <p class="saison-nom">Été</p>
+      <p class="phrase">En liberté sur 18 hectares.</p>
+      <p class="petit">Une prairie naturelle, au cœur du Parc naturel régional du Perche.</p>
+      <p class="fait">La chèvre débroussaille naturellement : elle entretient vos espaces verts de façon écologique.</p>
+    </div>
+    <div class="bloc bloc--bas bloc--droite" data-i="3">
+      <p class="saison-nom">Automne</p>
+      <p class="phrase">Avec sa mère, jusqu'au sevrage.</p>
+      <p class="petit">Chaque chevreau vit avec sa mère jusqu'au sevrage naturel.</p>
+      <p class="fait">Les mâles sont castrés très jeunes : aucune odeur, aussi câlins que les femelles.</p>
+    </div>
+    <div class="bloc bloc--bas bloc--centre" data-i="4">
+      <p class="saison-nom">Hiver</p>
+      <p class="phrase">Soignés, et familiarisés.</p>
+      <p class="petit">Vaccins, vermifuge, anti-parasitaire, et une attention individuelle pour qu'il soit câlin et confiant dès son arrivée chez vous.</p>
+      <p class="fait">Nos chèvres portent une barrette électronique, conformément à la réglementation.</p>
+    </div>
+    <div class="bloc bloc--haut bloc--fin" data-i="5">
+      <p class="compte" data-fin-sur>Le printemps suivant</p>
+      <p class="phrase" data-fin-titre>Au printemps, le troupeau s'agrandit.</p>
+      <p class="petit" data-fin-noms></p>
+      <p class="boutons"><a class="bouton bouton--vert" href="index.html#chevreaux">Voir les chevreaux</a><a class="bouton bouton--ligne" href="reserver.html">Réserver</a></p>
+    </div>
+  </div>
+
+  <!-- Le repère : les quatre saisons -->
+  <nav class="saisons" aria-label="Les saisons">
+    <button type="button" data-aller="1" data-s="printemps">Printemps</button>
+    <button type="button" data-aller="2" data-s="ete">Été</button>
+    <button type="button" data-aller="3" data-s="automne">Automne</button>
+    <button type="button" data-aller="4" data-s="hiver">Hiver</button>
+  </nav>
+  <p class="mention">Décor : illustration</p>
+</section>
+
+<main id="suite">
+  <section class="section">
+    <div class="section__inner">
+      <p class="surtitre">Notre histoire</p>
+      <h2 class="titre-2">Un élevage passionné au cœur du Perche</h2>
+      <p class="chapo">Nos chèvres vivent en liberté sur une prairie naturelle de 18 hectares. Élevées avec soin et bienveillance, elles bénéficient de conditions optimales pour leur garantir bien-être, bonne santé et bon caractère.</p>
+      <dl class="chiffres-page">
+        <div><dt>18</dt><dd>hectares de prairie</dd></div>
+        <div><dt>15</dt><dd>ans d'espérance de vie</dd></div>
+        <div><dt>5</dt><dd>tailles, d'Extra Toy à Demi-naine</dd></div>
+        <div><dt>100&nbsp;%</dt><dd>familiarisés dès la naissance</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section section--atouts">
+    <div class="section__inner">
+      <p class="surtitre">Ce qui nous anime</p>
+      <h2 class="titre-2">Nos priorités &amp; nos atouts</h2>
+      <ul class="atouts">
+        <li><b>Bien-être avant tout</b><span>Vaccins, vermifuge, anti-parasitaire dès la naissance. Chaque chevreau vit avec sa mère jusqu'au sevrage naturel.</span></li>
+        <li><b>Familiarisation</b><span>Une attention individuelle à chaque chevreau, pour qu'il soit câlin et confiant dès son arrivée chez vous.</span></li>
+        <li><b>Guide pratique</b><span>Dès la réservation : un guide plein de conseils pour préparer l'arrivée des chevreaux et comprendre leurs besoins.</span></li>
+        <li><b>Robes exceptionnelles</b><span>Chaque naissance est une surprise : pie, bicolore, motte, yeux bleus… Certains naissent même sans cornes : les fameuses chèvres mottes.</span></li>
+        <li><b>Éco-pâturage</b><span>La chèvre débroussaille naturellement et entretient vos espaces verts de façon écologique.</span></li>
+        <li><b>Capri-thérapie</b><span>Grâce à ses capacités relationnelles, la chèvre est utilisée en médiation animale. Un lien authentique se crée avec l'humain.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pied" id="contact">
+  <div class="pied__inner">
+    <p class="pied__nom"><span class="nom">Féti<b>Chèvre</b></span></p>
+    <p>Élevage de chèvres naines &amp; toys · Neuilly-sur-Eure, Parc naturel régional du Perche</p>
+    <p><a href="tel:+33678227389">06 78 22 73 89</a> · <a href="mailto:fetichevre@orange.fr">fetichevre@orange.fr</a></p>
+    <p class="pied__petit"><a href="espace.html">Espace éleveur</a> · Aperçu proposé par Nakio · décors : illustrations · chèvres : photos de l'élevage</p>
+  </div>
+</footer>
+
+<div class="menu" role="dialog" aria-label="Menu">
+  <div class="menu__haut"><span class="nom">Féti<b>Chèvre</b></span><button class="menu__fermer" type="button" data-fermer>Fermer</button></div>
+  <ul class="menu__liens">
+    <li><a href="index.html#chevreaux">Les chevreaux <small data-compte-menu>5 disponibles</small></a></li>
+    <li><a href="index.html?etape=5">Les tailles</a></li>
+    <li><a href="elevage.html">L'élevage</a></li>
+    <li><a href="conseils.html">Conseils</a></li>
+    <li><a href="reserver.html">Réserver</a></li>
+    <li><a href="reserver.html#contact">Contact</a></li>
+  </ul>
+  <p class="menu__bas">Neuilly-sur-Eure · Parc naturel régional du Perche<br><a href="tel:+33678227389">06 78 22 73 89</a></p>
+</div>
+
+<script src="assets/chevreaux.js?v=2612b"></script>
+<script src="assets/intro.js?v=2612b"></script>
+<script src="assets/elevage.js?v=2612b"></script>
+</body>
+</html>
