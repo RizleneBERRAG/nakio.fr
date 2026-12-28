@@ -18,7 +18,7 @@
     var large = window.matchMedia("(min-width: 760px) and (min-aspect-ratio: 1/1)");
     var planche = new Image(), pret = false;
     planche.onload = function () { pret = true; };
-    planche.src = "assets/site/logo-planche.png";
+    planche.src = "assets/site/logo-planche.webp";      // la même planche, sans perte, deux fois plus légère que le PNG
 
     /* ================================================================== les feuilles */
     var N = D.feuilles.length, LMAX = 0;
@@ -47,7 +47,7 @@
     }());
 
     var L = D.feuilles.map(function (f, k) {
-        return { f: f, k: k, x: 0, y: 0, r: 0, s: .3, vx: 0, vy: 0, vr: 0, ph: hasard(k, 1) * 6.283, raide: .75 + hasard(k, 2) * .5, et: 0, quand: 0, gel: 0 };
+        return { f: f, k: k, x: 0, y: 0, r: 0, s: .3, vx: 0, vy: 0, vr: 0, ph: hasard(k, 1) * 6.283, raide: .75 + hasard(k, 2) * .5, et: 0, quand: 0, gel: 0, dep: 0, retour: 0, pli: 1 };
     });
     var E = [], EM = null;                 // une fiche par écran (où va chaque feuille), et celle du menu
     var W = 0, H = 0, ratio = 1, etape = -1, menu = false, depuis = 0;
@@ -64,6 +64,7 @@
     }
     function tourner(d) { while (d > Math.PI) { d -= 2 * Math.PI; } while (d < -Math.PI) { d += 2 * Math.PI; } return d; }
     function borne(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function lisse(u) { u = borne(u, 0, 1); return u * u * (3 - 2 * u); }
     /* la taille d'une feuille : la plus longue mesure « base » pixels ; p = 0 garde les proportions du logo, p = 1 les met toutes à la même longueur */
     function ech(f, base, p) { return base / LMAX * Math.pow(LMAX / f.l, p == null ? .4 : p); }
     /* du centre vers les côtés : 0, +1, -1, +2, -2… (les grandes feuilles au milieu du rameau) */
@@ -83,11 +84,14 @@
     var FIG = {};
 
     /* son logo, tel qu'elle l'a dessiné (ou l'arbre seul, sans son nom) */
-    FIG.arbre = function (e) {
-        var z = e.z, nom = e.txt.getAttribute("data-arbre") !== "seul";
+    function poseLogo(z, nom) {      // le logo au milieu d'une zone, aussi grand qu'elle le permet
         var b = nom ? { x: BX[0], y: BX[1], w: LW, h: LH } : seul;
         var s = Math.min(z.w / b.w, z.h / b.h, nom ? 1.05 : 1.2);
-        var pose = { s: s, ox: z.x + (z.w - b.w * s) / 2 - b.x * s, oy: z.y + (z.h - b.h * s) / 2 - b.y * s };
+        return { s: s, ox: z.x + (z.w - b.w * s) / 2 - b.x * s, oy: z.y + (z.h - b.h * s) / 2 - b.y * s };
+    }
+    FIG.arbre = function (e) {
+        var z = e.z, nom = e.txt.getAttribute("data-arbre") !== "seul";
+        var pose = poseLogo(z, nom), s = pose.s;
         e.logo = { pose: pose, nom: nom };
         e.C = L.map(function (l) { return { x: pose.ox + l.f.cx * s, y: pose.oy + l.f.cy * s, r: 0, s: s }; });
     };
@@ -126,8 +130,21 @@
     FIG.vent = function (e) {
         var b = boite(e.txt.querySelector(".bloc")), y0 = b.y, y1 = b.y + b.h;
         e.souffle = 0;
+        /* un texte haut (la liste des dates d'un mois, téléphone couché) : plus de place dessus ni dessous ;
+           les feuilles tombent alors à côté du texte, du côté le plus large */
+        var sv0 = Math.min(Math.min(W, H) * .2, 118) / LMAX, gM = LMAX * sv0 * .5 + 30;
+        var libre = Math.max(0, y0 - gM - (58 + gM * .4)) + Math.max(0, H - gM * .5 - (y1 + gM));
+        var gauche = b.x - 8, droite = W - (b.x + b.w) - 44;    // 44 : le rail des écrans
+        var cote = libre < 80 && Math.max(gauche, droite) > Math.max(LMAX * sv0 + 24, W * .3) ? (gauche > droite ? [8, b.x - 8] : [b.x + b.w + 8, W - 44]) : null;
         e.cible = function (l, t) {
-            var k = l.k, sv = Math.min(Math.min(W, H) * .2, 118) / LMAX * Math.pow(LMAX / l.f.l, .3);
+            var k = l.k, sv = sv0 * Math.pow(LMAX / l.f.l, .3);
+            if (cote) {
+                var gx = l.f.l * sv * .5 + 6, x0 = cote[0] + gx, x1 = Math.max(x0, cote[1] - gx), bal = Math.min(12, (x1 - x0) / 2);
+                var vy = 14 + hasard(k, 6) * 20, m2 = 90, Hm = H + 2 * m2;
+                var yy = ((hasard(k, 7) * Hm + vy * t) % Hm) - m2;
+                return { x: x0 + bal + hasard(k, 5) * (x1 - x0 - 2 * bal) + Math.sin(t * .7 + l.ph) * bal, y: yy,
+                         r: l.ph + t * (.18 + hasard(k, 8) * .32) * (hasard(k, 9) > .5 ? 1 : -1), s: sv };
+            }
             var g = l.f.l * sv * .5 + 30;                       // de quoi ne jamais frôler le texte
             var h0 = 58 + g * .4, h1 = y0 - g, b0 = y1 + g, b1 = H - g * .5;
             var haut = Math.max(0, h1 - h0), bas = Math.max(0, b1 - b0);
@@ -176,8 +193,9 @@
         parTaille.forEach(function (k, i) {       // les grandes en bas, tout près ; les petites au loin
             var f = L[k].f, v = Math.pow(i / (N - 1), .86);
             var p = chemin(v), q = chemin(v + .01), sens = Math.atan2(q.y - p.y, q.x - p.x), cote = i % 2 ? 1 : -1;
-            var s = ech(f, borne(m * .2, 40, 104), .25) * (1 - .5 * v), pas = f.l * s * .4;
-            e.C[k] = { x: p.x + Math.cos(sens + Math.PI / 2) * pas * cote, y: p.y + Math.sin(sens + Math.PI / 2) * pas * cote, r: sens + cote * .5 - f.a, s: s };
+            var s = ech(f, borne(m * .2, 40, 104), .25) * (1 - .5 * v), pas = f.l * s * .4, d = f.l * s * .5 + 8;
+            e.C[k] = { x: borne(p.x + Math.cos(sens + Math.PI / 2) * pas * cote, d, W - d),          // aucune coupée par le bord
+                       y: borne(p.y + Math.sin(sens + Math.PI / 2) * pas * cote, d, H - d), r: sens + cote * .5 - f.a, s: s };
         });
     };
 
@@ -186,7 +204,7 @@
         var z = e.z, m = Math.min(z.w, z.h), couche = z.w > z.h * 1.25;
         var M = couche ? [[.2, .54, 1, 1], [.52, .38, .76, -1], [.82, .58, .9, 1]] : [[.31, .27, 1, 1], [.71, .55, .8, -1], [.31, .82, .86, 1]];
         var R0 = couche ? Math.min(m * .36, 160) : Math.min(z.w * .31, z.h * .27, 160), info = [];
-        M.forEach(function (mo) { var R = R0 * mo[2]; mo[4] = z.x + z.w * mo[0]; mo[5] = z.y + borne(z.h * mo[1], R + 4, z.h - R - 4); });      // chaque moulin reste dans sa zone
+        M.forEach(function (mo) { var R = R0 * mo[2]; mo[4] = z.x + borne(z.w * mo[0], R + 6, z.w - R - 6); mo[5] = z.y + borne(z.h * mo[1], R + 4, z.h - R - 4); });      // chaque moulin reste dans sa zone
         parTaille.forEach(function (k, i) { info[k] = { g: i % 3, j: Math.floor(i / 3), n: Math.ceil((N - i % 3) / 3) }; });
         e.cible = function (l, t) {
             var q = info[l.k], mo = M[q.g], R = R0 * mo[2];
@@ -426,9 +444,29 @@
     tresser(0, true);
 
     /* ================================================================== mesurer, dessiner */
+    /* une photo à côté de la figure (Qui suis-je ?) : la fenêtre ronde d'un côté de la zone, la figure des feuilles dans le reste */
+    function aCote(e) {
+        var z = e.z, g = Math.max(14, Math.min(z.w, z.h) * .05), d, x, y;
+        if (z.h > z.w * 1.05) {           // zone haute : la photo en haut, la figure dessous
+            d = Math.min(z.w * .72, z.h * .54, 360);
+            x = z.x + z.w / 2; y = z.y + d / 2 + 4;
+            e.z = { x: z.x, y: z.y + d + g, w: z.w, h: z.h - d - g };
+        } else {                           // zone large : côte à côte ; au grand écran, la photo du côté du texte
+            d = Math.min(z.h * .92, z.w * .5, 440);
+            var gauche = e.txt.classList.contains("txt--d");
+            if (large.matches) { gauche = !gauche; }
+            x = gauche ? z.x + d / 2 + 4 : z.x + z.w - d / 2 - 4; y = z.y + z.h / 2;
+            e.z = { x: gauche ? z.x + d + g : z.x, y: z.y, w: z.w - d - g, h: z.h };
+        }
+        var reste = e.z; e.z = z;
+        fenetre(e, d, x, y);      // mesurée dans la zone entière
+        e.z = reste;
+        e.photo = { x: x, y: y, r: d / 2 };
+    }
     function fiche(txt) {
         var nom = txt.getAttribute("data-figure") || "vent", zone = txt.querySelector(".zone");
         var e = { nom: nom, txt: txt, z: zone ? boite(zone) : { x: 0, y: 0, w: W, h: H }, C: [], cible: null, raide: 1, portee: 1, force: 1, souffle: .032 };
+        if (zone && zone.querySelector(".ronde") && ["couronne", "etoile", "boule"].indexOf(nom) < 0) { aCote(e); }
         (FIG[nom] || FIG.vent)(e);
         return e;
     }
@@ -449,7 +487,7 @@
         var t = calme ? 0 : performance.now() / 1000, b = but(), e = fichE(b);
         L.forEach(function (l) {
             var c = place(l, e, t);
-            l.et = b; l.x = c.x; l.y = c.y; l.r = c.r; l.s = c.s; l.vx = l.vy = l.vr = 0;
+            l.et = b; l.x = c.x; l.y = c.y; l.r = c.r; l.s = c.s; l.vx = l.vy = l.vr = 0; l.pli = 1;
         });
         var avec = { tronc: e.logo, nom: e.logo && e.logo.nom ? e.logo : null, fils: e.fils, traits: e.traits };
         Object.keys(X).forEach(function (n) { X[n].g = avec[n] || null; X[n].a = avec[n] ? 1 : 0; });
@@ -468,6 +506,7 @@
     function image(maintenant) {
         var t = maintenant / 1000, dt = Math.min(.034, Math.max(.001, t - avant)), tt = calme ? 0 : t;
         avant = t;
+        if (OUV) { ouverture(t, dt); }
         var b = but(), eb = fichE(b), portee = (large.matches ? 120 : 84) * eb.portee, i, l, e, c, k, a, dx, dy, d, p;
 
         for (i = 0; i < N; i++) {
@@ -475,6 +514,8 @@
             if (t < l.gel) { continue; }
             if (l.et !== b && t >= l.quand) { l.et = b; }
             e = fichE(l.et) || eb; c = place(l, e, tt);
+            if (OUV && OUV.t0 && !OUV.coupe && t < l.dep) { continue; }      // l'ouverture : encore accrochée au logo
+            if (OUV && t < l.retour) { tourbillon(l, c, t, dt); continue; }      // emportée par la tempête
             if (calme) { l.x = c.x; l.y = c.y; l.r = c.r; l.s = c.s; continue; }
             k = 46 * l.raide * e.raide; a = 2 * .86 * Math.sqrt(k);
             l.vx += ((c.x - l.x) * k - l.vx * a) * dt;
@@ -490,6 +531,7 @@
             }
             l.x += l.vx * dt; l.y += l.vy * dt; l.r += l.vr * dt;
             l.s += (c.s - l.s) * (1 - Math.exp(-dt * 5));
+            if (l.pli < 1) { l.pli = l.pli > .995 ? 1 : l.pli + (1 - l.pli) * (1 - Math.exp(-dt * 7)); }      // elle se remet à plat
         }
         if (doigt.actif && doigt.fin && t > doigt.fin) { doigt.actif = false; }
 
@@ -504,10 +546,18 @@
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         ctx.clearRect(0, 0, W, H);
         if (!pret) { return; }
+        var voile = OUV ? OUV.voile : 1, voileX = OUV ? OUV.voileX : 1;      // les feuilles ; ce qui accompagne la figure
+        if (OUV && OUV.nomA > .01 && OUV.p) {      // l'ouverture : l'arc, le tronc et le nom de son logo
+            ctx.globalAlpha = OUV.nomA;
+            ["arc", "tronc", "mot"].forEach(function (nom) {
+                var bl = D.blocs[nom], po = OUV.p;
+                ctx.drawImage(planche, bl.x, bl.y, bl.w, bl.h, po.ox + bl.ox * po.s, po.oy + bl.oy * po.s, bl.w * po.s, bl.h * po.s);
+            });
+        }
         ["tronc", "nom"].forEach(function (n) {
             var x = X[n];
             if (x.a < .01 || !x.g) { return; }
-            ctx.globalAlpha = x.a;
+            ctx.globalAlpha = x.a * voileX;
             (n === "tronc" ? ["tronc"] : ["arc", "mot"]).forEach(function (nom) {
                 var bl = D.blocs[nom], po = x.g.pose;
                 ctx.drawImage(planche, bl.x, bl.y, bl.w, bl.h, po.ox + bl.ox * po.s, po.oy + bl.oy * po.s, bl.w * po.s, bl.h * po.s);
@@ -515,7 +565,7 @@
         });
         ctx.strokeStyle = D.encre; ctx.lineCap = "round"; ctx.lineJoin = "round";
         if (X.fils.a > .01 && X.fils.g) {
-            ctx.globalAlpha = X.fils.a * .75; ctx.lineWidth = 1.2;
+            ctx.globalAlpha = X.fils.a * .75 * voileX; ctx.lineWidth = 1.2;
             X.fils.g.forEach(function (f) {
                 var pts = [];
                 for (var u = 0; u <= 1.001; u += .04) { pts.push([f.x0 + (f.x1 - f.x0) * u, f.y0 + (f.y1 - f.y0) * u + f.creux * 4 * u * (1 - u)]); }
@@ -524,18 +574,18 @@
         }
         if (X.traits.a > .01 && X.traits.g) {
             X.traits.g.forEach(function (tr) {
-                ctx.globalAlpha = X.traits.a * (tr.fin ? .3 : .8); ctx.lineWidth = tr.fin ? 1.1 : 1.7;
+                ctx.globalAlpha = X.traits.a * (tr.fin ? .3 : .8) * voileX; ctx.lineWidth = tr.fin ? 1.1 : 1.7;
                 trace(tr.pts, tr.lisse);
             });
         }
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = voile;
         var souffle = calme ? 0 : eb.souffle;
         for (i = 0; i < N; i++) {
             l = L[i];
             var f = l.f, bal = Math.sin(t * (.7 + hasard(l.k, 11) * .5) + l.ph) * souffle;
             ctx.setTransform(ratio, 0, 0, ratio, l.x * ratio, l.y * ratio);
             ctx.rotate(l.r + bal);
-            ctx.scale(l.s, l.s);
+            ctx.scale(l.s * l.pli, l.s);
             ctx.drawImage(planche, f.x, f.y, f.w, f.h, -f.dx, -f.dy, f.w / F, f.h / F);
         }
     }
@@ -553,6 +603,158 @@
         var t = performance.now() / 1000;
         depuis = t;
         L.forEach(function (l) { l.quand = t + hasard(l.k, 12 + sel) * .34; });
+    }
+
+    /* ================================================================== l'ouverture
+       Au chargement, une entrée : son logo en grand au milieu de l'écran, seul ; le vent se lève, les feuilles frémissent,
+       une rafale les arrache une à une (de gauche à droite) et la tempête les emporte sur tout l'écran ; elles se
+       retournent dans le vent, plus ou moins proches, puis se posent dans la figure du premier écran, et la page apparaît.
+       4 s en tout. Un toucher, un défilement, la molette, un clic ou une touche l'arrêtent : la page revient tout de
+       suite (le toucher qui l'arrête n'appuie sur rien de caché). « Mouvement réduit » : le logo en fondu, sans tempête.
+       <html data-ouverture="…"> : « partout » (à chaque page), « arrivee » (la première page de la visite), « non ».
+       Un petit script dans <head> cache la page dès le premier affichage (classe « ouvre ») ; ici on la reprend en main. */
+    var OUV = null, rideau = null;
+    var T_ENTREE = .6, T_VENT = .75, T_DEPART = 1.1, T_ETALE = .45, T_RETOUR = 2.75, T_POSE = .5, T_PAGE = 3.1, T_FIN = 4;
+    var T_CALME = 1.5, T_ATTENTE = 2;
+    var GESTES = ["touchstart", "pointerdown", "wheel", "keydown"];
+    var VOILES = [tete, cadre, scene.querySelector(".rail"), scene.querySelector(".suivant")].filter(Boolean);
+    function voiler(a) {      // la page sous le logo : 0 cachée, 1 comme d'habitude
+        VOILES.forEach(function (el) { el.style.opacity = a >= 1 ? "" : String(Math.max(0, a)); });
+    }
+    function lancerOuverture() {
+        var mode = racine.getAttribute("data-ouverture") || "partout";
+        racine.classList.remove("ouvre");
+        if (mode === "non" || etape !== 0 || doc.hidden || /[?&]sans-ouverture\b/.test(window.location.search)) { return; }
+        if (mode === "arrivee") {
+            try { if (window.sessionStorage.getItem("ldn-ouverture")) { return; } window.sessionStorage.setItem("ldn-ouverture", "1"); }
+            catch (err) { /* navigation privée : on la montre */ }
+        }
+        voiler(0);
+        rideau = doc.createElement("div");      // pendant l'ouverture, un toucher n'appuie sur rien de caché
+        rideau.className = "rideau-ouverture"; rideau.setAttribute("aria-hidden", "true");
+        rideau.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;z-index:60;";
+        scene.appendChild(rideau);
+        OUV = { lance: performance.now() / 1000, t0: 0, y0: window.scrollY, etat: "attend", voile: 0, voileX: 0, nomA: 0, p: null, coupe: 0 };
+        GESTES.forEach(function (n) { window.addEventListener(n, couperOuverture, { passive: true, capture: true }); });
+        window.addEventListener("scroll", defileOuverture, { passive: true });
+        Object.keys(X).forEach(function (n) { X[n].a = 0; });
+        depuis = OUV.lance + 60;
+    }
+    function defileOuverture() { if (OUV && Math.abs(window.scrollY - OUV.y0) > 3) { couperOuverture(); } }
+    function lacherOuverture() {
+        GESTES.forEach(function (n) { window.removeEventListener(n, couperOuverture, { passive: true, capture: true }); });
+        window.removeEventListener("scroll", defileOuverture, { passive: true });
+    }
+    function ouvrirRideau(apres) {
+        var r = rideau;
+        rideau = null;
+        if (!r) { return; }
+        if (apres) { window.setTimeout(function () { r.remove(); }, apres); } else { r.remove(); }
+    }
+    function finOuverture() { lacherOuverture(); voiler(1); ouvrirRideau(0); OUV = null; depuis = Math.min(depuis, performance.now() / 1000); }
+    function couperOuverture(ev) {
+        if (!OUV || OUV.coupe) { return; }
+        var t = performance.now() / 1000, doigt_ = !!ev && (ev.type === "touchstart" || ev.type === "pointerdown");
+        lacherOuverture(); voiler(1); ouvrirRideau(doigt_ ? 450 : 0);
+        depuis = t - .5;      // le tronc et le nom de la figure reviennent presque aussitôt
+        if (calme || !OUV.t0) { OUV = null; return; }
+        OUV.coupe = t; OUV.voile = OUV.voileX = 1; OUV.etat = "coupee";
+        L.forEach(function (l) { l.dep = 0; l.retour = 0; l.gel = 0; l.quand = 0; });
+    }
+    function zoneEntree() {      // le logo en grand, au milieu de ce qu'on voit de l'écran
+        var c = boite(cadre), couche = c.w > c.h * 1.1;
+        var mw = c.w * (couche ? .6 : .86), mh = c.h * (couche ? .74 : .7);
+        return { x: c.x + (c.w - mw) / 2, y: c.y + (c.h - mh) / 2, w: mw, h: mh };
+    }
+    function tenir(o, k, t, vent) {      // les feuilles encore accrochées, à leur place dans le logo ; vent (0 à 1) : elles frémissent
+        var po = o.pose, p = { s: po.s * k, ox: o.cx - (o.cx - po.ox) * k, oy: o.cy - (o.cy - po.oy) * k }, m = o.m / 400;
+        o.p = p;
+        L.forEach(function (l) {
+            if (t >= l.dep) { return; }
+            var fr = vent * (.45 + .55 * hasard(l.k, 70)), w = 8 + 5 * hasard(l.k, 71);
+            l.x = p.ox + l.f.cx * p.s + (Math.sin(t * w * .7 + l.ph) * 3 + 4) * fr * m;
+            l.y = p.oy + l.f.cy * p.s + Math.cos(t * w * .6 + l.ph) * 2 * fr * m;
+            l.r = Math.sin(t * w + l.ph) * fr * .22; l.s = p.s; l.pli = 1; l.vx = l.vy = l.vr = 0;
+        });
+    }
+    function ouverture(t, dt) {
+        var o = OUV;
+        if (!o.t0) {
+            if (!pret) {      // son logo tarde (connexion lente) : la page, tout simplement ; l'ouverture jouera à la page suivante de la visite
+                if (t - o.lance > T_ATTENTE) { try { window.sessionStorage.removeItem("ldn-ouverture"); } catch (err) { /* rien */ } finOuverture(); }
+                return;
+            }
+            var c = boite(cadre), x0 = Infinity, x1 = -Infinity;
+            o.t0 = t; o.etat = "logo";
+            o.pose = poseLogo(zoneEntree(), true);
+            o.cx = o.pose.ox + (BX[0] + LW / 2) * o.pose.s; o.cy = o.pose.oy + (BX[1] + LH / 2) * o.pose.s;
+            o.ex = c.x + c.w / 2; o.ey = c.y + c.h / 2; o.sx = c.w / 2; o.sy = c.h / 2; o.m = Math.min(c.w, c.h);
+            o.omega = 1.9;      // le tourbillon : un tour en 3,3 s, dans le sens des aiguilles d'une montre
+            L.forEach(function (l) { x0 = Math.min(x0, l.f.cx); x1 = Math.max(x1, l.f.cx); });
+            L.slice().sort(function (p_, q_) { return hasard(p_.k, 75) - hasard(q_.k, 75); }).forEach(function (l, i) {
+                l.theta = i / N * 6.283 + (hasard(l.k, 76) - .5) * .3;      // chacune sa place dans l'anneau, tout autour de l'écran
+                l.rho = .3 + .56 * Math.sqrt(hasard(l.k, 64));
+            });
+            L.forEach(function (l) {      // le vent vient de la gauche : il arrache d'abord les feuilles de ce côté-là
+                l.gel = 0; l.parti = false; l.pli = 1;
+                l.dep = calme ? t + T_CALME + .35 : t + T_DEPART + (l.f.cx - x0) / ((x1 - x0) || 1) * T_ETALE + hasard(l.k, 72) * .12;
+                l.retour = calme ? 0 : t + T_RETOUR + hasard(l.k, 60) * T_POSE;
+            });
+            Object.keys(X).forEach(function (n) { X[n].a = 0; });
+            depuis = t + (calme ? T_CALME + .35 : T_RETOUR + .3);      // le tronc et le nom de la figure : quand les feuilles se posent
+        }
+        var u = t - o.t0;
+        if (o.coupe) {      // arrêtée : son logo s'efface vite, les feuilles filent à leur place
+            o.nomA = Math.max(0, o.nomA - dt * 8);
+            if (!o.nomA) { OUV = null; }
+            return;
+        }
+        if (calme) {      // le logo en fondu, puis la page et sa figure en fondu
+            if (u < T_CALME + .35) {
+                o.etat = "logo"; tenir(o, 1, t, 0); o.voileX = 0;
+                o.voile = o.nomA = u < T_CALME ? lisse(u / .5) : 1 - lisse((u - T_CALME) / .35);
+                return;
+            }
+            o.etat = "pose"; o.nomA = 0; o.voile = o.voileX = lisse((u - T_CALME - .35) / .45);
+            voiler(o.voile);
+            if (u > T_CALME + .8) { finOuverture(); }
+            return;
+        }
+        var a = borne(u / T_ENTREE, 0, 1);
+        tenir(o, .93 + .07 * (1 - Math.pow(1 - a, 3)), t, lisse((u - T_VENT) / (T_DEPART + T_ETALE - T_VENT)));
+        o.voile = lisse(a); o.voileX = 1;
+        o.nomA = lisse(a) * (1 - lisse((u - T_DEPART - .1) / .55));
+        o.etat = u < T_DEPART ? "logo" : u < T_RETOUR + T_POSE ? "tempete" : "pose";
+        if (u > T_PAGE) { voiler(lisse((u - T_PAGE) / .6)); }
+        if (u > T_FIN) { finOuverture(); }
+    }
+    /* la tempête : un grand anneau qui tourne sur tout l'écran (une ellipse à sa mesure) ; chaque feuille y a sa place,
+       qu'elle rejoint après la rafale, avec du vent qui la bouscule ; z : sa profondeur (les plus proches plus grandes,
+       plus rapides). Elle ralentit juste avant de rejoindre sa place dans la figure. */
+    function tourbillon(l, c, t, dt) {
+        var o = OUV, a = t - l.dep, z = hasard(l.k, 68);
+        if (!l.parti) {      // la rafale qui l'arrache : vers la droite, un peu vers le haut
+            l.parti = true;
+            l.vx = o.m * (.7 + .6 * hasard(l.k, 62)) * (.8 + .5 * z);
+            l.vy = -o.m * (.05 + .35 * hasard(l.k, 69));
+            l.vr = (hasard(l.k, 63) - .5) * 12;
+            l.tour = 0;
+        }
+        var fin = borne((l.retour - t) / .4, 0, 1);
+        var ang = l.theta + o.omega * (t - o.t0 - T_DEPART), rho = l.rho * (1 + .07 * Math.sin(t * 1.9 + l.ph));
+        var px = o.ex + (Math.cos(ang) * rho + Math.sin(t * 1.7 + l.ph) * .07) * o.sx;
+        var py = o.ey + (Math.sin(ang) * rho + Math.cos(t * 2.1 + l.ph * 1.3) * .07) * o.sy;
+        var kp = 4.5 * lisse(a / .6);
+        var vx = (-Math.sin(ang) * rho * o.omega * o.sx + (px - l.x) * kp) * fin;
+        var vy = (Math.cos(ang) * rho * o.omega * o.sy + (py - l.y) * kp) * fin;
+        var q = Math.min(1, (1.2 + 5 * lisse(a / .5)) * dt);      // d'abord la rafale, puis l'anneau
+        l.vx += (vx - l.vx) * q; l.vy += (vy - l.vy) * q;
+        l.vr += ((hasard(l.k, 66) > .5 ? 1 : -1) * (3 + 5 * hasard(l.k, 67)) * fin - l.vr) * Math.min(1, 3 * dt);
+        l.x += l.vx * dt; l.y += l.vy * dt; l.r += l.vr * dt;
+        l.tour += (5 + 6 * hasard(l.k, 74)) * dt * Math.max(fin, .3);      // elle se retourne dans le vent
+        l.pli = 1 - (1 - Math.cos(l.tour)) * lisse(a / .3) * fin;
+        var cible = c.s + (o.m * (.09 + .17 * z) / LMAX - c.s) * fin;      // dans la tempête, à la mesure de l'écran
+        l.s += (cible - l.s) * (1 - Math.exp(-dt * 4));
     }
 
     /* le doigt, la souris */
@@ -612,6 +814,7 @@
         var l = scene.clientWidth, h = cadre.clientHeight;
         if (force !== true && l === dl && Math.abs(h - dh) < 2) { return; }
         dl = l; dh = h;
+        if (OUV) { couperOuverture(); }
         court();
         scene.classList.add("sans-anim");
         if (menu && large.matches) { ouvrir(false); }
@@ -768,6 +971,12 @@
             window.LDN.courrier = adresse;
             if (!window.LDN.muet) { window.location.href = adresse; }
         });
+        /* venu d'une page de public (« Me joindre » ou « Écrire » sur petite-enfance.html…) : ce public est déjà choisi */
+        var pour = (window.location.search.match(/[?&]pour=([a-z-]+)/) || [])[1];
+        if (pour && !cF.public.value) {
+            var opt = fiche_.querySelector('option[data-cle="' + pour + '"]');
+            if (opt) { cF.public.value = opt.value; }
+        }
         compter();      // le navigateur a pu garder des champs remplis
 
         /* pendant qu'on écrit au téléphone, l'écran reste ; un doigt posé ailleurs que sur un champ range le clavier */
@@ -802,7 +1011,8 @@
     lire();
     if (etape < 0) { montrer(0); }
     tailler(); poser();
-    if (!calme) {      // l'arrivée : les feuilles viennent se poser
+    lancerOuverture();
+    if (!calme && !OUV) {      // sans ouverture : les feuilles viennent se poser
         var t0 = performance.now() / 1000;
         L.forEach(function (l) {
             l.x += (hasard(l.k, 20) - .5) * W * .5; l.y -= 40 + hasard(l.k, 21) * H * .3;
@@ -848,6 +1058,11 @@
     window.LDN = {      // pour outils/verifier.py
         feuilles: function () { return L; }, etape: function () { return etape; }, menu: function () { return menu; },
         figure: function () { var e = fichE(but()); return e ? e.nom : ""; },
-        tresse: function () { return tressee; }, courrier: "", muet: false      // muet : le contrôle n'ouvre pas la messagerie
+        tresse: function () { return tressee; }, courrier: "", muet: false,
+        ouverture: function () { return OUV ? OUV.etat : ""; },
+        couper: couperOuverture,
+        logo: function () { return OUV && OUV.p ? { x: OUV.p.ox + BX[0] * OUV.p.s, y: OUV.p.oy + BX[1] * OUV.p.s, w: LW * OUV.p.s, h: LH * OUV.p.s } : null; },
+        cibles: function () { var t = calme ? 0 : performance.now() / 1000, e = fichE(but()); return L.map(function (l) { return place(l, e, t); }); },
+        rideau: function () { return !!scene.querySelector(".rideau-ouverture"); }      // muet : le contrôle n'ouvre pas la messagerie
     };
 }());

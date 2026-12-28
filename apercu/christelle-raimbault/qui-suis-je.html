@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ouverture="arrivee">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,8 +7,10 @@
 <meta name="theme-color" content="#f6f2ea">
 <title>Qui suis-je ? · Libre de nature</title>
 <meta name="description" content="Christelle Raimbault, animatrice nature à Torfou (Sèvremoine).">
+<link rel="canonical" href="https://nakio.fr/apercu/christelle-raimbault/qui-suis-je.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Libre de nature">
 <meta property="og:title" content="Qui suis-je ? · Libre de nature">
 <meta property="og:description" content="Christelle Raimbault, animatrice nature à Torfou (Sèvremoine).">
 <meta property="og:url" content="https://nakio.fr/apercu/christelle-raimbault/qui-suis-je.html">
@@ -17,10 +19,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/logo-petit.png">
-<link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dejanire-headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montpier.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/site/logo-planche.png" as="image">
+<link rel="preload" href="assets/site/logo-planche.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/site/polices.css">
 <link rel="stylesheet" href="assets/site/site.css">
+<script>/* l'ouverture : la page attend sous son logo dès le premier affichage ; site.js décide ensuite */
+try { (function (d) { var m = d.getAttribute("data-ouverture"); if (m !== "non" && !/[?&]sans-ouverture\b/.test(location.search) && !(m === "arrivee" && sessionStorage.getItem("ldn-ouverture"))) { d.classList.add("ouvre"); } })(document.documentElement); } catch (e) {}</script>
 </head>
 <body class="page">
 
@@ -28,7 +34,7 @@
     <div class="scene" data-etape="0">
         <header class="tete">
             <a class="marque" href="index.html" aria-label="Libre de nature, accueil"><img src="assets/img/logo-petit.png" alt="" width="274" height="360"></a>
-            <nav class="nav" aria-label="Pages"><a href="animations.html">Animations nature</a><a href="vannerie.html">Vannerie sauvage</a><a href="qui-suis-je.html" aria-current="page">Qui suis-je ?</a><a href="contact.html">Me joindre</a></nav>
+            <nav class="nav" aria-label="Pages"><a href="animations.html">Animations nature</a><a href="evenements.html">Événements</a><a href="qui-suis-je.html" aria-current="page">Qui suis-je ?</a><a href="contact.html">Me joindre</a></nav>
             <div class="tete__droite">
                 <a class="appel" href="tel:+33675751543" aria-label="Appeler le 06 75 75 15 43"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.4a12 12 0 0 0 6.4 6.4l1.4-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>06 75 75 15 43</span></a>
                 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sommaire"><i></i><span>Menu</span></button>
@@ -37,7 +43,7 @@
 
         <div class="cadre">
             <section class="txt  is-on" data-figure="arbre" data-arbre="seul" aria-label="Qui suis-je ?">
-                <div class="zone" role="img" aria-label="L’arbre du logo de Libre de nature."></div>
+                <div class="zone"><div class="ronde"><img src="assets/img/qui-animatrice.webp" alt="Christelle Raimbault sourit, sous un arbre aux feuilles d’automne." width="760" height="760" decoding="async"></div></div>
                 <div class="bloc">
                     <p class="sur" style="--feuille: var(--olive)">Qui suis-je ?</p>
                     <h1>Christelle Raimbault, <em>animatrice nature</em></h1>
@@ -46,24 +52,33 @@
                 </div>
             </section>
 
-            <section class="txt txt--d" data-figure="sillons" aria-label="Mes racines">
+            <section class="txt txt--d" data-figure="lien" aria-label="Animatrice nature depuis six ans">
                 <div class="zone" aria-hidden="true"></div>
                 <div class="bloc">
-                    <p class="sur" style="--feuille: var(--vert)">Mes racines</p>
-                    <h2>Fille d’<em>agriculteurs</em></h2>
+                    <p class="sur" style="--feuille: var(--vert)">Mon métier</p>
+                    <h2>Animatrice nature depuis <em>six ans</em></h2>
+                    <p>Je mets ma passion pour le vivant au service des enfants. Après avoir développé des projets de jardins et de mini-fermes en centre de loisirs, j’ai rejoint une Maison de la Nature, où j’ai accompagné de nombreuses classes dans la découverte de la biodiversité et l’aventure des projets d’école dehors.</p>
                 </div>
             </section>
 
-            <section class="txt txt--haut" data-figure="lezard" aria-label="Mon parcours">
-                <div class="zone" aria-hidden="true"></div>
+            <section class="txt " data-figure="sillons" aria-label="Fille d’agriculteur">
+                <div class="zone"><div class="ronde"><img src="assets/img/qui-enfance.webp" alt="Une photo d’enfance : deux enfants dans la paille, près d’un veau." width="760" height="760" decoding="async"></div></div>
+                <div class="bloc">
+                    <p class="sur" style="--feuille: var(--vert)">Mes racines</p>
+                    <h2>Fille d’<em>agriculteur</em></h2>
+                </div>
+            </section>
+
+            <section class="txt txt--haut txt--d" data-figure="lezard" aria-label="Ancienne soigneuse de reptiles">
+                <div class="zone"><div class="ronde"><img src="assets/img/qui-reptiles.webp" alt="Christelle accroupie tend la main vers un grand varan." width="760" height="760" decoding="async"></div></div>
                 <div class="bloc">
                     <p class="sur" style="--feuille: var(--orange)">Mon parcours</p>
                     <h2>Ancienne soigneuse de <em>reptiles</em></h2>
                 </div>
             </section>
 
-            <section class="txt txt--d" data-figure="tas" aria-label="Mon âme d’enfant">
-                <div class="zone" aria-hidden="true"></div>
+            <section class="txt " data-figure="tas" aria-label="J’ai toujours mon âme d’enfant">
+                <div class="zone"><div class="ronde"><img src="assets/img/qui-feuilles.webp" alt="Christelle lance des feuilles mortes en l’air, dans un pré." width="760" height="760" decoding="async"></div></div>
                 <div class="bloc">
                     <p class="sur" style="--feuille: var(--jaune)">Et toujours</p>
                     <h2>J’ai toujours mon âme d’<em>enfant</em></h2>
@@ -86,8 +101,8 @@
                     <p class="sur" style="--feuille: var(--rose)">Libre de nature</p>
                     <h2>Christelle Raimbault, <em>animatrice nature</em></h2>
                     <p class="cloture__ou">Torfou, Sèvremoine (Maine-et-Loire)</p>
-                    <nav class="cloture__pages" aria-label="Pages"><ul><li><a href="index.html">Accueil</a></li><li><a href="animations.html">Animations nature</a></li><li><a href="vannerie.html">Vannerie sauvage</a></li><li><a href="qui-suis-je.html" aria-current="page">Qui suis-je ?</a></li><li><a href="contact.html">Me joindre</a></li></ul></nav>
-                    <p class="cloture__note">Photos et logo : Libre de nature. Aperçu préparé par Nakio : une page privée, hors moteurs de recherche.</p>
+                    <nav class="cloture__pages" aria-label="Pages"><ul><li><a href="index.html">Accueil</a></li><li><a href="animations.html">Animations nature</a></li><li><a href="evenements.html">Événements</a></li><li><a href="qui-suis-je.html" aria-current="page">Qui suis-je ?</a></li><li><a href="contact.html">Me joindre</a></li></ul></nav>
+                    <p class="cloture__note">Photos et logo : Libre de nature. Site réalisé par <a href="https://nakio.fr/">Nakio</a>.</p>
                 </div>
             </section>
         </div>
@@ -97,27 +112,29 @@
                 <ul class="rameau">
                 <li><a href="index.html"><i data-noeud></i><span>Accueil</span></a></li>
                 <li><a href="animations.html"><i data-noeud></i><span>Animations nature</span></a></li>
-                <li><a href="vannerie.html"><i data-noeud></i><span>Vannerie sauvage</span></a></li>
+                <li><a href="evenements.html"><i data-noeud></i><span>Événements</span></a></li>
                 <li><a href="qui-suis-je.html" aria-current="page"><i data-noeud></i><span>Qui suis-je ?</span></a></li>
                 <li><a href="contact.html"><i data-noeud></i><span>Me joindre</span></a></li>
                 </ul>
+                <nav class="sommaire__publics" aria-label="Pour qui"><small>Pour qui</small><ul><li><a href="petite-enfance.html">Petite enfance</a></li><li><a href="enfance.html">Enfance</a></li><li><a href="jeunesse.html">Jeunesse</a></li><li><a href="scolaires.html">Scolaires</a></li><li><a href="seniors.html">Séniors</a></li><li><a href="public-specifique.html">Public spécifique</a></li></ul></nav>
                 <p class="sommaire__bas"><a href="tel:+33675751543">06 75 75 15 43</a><a href="mailto:christelle@libredenature.com">christelle@libredenature.com</a></p>
             </div>
         </div>
 
         <canvas class="feuilles" aria-hidden="true"></canvas>
 
-        <nav class="rail" aria-label="Écrans">
+        <nav class="rail" aria-label="Écrans" style="--n: 7">
             <button type="button" data-aller="0" class="is-on" aria-label="Qui suis-je ?"></button>
-            <button type="button" data-aller="1" aria-label="Mes racines"></button>
-            <button type="button" data-aller="2" aria-label="Mon parcours"></button>
-            <button type="button" data-aller="3" aria-label="Mon âme d’enfant"></button>
-            <button type="button" data-aller="4" aria-label="Me joindre"></button>
-            <button type="button" data-aller="5" aria-label="Fin de page"></button>
+            <button type="button" data-aller="1" aria-label="Animatrice nature depuis six ans"></button>
+            <button type="button" data-aller="2" aria-label="Fille d’agriculteur"></button>
+            <button type="button" data-aller="3" aria-label="Ancienne soigneuse de reptiles"></button>
+            <button type="button" data-aller="4" aria-label="J’ai toujours mon âme d’enfant"></button>
+            <button type="button" data-aller="5" aria-label="Me joindre"></button>
+            <button type="button" data-aller="6" aria-label="Fin de page"></button>
         </nav>
         <button class="suivant" type="button" data-suite aria-label="Écran suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button>
     </div>
-    <div class="crans" aria-hidden="true"><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div></div>
+    <div class="crans" aria-hidden="true"><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div><div class="cran"></div></div>
 </main>
 
 <script src="assets/site/logo.js"></script>

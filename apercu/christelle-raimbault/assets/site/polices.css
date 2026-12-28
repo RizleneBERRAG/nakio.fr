@@ -1,0 +1,7 @@
+/* Écrit par outils/construire.py d'après contenu/charte.json : ne pas corriger ici. */
+@font-face { font-family: "Dejanire Headline"; src: url("../fonts/dejanire-headline.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montpier"; src: url("../fonts/montpier.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-0023, U+0025-00BF, U+00C1, U+00C3, U+00C5, U+00C7, U+00C9, U+00CB, U+00CD, U+00CF, U+00D1, U+00D3, U+00D5, U+00D7, U+00D9, U+00DB, U+00DD, U+00DF, U+00E1, U+00E3, U+00E5, U+00E7, U+00E9, U+00EB, U+00ED, U+00EF, U+00F1, U+00F3, U+00F5, U+00F7, U+00F9, U+00FB, U+00FD, U+00FF-0130, U+0132-FFFF; }
+@font-face { font-family: "Atkinson"; src: url("../fonts/atkinson-next.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("../fonts/atkinson-next-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+:root { --titres: "Dejanire Headline", Georgia, serif; --texte: "Atkinson", system-ui, -apple-system, "Segoe UI", sans-serif; }
+:root { --manuscrite: "Montpier", "Segoe Script", cursive; --manuscrite-style: normal; --manuscrite-graisse: 400; --manuscrite-taille: 1.3; }

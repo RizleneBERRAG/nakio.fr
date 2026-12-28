@@ -1,26 +1,32 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ouverture="arrivee">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f6f2ea">
 <title>Libre de nature · animations nature à Torfou, Sèvremoine</title>
-<meta name="description" content="Animations nature et ateliers de vannerie sauvage, de la petite enfance aux séniors. Christelle Raimbault, à Torfou (Sèvremoine, Maine-et-Loire).">
+<meta name="description" content="Animations nature de la petite enfance aux séniors, ateliers d’éveil à la nature et sorties grand public. Christelle Raimbault, à Torfou (Sèvremoine, Maine-et-Loire).">
+<link rel="canonical" href="https://nakio.fr/apercu/christelle-raimbault/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Libre de nature">
 <meta property="og:title" content="Libre de nature · animations nature à Torfou, Sèvremoine">
-<meta property="og:description" content="Animations nature et ateliers de vannerie sauvage, de la petite enfance aux séniors. Christelle Raimbault, à Torfou (Sèvremoine, Maine-et-Loire).">
+<meta property="og:description" content="Animations nature de la petite enfance aux séniors, ateliers d’éveil à la nature et sorties grand public. Christelle Raimbault, à Torfou (Sèvremoine, Maine-et-Loire).">
 <meta property="og:url" content="https://nakio.fr/apercu/christelle-raimbault/">
 <meta property="og:image" content="https://nakio.fr/apercu/christelle-raimbault/assets/img/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/logo-petit.png">
-<link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dejanire-headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montpier.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/site/logo-planche.png" as="image">
+<link rel="preload" href="assets/site/logo-planche.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/site/polices.css">
 <link rel="stylesheet" href="assets/site/site.css">
+<script>/* l'ouverture : la page attend sous son logo dès le premier affichage ; site.js décide ensuite */
+try { (function (d) { var m = d.getAttribute("data-ouverture"); if (m !== "non" && !/[?&]sans-ouverture\b/.test(location.search) && !(m === "arrivee" && sessionStorage.getItem("ldn-ouverture"))) { d.classList.add("ouvre"); } })(document.documentElement); } catch (e) {}</script>
 </head>
 <body class="accueil">
 
@@ -28,7 +34,7 @@
     <div class="scene" data-etape="0">
         <header class="tete">
             <a class="marque" href="index.html" data-aller="0" aria-label="Libre de nature, retour au début"><img src="assets/img/logo-petit.png" alt="" width="274" height="360"></a>
-            <nav class="nav" aria-label="Pages"><a href="animations.html">Animations nature</a><a href="vannerie.html">Vannerie sauvage</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="contact.html">Me joindre</a></nav>
+            <nav class="nav" aria-label="Pages"><a href="animations.html">Animations nature</a><a href="evenements.html">Événements</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="contact.html">Me joindre</a></nav>
             <div class="tete__droite">
                 <a class="appel" href="tel:+33675751543" aria-label="Appeler le 06 75 75 15 43"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.4a12 12 0 0 0 6.4 6.4l1.4-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>06 75 75 15 43</span></a>
                 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sommaire"><i></i><span>Menu</span></button>
@@ -48,7 +54,7 @@
             </section>
 
             <section class="txt txt--haut txt--publics" data-figure="bouquets" aria-label="Pour qui">
-                <ul class="publics"><li><i></i><span>Petite enfance</span></li><li><i></i><span>Enfance</span></li><li><i></i><span>Jeunesse</span></li><li><i></i><span>Scolaires</span></li><li><i></i><span>Séniors</span></li><li><i></i><span>Public spécifique</span></li></ul>
+                <ul class="publics"><li><a href="petite-enfance.html"><i></i><span>Petite enfance</span></a></li><li><a href="enfance.html"><i></i><span>Enfance</span></a></li><li><a href="jeunesse.html"><i></i><span>Jeunesse</span></a></li><li><a href="scolaires.html"><i></i><span>Scolaires</span></a></li><li><a href="seniors.html"><i></i><span>Séniors</span></a></li><li><a href="public-specifique.html"><i></i><span>Public spécifique</span></a></li></ul>
                 <div class="bloc">
                     <p class="sur" style="--feuille: var(--rose)">Pour qui</p>
                     <h2>Des tout-petits aux <em>séniors</em></h2>
@@ -56,13 +62,13 @@
                 </div>
             </section>
 
-            <section class="txt txt--d" data-figure="couronne" aria-label="Vannerie sauvage">
+            <section class="txt txt--d" data-figure="couronne" aria-label="Événements">
                 <div class="zone"><div class="ronde"><img src="assets/img/couronne.webp" alt="Une couronne de feuillage, de lierre et de petits cônes, avec une étoile en brins tressés au milieu." width="900" height="900" decoding="async"></div></div>
                 <div class="bloc">
-                    <p class="sur" style="--feuille: var(--orange)">Ateliers de vannerie sauvage</p>
-                    <h2>Tresser, assembler, <em>créer</em></h2>
-                    <p>Des ateliers qui développent la motricité fine tout en réveillant l’imaginaire et la créativité.</p>
-                    <a class="lien" href="vannerie.html">Les ateliers de vannerie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+                    <p class="sur" style="--feuille: var(--orange)">Événements</p>
+                    <h2>Ateliers et <em>sorties</em></h2>
+                    <p>Les dates de mes ateliers d’éveil à la nature et de mes sorties grand public.</p>
+                    <a class="lien" href="evenements.html">Voir les dates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
                 </div>
             </section>
 
@@ -94,8 +100,8 @@
                     <p class="sur" style="--feuille: var(--rose)">Libre de nature</p>
                     <h2>Christelle Raimbault, <em>animatrice nature</em></h2>
                     <p class="cloture__ou">Torfou, Sèvremoine (Maine-et-Loire)</p>
-                    <nav class="cloture__pages" aria-label="Pages"><ul><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="animations.html">Animations nature</a></li><li><a href="vannerie.html">Vannerie sauvage</a></li><li><a href="qui-suis-je.html">Qui suis-je ?</a></li><li><a href="contact.html">Me joindre</a></li></ul></nav>
-                    <p class="cloture__note">Photos et logo : Libre de nature. Aperçu préparé par Nakio : une page privée, hors moteurs de recherche.</p>
+                    <nav class="cloture__pages" aria-label="Pages"><ul><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="animations.html">Animations nature</a></li><li><a href="evenements.html">Événements</a></li><li><a href="qui-suis-je.html">Qui suis-je ?</a></li><li><a href="contact.html">Me joindre</a></li></ul></nav>
+                    <p class="cloture__note">Photos et logo : Libre de nature. Site réalisé par <a href="https://nakio.fr/">Nakio</a>.</p>
                 </div>
             </section>
         </div>
@@ -105,20 +111,21 @@
                 <ul class="rameau">
                 <li><a href="index.html" aria-current="page"><i data-noeud></i><span>Accueil</span></a></li>
                 <li><a href="animations.html"><i data-noeud></i><span>Animations nature</span></a></li>
-                <li><a href="vannerie.html"><i data-noeud></i><span>Vannerie sauvage</span></a></li>
+                <li><a href="evenements.html"><i data-noeud></i><span>Événements</span></a></li>
                 <li><a href="qui-suis-je.html"><i data-noeud></i><span>Qui suis-je ?</span></a></li>
                 <li><a href="contact.html"><i data-noeud></i><span>Me joindre</span></a></li>
                 </ul>
+                <nav class="sommaire__publics" aria-label="Pour qui"><small>Pour qui</small><ul><li><a href="petite-enfance.html">Petite enfance</a></li><li><a href="enfance.html">Enfance</a></li><li><a href="jeunesse.html">Jeunesse</a></li><li><a href="scolaires.html">Scolaires</a></li><li><a href="seniors.html">Séniors</a></li><li><a href="public-specifique.html">Public spécifique</a></li></ul></nav>
                 <p class="sommaire__bas"><a href="tel:+33675751543">06 75 75 15 43</a><a href="mailto:christelle@libredenature.com">christelle@libredenature.com</a></p>
             </div>
         </div>
 
         <canvas class="feuilles" aria-hidden="true"></canvas>
 
-        <nav class="rail" aria-label="Écrans">
+        <nav class="rail" aria-label="Écrans" style="--n: 6">
             <button type="button" data-aller="0" class="is-on" aria-label="Libre de nature"></button>
             <button type="button" data-aller="1" aria-label="Pour qui"></button>
-            <button type="button" data-aller="2" aria-label="Vannerie sauvage"></button>
+            <button type="button" data-aller="2" aria-label="Événements"></button>
             <button type="button" data-aller="3" aria-label="L’idée"></button>
             <button type="button" data-aller="4" aria-label="Me joindre"></button>
             <button type="button" data-aller="5" aria-label="Fin de page"></button>
